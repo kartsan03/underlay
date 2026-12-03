@@ -218,8 +218,19 @@ def parse_mint_controls(account: dict | None) -> dict[str, Any]:
                     ok, authority = _parse_opt_address(state["authority"])
                     if not ok or not isinstance(multiplier, str) or not multiplier.strip():
                         return unknown_mint_controls()
+                    # Token-2022 schedules changes: newMultiplier applies from
+                    # newMultiplierEffectiveTimestamp (unix seconds) on. Both are kept;
+                    # the model picks the one in force at the snapshot time.
+                    new_multiplier = state.get("newMultiplier")
+                    new_effective = state.get("newMultiplierEffectiveTimestamp")
+                    if new_multiplier is not None and (not isinstance(new_multiplier, str) or not new_multiplier.strip()):
+                        return unknown_mint_controls()
+                    if new_effective is not None and (isinstance(new_effective, bool) or not isinstance(new_effective, int)):
+                        return unknown_mint_controls()
                     scaled_ui_amount = {
                         "multiplier": multiplier,
+                        "new_multiplier": new_multiplier,
+                        "new_multiplier_effective_timestamp": new_effective,
                         "authority": authority,
                     }
 

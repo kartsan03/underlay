@@ -103,7 +103,12 @@ def replay_token(rwa, token, snapshot, ref):
     reserve = numeric(data.get("total_reserve_in_usd"), 0)
     volume = numeric(data.get("volume_usd_h24"), 0)
     scale = ctrl.get("scaled_ui_amount") or {}
-    multiplier = numeric(scale.get("multiplier"), 1 if not scale else None)
+    raw_multiplier = scale.get("multiplier")
+    when = scale.get("new_multiplier_effective_timestamp")
+    if scale.get("new_multiplier") is not None and type(when) is int and \
+            when <= datetime.fromisoformat(snapshot["fetched_at"].replace("Z", "+00:00")).timestamp():
+        raw_multiplier = scale.get("new_multiplier")
+    multiplier = numeric(raw_multiplier, 1 if not scale else None)
     known = ctrl.get("status") == "ok" and multiplier is not None and multiplier > 0
     effective = multiplier if known else 1
     per_share = price / effective if price is not None else None

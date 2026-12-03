@@ -151,6 +151,16 @@ class FetchTests(OfflineTest):
         self.assertEqual(result["stopped_reason"], "coingecko_call_cap_reached")
         self.assertEqual(len(result["tokens"]), 6)
 
+    def test_parser_keeps_scheduled_multiplier(self):
+        account = {"owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", "data": {"program": "spl-token-2022", "parsed": {
+            "type": "mint", "info": {"decimals": 8, "mintAuthority": None, "freezeAuthority": None, "supply": "1",
+                                     "isInitialized": True, "extensions": [{"extension": "scaledUiAmountConfig", "state": {
+                                         "authority": None, "multiplier": "2.008976295242212",
+                                         "newMultiplier": "2.0116905979372675", "newMultiplierEffectiveTimestamp": 1790136000}}]}}}}
+        scaled = parse_mint_controls(account)["scaled_ui_amount"]
+        self.assertEqual(scaled["new_multiplier"], "2.0116905979372675")
+        self.assertEqual(scaled["new_multiplier_effective_timestamp"], 1790136000)
+
     def test_failed_tickers_call_is_not_fatal(self):
         # One coin's tickers call failing leaves its depth unknown; core-stage errors still stop the run.
         snap = {"errors": [{"stage": "coins", "status": 404}]}

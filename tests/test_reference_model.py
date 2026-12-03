@@ -99,6 +99,18 @@ class ModelTests(OfflineTest):
         self.assertEqual(exception["share_multiplier"], 1)
         self.assertEqual(exception["multiplier_flag"], "price source already applies the multiplier")
 
+    def test_scheduled_multiplier_applies_after_its_effective_time(self):
+        # Real case 12-03: TQQQx multiplier 2.00898 with newMultiplier 2.01169 effective since 2026-09-23.
+        scaled = {"multiplier": "2", "new_multiplier": "2.5", "new_multiplier_effective_timestamp": 1000}
+        control = {"status": "ok", "scaled_ui_amount": scaled}
+        self.assertEqual(share_conversion(250, 100, control, at_epoch=1000)["share_multiplier"], 2.5)
+        self.assertEqual(share_conversion(200, 100, control, at_epoch=999)["share_multiplier"], 2)
+        snap = self.snapshot
+        mint = next(m for m, c in snap["mint_controls"].items() if (c.get("scaled_ui_amount") or {}).get("multiplier") not in (None, "1"))
+        snap["mint_controls"][mint]["scaled_ui_amount"].update(new_multiplier="1", new_multiplier_effective_timestamp=0)
+        token = next(t for t in self.model()["tokens"] if t["mint"] == mint)
+        self.assertEqual(token["share_multiplier"], 1)
+
     def test_unknown_and_malformed_multiplier(self):
         for controls in ({}, {"status": "unknown"}, {"status": "ok", "scaled_ui_amount": {"multiplier": "NaN"}},
                          {"status": "ok", "scaled_ui_amount": {"multiplier": "0"}}):

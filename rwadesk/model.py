@@ -5,14 +5,23 @@ from collections import Counter
 import math
 
 from .calendar import session_at
-from .common import med, number, percentile, read_json, write_json
+from .common import med, number, percentile, read_json, timestamp, write_json
 from .reference import build_reference
 
 
-def share_conversion(price, reference, controls):
+def multiplier_in_force(scaled, at_epoch):
+    """The scheduled newMultiplier once its effective time has passed, else the current one."""
+    effective = scaled.get("new_multiplier_effective_timestamp")
+    if scaled.get("new_multiplier") is not None and isinstance(effective, int) and at_epoch is not None \
+            and effective <= at_epoch:
+        return scaled.get("new_multiplier")
+    return scaled.get("multiplier")
+
+
+def share_conversion(price, reference, controls, at_epoch=None):
     """Return price per share and the SAME effective amount multiplier for fills."""
     scaled = controls.get("scaled_ui_amount") or {}
-    multiplier = number(scaled.get("multiplier"), 1 if not scaled else None)
+    multiplier = number(multiplier_in_force(scaled, at_epoch), 1 if not scaled else None)
     known = controls.get("status") == "ok" and multiplier is not None and multiplier > 0
     effective = multiplier if known else 1
     flag = None
@@ -171,6 +180,7 @@ def headlines(tokens, rwas, fetched_at):
 
 def build(snapshot, universe):
     fetched_at = snapshot["fetched_at"]
+    snapshot_epoch = timestamp(fetched_at).timestamp()
     tokens, rwas = [], []
     for rwa in universe["rwas"]:
         reference = build_reference(rwa, snapshot.get("perps", {}).get(rwa["id"], []), fetched_at)
@@ -182,7 +192,7 @@ def build(snapshot, universe):
             reserve = number(market.get("total_reserve_in_usd"), 0)
             volume = number(market.get("volume_usd_h24"), 0)
             controls = snapshot.get("mint_controls", {}).get(mint) or {"status": "unknown"}
-            conversion = share_conversion(price, reference["price"], controls)
+            conversion = share_conversion(price, reference["price"], controls, snapshot_epoch)
             comparable, reason, ratio = comparability(rwa, conversion["per_share_price"], reference["price"],
                                                        conversion["multiplier_known"])
             tradeable = bool(price and price > 0 and reserve >= 5000)
