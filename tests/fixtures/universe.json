@@ -1,0 +1,71 @@
+{
+  "built_at": "2026-12-03T12:00:00Z",
+  "rwas": [
+    {
+      "id": "acme",
+      "name": "Acme",
+      "symbol": "ACME",
+      "asset_type": "stock",
+      "solana_tokens": [
+        {
+          "mint": "MintA",
+          "coin_id": "minta",
+          "symbol": "ACMx",
+          "name": "ACMx",
+          "issuer": "Issuer A"
+        },
+        {
+          "mint": "MintB",
+          "coin_id": "mintb",
+          "symbol": "ACMb",
+          "name": "ACMb",
+          "issuer": "Issuer B"
+        },
+        {
+          "mint": "MintLow",
+          "coin_id": "mintlow",
+          "symbol": "ACMl",
+          "name": "ACMl",
+          "issuer": "Issuer C"
+        },
+        {
+          "mint": "MintSplit",
+          "coin_id": "mintsplit",
+          "symbol": "ACMs",
+          "name": "ACMs",
+          "issuer": "Issuer D"
+        }
+      ]
+    },
+    {
+      "id": "venture-pre-ipo",
+      "name": "Venture",
+      "symbol": "VTR",
+      "asset_type": "stock",
+      "solana_tokens": [
+        {
+          "mint": "MintPre",
+          "coin_id": "mintpre",
+          "symbol": "VTRp",
+          "name": "VTRp",
+          "issuer": "Issuer E"
+        }
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "symbol": "XAU",
+      "asset_type": "commodity",
+      "solana_tokens": [
+        {
+          "mint": "MintGram",
+          "coin_id": "mintgram",
+          "symbol": "GRAM",
+          "name": "GRAM",
+          "issuer": "Issuer F"
+        }
+      ]
+    }
+  ]
+}

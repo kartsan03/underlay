@@ -1,0 +1,350 @@
+{
+  "fetched_at": "2026-12-03T12:25:01Z",
+  "universe_built_at": "2026-12-03T12:00:00Z",
+  "rwa_count": 3,
+  "mint_count": 6,
+  "rwas_market": {},
+  "tokens": {
+    "MintA": {
+      "price_usd": "204",
+      "decimals": 2,
+      "total_reserve_in_usd": "600000",
+      "volume_usd_h24": "50000",
+      "top_pools": []
+    },
+    "MintB": {
+      "price_usd": "99",
+      "decimals": 2,
+      "total_reserve_in_usd": "600000",
+      "volume_usd_h24": "50000",
+      "top_pools": []
+    },
+    "MintLow": {
+      "price_usd": "104",
+      "decimals": 2,
+      "total_reserve_in_usd": "20000",
+      "volume_usd_h24": "50000",
+      "top_pools": []
+    },
+    "MintSplit": {
+      "price_usd": "1000",
+      "decimals": 2,
+      "total_reserve_in_usd": "600000",
+      "volume_usd_h24": "50000",
+      "top_pools": []
+    },
+    "MintPre": {
+      "price_usd": "150",
+      "decimals": 2,
+      "total_reserve_in_usd": "600000",
+      "volume_usd_h24": "50000",
+      "top_pools": []
+    },
+    "MintGram": {
+      "price_usd": "3.2150722587490153",
+      "decimals": 2,
+      "total_reserve_in_usd": "600000",
+      "volume_usd_h24": "50000",
+      "top_pools": []
+    }
+  },
+  "perps": {
+    "acme": [
+      {
+        "market": "Venue A",
+        "symbol": "ACMEUSDT",
+        "price": "100",
+        "index": 100,
+        "basis": 0.1,
+        "spread": 0.001,
+        "funding_rate": "0.0123",
+        "open_interest": 2000000,
+        "volume_24h": 500000,
+        "contract_type": "perpetual",
+        "last_traded_at": 1796300641,
+        "expired_at": null
+      },
+      {
+        "market": "Venue B",
+        "symbol": "ACMEUSDT",
+        "price": "100",
+        "index": 100,
+        "basis": 0.1,
+        "spread": 0.001,
+        "funding_rate": "0.0123",
+        "open_interest": 2000000,
+        "volume_24h": 500000,
+        "contract_type": "perpetual",
+        "last_traded_at": 1796300641,
+        "expired_at": null
+      }
+    ],
+    "venture-pre-ipo": [
+      {
+        "market": "Venue A",
+        "symbol": "ACMEUSDT",
+        "price": "100",
+        "index": 100,
+        "basis": 0.1,
+        "spread": 0.001,
+        "funding_rate": "0.0123",
+        "open_interest": 2000000,
+        "volume_24h": 500000,
+        "contract_type": "perpetual",
+        "last_traded_at": 1796300641,
+        "expired_at": null
+      },
+      {
+        "market": "Venue B",
+        "symbol": "ACMEUSDT",
+        "price": "100",
+        "index": 100,
+        "basis": 0.1,
+        "spread": 0.001,
+        "funding_rate": "0.0123",
+        "open_interest": 2000000,
+        "volume_24h": 500000,
+        "contract_type": "perpetual",
+        "last_traded_at": 1796300641,
+        "expired_at": null
+      }
+    ],
+    "gold": [
+      {
+        "market": "Venue A",
+        "symbol": "ACMEUSDT",
+        "price": "100",
+        "index": 100,
+        "basis": 0.1,
+        "spread": 0.001,
+        "funding_rate": "0.0123",
+        "open_interest": 2000000,
+        "volume_24h": 500000,
+        "contract_type": "perpetual",
+        "last_traded_at": 1796300641,
+        "expired_at": null
+      },
+      {
+        "market": "Venue B",
+        "symbol": "ACMEUSDT",
+        "price": "100",
+        "index": 100,
+        "basis": 0.1,
+        "spread": 0.001,
+        "funding_rate": "0.0123",
+        "open_interest": 2000000,
+        "volume_24h": 500000,
+        "contract_type": "perpetual",
+        "last_traded_at": 1796300641,
+        "expired_at": null
+      }
+    ]
+  },
+  "jupiter": {
+    "MintA": {
+      "price_used": 200,
+      "decimals": 2,
+      "quotes": [
+        {
+          "side": "sell",
+          "size_usd": 1000,
+          "status": 200,
+          "in_amount": "500",
+          "out_amount": "995000000",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        },
+        {
+          "side": "sell",
+          "size_usd": 10000,
+          "status": 200,
+          "in_amount": "5000",
+          "out_amount": "9800000000",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        },
+        {
+          "side": "sell",
+          "size_usd": 50000,
+          "status": 200,
+          "in_amount": "25000",
+          "out_amount": "45000000000",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        },
+        {
+          "side": "buy",
+          "size_usd": 10000,
+          "status": 200,
+          "in_amount": "10000000000",
+          "out_amount": "4900",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        }
+      ]
+    },
+    "MintB": {
+      "price_used": 100,
+      "decimals": 2,
+      "quotes": [
+        {
+          "side": "sell",
+          "size_usd": 1000,
+          "status": 200,
+          "in_amount": "1000",
+          "out_amount": "999000000",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        },
+        {
+          "side": "sell",
+          "size_usd": 10000,
+          "status": 200,
+          "in_amount": "10000",
+          "out_amount": "10010000000",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        },
+        {
+          "side": "sell",
+          "size_usd": 50000,
+          "status": 200,
+          "in_amount": "50000",
+          "out_amount": "49000000000",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        },
+        {
+          "side": "buy",
+          "size_usd": 10000,
+          "status": 200,
+          "in_amount": "10000000000",
+          "out_amount": "10200",
+          "price_impact_pct": "0.01",
+          "route": [
+            "Synthetic DEX"
+          ],
+          "error": null
+        }
+      ]
+    }
+  },
+  "depth": {
+    "minta": {
+      "mint": "MintA",
+      "tickers": [
+        {
+          "base": "MINTA",
+          "market": "Synthetic DEX",
+          "market_id": "synthetic-solana",
+          "target": "USDC",
+          "cost_to_move_down_usd": 100,
+          "cost_to_move_up_usd": 110,
+          "is_stale": false,
+          "is_anomaly": false
+        }
+      ]
+    }
+  },
+  "mint_controls": {
+    "MintA": {
+      "status": "ok",
+      "program": "spl-token-2022",
+      "freeze_authority": "Authority",
+      "permanent_delegate": null,
+      "controls": [
+        "issuer can freeze accounts"
+      ],
+      "scaled_ui_amount": {
+        "multiplier": "2",
+        "authority": "Authority"
+      }
+    },
+    "MintB": {
+      "status": "ok",
+      "program": "spl-token-2022",
+      "freeze_authority": "Authority",
+      "permanent_delegate": null,
+      "controls": [
+        "issuer can freeze accounts"
+      ],
+      "scaled_ui_amount": {
+        "multiplier": "1",
+        "authority": "Authority"
+      }
+    },
+    "MintLow": {
+      "status": "ok",
+      "program": "spl-token-2022",
+      "freeze_authority": "Authority",
+      "permanent_delegate": null,
+      "controls": [
+        "issuer can freeze accounts"
+      ],
+      "scaled_ui_amount": {
+        "multiplier": "1",
+        "authority": "Authority"
+      }
+    },
+    "MintSplit": {
+      "status": "ok",
+      "program": "spl-token-2022",
+      "freeze_authority": "Authority",
+      "permanent_delegate": null,
+      "controls": [
+        "issuer can freeze accounts"
+      ],
+      "scaled_ui_amount": {
+        "multiplier": "1",
+        "authority": "Authority"
+      }
+    },
+    "MintPre": {
+      "status": "ok",
+      "program": "spl-token-2022",
+      "freeze_authority": "Authority",
+      "permanent_delegate": null,
+      "controls": [
+        "issuer can freeze accounts"
+      ],
+      "scaled_ui_amount": {
+        "multiplier": "1",
+        "authority": "Authority"
+      }
+    },
+    "MintGram": {
+      "status": "ok",
+      "program": "spl-token-2022",
+      "freeze_authority": "Authority",
+      "permanent_delegate": null,
+      "controls": [
+        "issuer can freeze accounts"
+      ],
+      "scaled_ui_amount": {
+        "multiplier": "1",
+        "authority": "Authority"
+      }
+    }
+  }
+}
