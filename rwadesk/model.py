@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import copy
 import math
 
 from .calendar import session_at
@@ -214,7 +215,7 @@ def build(snapshot, universe):
                 return next((q["cost_pct"] for q in ladder if q["side"] == side and q["size_usd"] == 10000), None)
             result = {"mint": mint, "coin_id": token.get("coin_id"), "symbol": token.get("symbol") or "—",
                       "issuer": token.get("issuer") or "Unknown issuer", "rwa_id": rwa["id"],
-                      "asset": rwa.get("name") or rwa["id"], "asset_type": rwa.get("asset_type"),
+                      "asset": rwa.get("name") or rwa["id"], "asset_type": rwa.get("asset_type"), "decimals": decimals,
                       "price_usd": price, "reserve_usd": reserve, "volume_24h_usd": volume, **conversion,
                       "raw_ratio": price / reference["price"] if price is not None and reference["price"] else None,
                       "ratio": ratio, "comparable": comparable, "not_comparable_reason": reason,
@@ -245,12 +246,36 @@ def build(snapshot, universe):
                       "partial_snapshot": bool(snapshot.get("stopped_reason"))}}
 
 
+def slim(derived):
+    """Publish aggregate reference evidence without per-venue contracts or funding rows."""
+    result = copy.deepcopy(derived)
+    for rwa in result["rwas"]:
+        ref = rwa["reference"]
+        for key in ("kept", "dropped"):
+            if isinstance(ref[key], list):
+                ref[key] = dict(sorted(Counter(row["reason"] for row in ref[key]).items()))
+        for hedge in (ref["hedge"], rwa["hedge"]):
+            if isinstance(hedge.get("funding"), list):
+                hedge["funding_venue_count"] = len(hedge.pop("funding"))
+    result.setdefault("notes", {})["slim"] = True
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshot", required=True)
-    parser.add_argument("--universe", required=True)
-    parser.add_argument("--out", required=True)
+    parser.add_argument("--snapshot")
+    parser.add_argument("--universe")
+    parser.add_argument("--out")
+    parser.add_argument("--slim", nargs=2, metavar=("IN", "OUT"))
     args = parser.parse_args(argv)
+    if args.slim:
+        if args.snapshot or args.universe or args.out:
+            parser.error("--slim IN OUT is separate from snapshot modelling")
+        write_json(args.slim[1], slim(read_json(args.slim[0])))
+        print(f"Slim derived -> {args.slim[1]}")
+        return
+    if not all((args.snapshot, args.universe, args.out)):
+        parser.error("--snapshot, --universe and --out are required unless using --slim IN OUT")
     result = build(read_json(args.snapshot), read_json(args.universe))
     write_json(args.out, result)
     h = result["headline"]

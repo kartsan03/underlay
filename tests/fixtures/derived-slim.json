@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "fetched_at": "2026-12-03T12:25:01Z",
+  "headline": {
+    "scope_n": 1,
+    "over_1pct_n": 1,
+    "median_gap": 0.020000000000000018,
+    "p10_gap": 0.020000000000000018,
+    "p90_gap": 0.020000000000000018,
+    "median_abs_gap": 0.020000000000000018,
+    "p90_abs_gap": 0.020000000000000018,
+    "median_largest_sale_within_1pct_usd": 3999.999999999995,
+    "sale_capacity_n": 1,
+    "sale_under_1k_n": 0,
+    "issuer_pairs_apart_n": 0,
+    "not_comparable_n": 0,
+    "not_comparable_reasons": {},
+    "fetched_at": "2026-12-03T12:25:01Z",
+    "session": {
+      "state": "closed",
+      "reason": "overnight",
+      "label": "US regular session closed (overnight)"
+    }
+  },
+  "tokens": [
+    {
+      "mint": "MintA",
+      "coin_id": "minta",
+      "symbol": "ACMx",
+      "issuer": "Issuer A",
+      "rwa_id": "acme",
+      "asset": "Acme",
+      "asset_type": "stock",
+      "decimals": 2,
+      "price_usd": 204.0,
+      "reserve_usd": 600000.0,
+      "volume_24h_usd": 50000.0,
+      "multiplier": 2.0,
+      "share_multiplier": 2.0,
+      "multiplier_known": true,
+      "per_share_price": 102.0,
+      "multiplier_flag": null,
+      "raw_ratio": 2.04,
+      "ratio": 1.02,
+      "comparable": true,
+      "not_comparable_reason": null,
+      "tradeable": true,
+      "in_scope": true,
+      "gap_pct": 0.020000000000000018,
+      "reference_price": 100.0,
+      "reference_quality": "ok",
+      "reference_venue_count": 2,
+      "depth": {
+        "down_usd": 100.0,
+        "up_usd": 110.0,
+        "pools": [
+          {
+            "market": "Synthetic DEX",
+            "market_id": "synthetic-solana",
+            "target": "USDC",
+            "down_usd": 100.0,
+            "up_usd": 110.0
+          }
+        ],
+        "complete": true
+      },
+      "ladder": [
+        {
+          "side": "sell",
+          "size_usd": 1000.0,
+          "status": "ok",
+          "cost_pct": 0.0050000000000000044,
+          "shares": 10.0,
+          "cash_usd": 995.0
+        },
+        {
+          "side": "sell",
+          "size_usd": 10000.0,
+          "status": "ok",
+          "cost_pct": 0.020000000000000018,
+          "shares": 100.0,
+          "cash_usd": 9800.0
+        },
+        {
+          "side": "sell",
+          "size_usd": 50000.0,
+          "status": "ok",
+          "cost_pct": 0.09999999999999998,
+          "shares": 500.0,
+          "cash_usd": 45000.0
+        },
+        {
+          "side": "buy",
+          "size_usd": 10000.0,
+          "status": "ok",
+          "cost_pct": 0.020408163265306145,
+          "shares": 98.0,
+          "cash_usd": 10000.0
+        }
+      ],
+      "sale_capacity": {
+        "largest_sale_within_1pct_usd": 3999.999999999995,
+        "method": "ladder estimate",
+        "status": "interpolated",
+        "lower_usd": 1000.0,
+        "upper_usd": 10000.0
+      },
+      "largest_sale_within_1pct_usd": 3999.999999999995,
+      "buy_10k_cost_pct": 0.020408163265306145,
+      "sell_10k_cost_pct": 0.020000000000000018,
+      "controls": {
+        "status": "ok",
+        "program": "spl-token-2022",
+        "mint_authority": null,
+        "freeze_authority": "Authority",
+        "permanent_delegate": null,
+        "pausable": null,
+        "default_account_state": null,
+        "transfer_fee": null,
+        "transfer_hook": null,
+        "mint_close_authority": null,
+        "scaled_ui_amount": {
+          "multiplier": "2",
+          "authority": "Authority"
+        },
+        "confidential_transfer": null,
+        "controls": [
+          "issuer can freeze accounts"
+        ]
+      },
+      "session": {
+        "state": "closed",
+        "reason": "overnight",
+        "label": "US regular session closed (overnight)"
+      }
+    }
+  ],
+  "rwas": [
+    {
+      "id": "acme",
+      "name": "Acme",
+      "symbol": "ACME",
+      "asset_type": "stock",
+      "reference": {
+        "price": 100.0,
+        "first_median": 100.0,
+        "venue_count": 2,
+        "venue_spread": 0.0,
+        "venue_iqr": 0.0,
+        "quality": "ok",
+        "kept": {
+          "kept": 2
+        },
+        "dropped": {},
+        "hedge": {
+          "total_open_interest_usd": 4000000.0,
+          "open_interest_complete": true,
+          "median_basis": 0.1,
+          "funding_venue_count": 2
+        }
+      },
+      "hedge": {
+        "total_open_interest_usd": 4000000.0,
+        "open_interest_complete": true,
+        "median_basis": 0.1,
+        "funding_venue_count": 2
+      },
+      "comparison": {
+        "issuers": [
+          {
+            "mint": "MintA",
+            "symbol": "ACMx",
+            "issuer": "Issuer A",
+            "gap_pct": 0.020000000000000018,
+            "buy_10k_cost_pct": 0.020408163265306145,
+            "sell_10k_cost_pct": 0.020000000000000018,
+            "in_scope": true
+          }
+        ],
+        "gap_spread": null,
+        "cheapest_buy_10k": {
+          "mint": "MintA",
+          "symbol": "ACMx",
+          "issuer": "Issuer A",
+          "gap_pct": 0.020000000000000018,
+          "buy_10k_cost_pct": 0.020408163265306145,
+          "sell_10k_cost_pct": 0.020000000000000018,
+          "in_scope": true
+        },
+        "best_sell_10k": {
+          "mint": "MintA",
+          "symbol": "ACMx",
+          "issuer": "Issuer A",
+          "gap_pct": 0.020000000000000018,
+          "buy_10k_cost_pct": 0.020408163265306145,
+          "sell_10k_cost_pct": 0.020000000000000018,
+          "in_scope": true
+        }
+      },
+      "mints": [
+        "MintA"
+      ],
+      "session": {
+        "state": "closed",
+        "reason": "overnight",
+        "label": "US regular session closed (overnight)"
+      }
+    }
+  ],
+  "notes": {
+    "percentage_units": "fraction",
+    "not_comparable_scope": "tradeable tokens",
+    "headline_assets": "stocks, ETFs and gold",
+    "reference": "perp index median, not exchange quote",
+    "sale_median": "numeric capacities only; under-$1k and missing capacities excluded; estimates and lower bounds included",
+    "partial_snapshot": false,
+    "slim": true
+  }
+}

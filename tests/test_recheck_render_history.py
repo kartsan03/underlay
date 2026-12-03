@@ -102,8 +102,11 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links, self.table_depth, self.outside = [], 0, []
+        self.script_depth = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.script_depth += 1
         if tag == "table":
             self.table_depth += 1
         for key, value in attrs:
@@ -111,11 +114,13 @@ class Links(HTMLParser):
                 self.links.append(value)
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.script_depth -= 1
         if tag == "table":
             self.table_depth -= 1
 
     def handle_data(self, text):
-        if self.table_depth == 0:
+        if self.table_depth == 0 and not self.script_depth:
             self.outside.append(text)
 
 
@@ -136,7 +141,7 @@ class RenderTests(OfflineTest):
                     self.assertIn("On-chain data provided by GeckoTerminal", html)
                     self.assertIn("coingecko-lockup-dark-bg.svg", html)
                     self.assertIn("geckoterminal-lockup-light-bg.svg", html)
-                    self.assertNotRegex(html, r"\b(?:NaN|None|null|undefined)\b")
+                    self.assertNotRegex(re.sub(r'<script\b.*?</script>', '', html, flags=re.S), r"\b(?:NaN|None|null|undefined)\b")
                     self.assertNotIn(SECRET, html)
                     self.assertEqual(html.count("<table>"), html.count('</table></div><p class="sources">Sources:'))
                     self.assertNotRegex(html, r'<script[^>]+src="https?://')
@@ -186,7 +191,7 @@ class RenderTests(OfflineTest):
         empty = build({"fetched_at": self.snapshot["fetched_at"]}, self.universe)
         html = index_page(empty)
         self.assertIn("0 of 0", html)
-        self.assertNotRegex(html, r"\b(?:NaN|None|null|undefined)\b")
+        self.assertNotRegex(re.sub(r'<script\b.*?</script>', '', html, flags=re.S), r"\b(?:NaN|None|null|undefined)\b")
 
     def test_history_strip_and_closed_bands(self):
         h = self.d["headline"]
@@ -195,7 +200,7 @@ class RenderTests(OfflineTest):
         self.assertIn("Over 1% by snapshot", html)
         self.assertIn('class="closed"', html)
         self.assertIn("midpoint boundaries", html)
-        self.assertNotRegex(html, r"\b(?:NaN|None|null|undefined)\b")
+        self.assertNotRegex(re.sub(r'<script\b.*?</script>', '', html, flags=re.S), r"\b(?:NaN|None|null|undefined)\b")
 
     def test_theme_toggle_behaviour(self):
         setup = """
