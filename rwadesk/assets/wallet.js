@@ -255,6 +255,13 @@
         const {token, shares, value, frozen} = holding, row = node('tr');
         const name = node('td', token.symbol + ' · ' + token.issuer);
         if (frozen) name.append(node('span', 'Frozen', 'bad'));
+        if (token.tradeable === false) {
+          row.append(name, node('td', fmt(shares)), node('td', '—'), node('td', '—'),
+            node('td', 'No DEX exit at size (reserve under $5k): exit through the issuer', 'bad'),
+            node('td', '—'), node('td', 'unknown'), node('td', '—'), node('td', ''));
+          tbody.append(row);
+          continue;
+        }
         const gap = node('td', percent(token.gap_pct), Math.abs(token.gap_pct) > .01 ? 'bad' : '');
         const rung = nearestRung(token.ladder, value);
         const cost = node('td', rung ? 'Selling it now costs ' + percent(rung.cost_pct) + ' vs the reference' : 'Sell cost unavailable');
@@ -269,7 +276,7 @@
         const cap = node('td', capacity(token.sale_capacity), token.sale_capacity?.status === 'under $1k' ? 'bad' : '');
         const controls = node('td', token.controls.flags.join(' · ') || 'No controls reported');
         const alternative = token.cheaper_issuer;
-        const cheaper = node('td', alternative ? alternative.issuer + ' · ' + alternative.symbol + ' · gap ' + percent(alternative.gap_pct) +
+        const cheaper = node('td', alternative ? alternative.issuer + ' · ' + alternative.symbol + ' · Last trade vs reference ' + percent(alternative.gap_pct) +
           ' · buy $10k cost ' + percent(alternative.buy_10k_cost_pct) : '—');
         const swap = node('td'), host = node('td', undefined, 'swap-host'), inline = node('tr');
         host.colSpan = 9; inline.append(host); inline.hidden = true;

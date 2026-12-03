@@ -77,7 +77,8 @@ class HistoryTests(OfflineTest):
     def test_summary_small_derived_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             row = summarize(build(self.snapshot, self.universe), tmp)
-            self.assertEqual(set(row), {"fetched_at", "session", "scope_n", "over_1pct_n", "median_abs_gap", "p90_abs_gap"})
+            self.assertEqual(set(row), {"fetched_at", "session", "scope_n", "over_1pct_n", "median_abs_gap", "p90_abs_gap",
+                                        "sell_10k_over_1pct_n", "median_sell_10k_pct"})
             self.assertEqual(len(list(Path(tmp).glob("*.json"))), 1)
             self.assertEqual(row["scope_n"], 2)
 
@@ -152,7 +153,8 @@ class RenderTests(OfflineTest):
     def test_primary_equals_derived_and_per_share_value(self):
         html = index_page(self.d)
         self.assertIn('<div class="primary" id="primary">1 of 2</div>', html)
-        self.assertIn("$102.00", html)
+        self.assertIn("+2.00%", html)
+        self.assertIn("$102.00", asset_page(self.d, self.d["rwas"][0]))
         self.assertIn("perp index median, not the exchange quote", html)
         self.assertIn("reserve ≥ $25k", html)
         self.assertIn("ladder estimate", html)
@@ -195,9 +197,9 @@ class RenderTests(OfflineTest):
 
     def test_history_strip_and_closed_bands(self):
         h = self.d["headline"]
-        history = [{k: h[k] for k in ("fetched_at", "session", "scope_n", "over_1pct_n", "median_abs_gap", "p90_abs_gap")}]
+        history = [{k: h[k] for k in ("fetched_at", "session", "scope_n", "sell_10k_over_1pct_n", "median_sell_10k_pct")}]
         html = index_page(self.d, history)
-        self.assertIn("Over 1% by snapshot", html)
+        self.assertIn("Sell $10k cost over 1% by snapshot", html)
         self.assertIn('class="closed"', html)
         self.assertIn("midpoint boundaries", html)
         self.assertNotRegex(re.sub(r'<script\b.*?</script>', '', html, flags=re.S), r"\b(?:NaN|None|null|undefined)\b")

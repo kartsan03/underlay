@@ -22,7 +22,7 @@ class RoundTwoTests(OfflineTest):
         html = render.index_page(self.d)
         main = re.search(r'<section id="tokens">(.*?)</section>', html, re.S)[1]
         self.assertNotIn('ACMl', main)
-        self.assertLess(main.index('ACMb'), main.index('ACMx'))
+        self.assertLess(main.index('ACMx'), main.index('ACMb'))
         outside = re.search(r'<section id="outside-scope">(.*?)</section>', html, re.S)
         self.assertIsNotNone(outside)
         self.assertIn('Outside headline scope', outside[1])
@@ -30,7 +30,7 @@ class RoundTwoTests(OfflineTest):
             self.assertIn(reason, outside[1])
         self.assertLess(html.index('id="tokens"'), html.index('id="outside-scope"'))
         self.assertLess(html.index('id="outside-scope"'), html.index('id="not-comparable"'))
-        self.assertLess(html.index('id="not-comparable"'), html.index('id="your-holdings"'))
+        self.assertLess(html.index('id="your-holdings"'), html.index('id="tokens"'))
 
     def test_cost_over_100_capped_on_all_snapshot_surfaces(self):
         token = self.d['tokens'][0]
@@ -71,8 +71,8 @@ class RoundTwoTests(OfflineTest):
         self.assertRegex(css, r'\.strip\{[^}]*width:100%;height:auto')
         html = render.index_page(self.d)
         self.assertIn('viewBox="0 0 1000 108"', html)
-        self.assertEqual(html.count('<svg'), 1)
-        self.assertEqual(html.count('<circle'), self.d['headline']['scope_n'])
+        self.assertEqual(html.count('<svg'), 2)
+        self.assertEqual(html.count('<circle'), 2 * self.d['headline']['scope_n'])
 
     def test_multiplier_future_action_with_utc_date_and_in_force(self):
         scaled = self.snapshot['mint_controls']['MintA']['scaled_ui_amount']

@@ -20,7 +20,14 @@
       "state": "closed",
       "reason": "overnight",
       "label": "US regular session closed (overnight)"
-    }
+    },
+    "sell_10k_over_1pct_n": 1,
+    "sell_10k_no_route_n": 0,
+    "median_sell_10k_pct": 0.020000000000000018,
+    "median_buy_10k_pct": 0.020408163265306145,
+    "median_round_trip_10k_pct": 0.04040816326530616,
+    "median_depth_down_usd": 100.0,
+    "last_trade_holds_1k_n": 0
   },
   "tokens": [
     {
@@ -132,7 +139,11 @@
         "state": "closed",
         "reason": "overnight",
         "label": "US regular session closed (overnight)"
-      }
+      },
+      "exec_sell_1k_pct": -0.0050000000000000044,
+      "exec_buy_1k_pct": null,
+      "exec_mid_gap_pct": null,
+      "round_trip_10k_pct": 0.04040816326530616
     }
   ],
   "rwas": [

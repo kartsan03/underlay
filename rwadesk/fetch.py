@@ -147,6 +147,7 @@ def fetch_snapshot(universe, client, *, no_jupiter=False, no_depth=False, no_rpc
                 if reserve >= 500000:
                     sizes += [250000, 1000000]
                 rows = [quote(client, mint, price, decimals, "sell", size) for size in sizes]
+                rows.insert(1, quote(client, mint, price, decimals, "buy", 1000))
                 if reserve >= 5000:
                     rows.append(quote(client, mint, price, decimals, "buy", 10000))
                 snapshot["jupiter"][mint] = {"price_used": price, "decimals": decimals, "quotes": rows}

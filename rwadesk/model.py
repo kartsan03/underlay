@@ -168,6 +168,16 @@ def headlines(tokens, rwas, fetched_at):
             if t["largest_sale_within_1pct_usd"] is not None]
     excluded = [t for t in tokens if t["tradeable"] and not t["comparable"]]
     return {"scope_n": len(scope), "over_1pct_n": sum(abs(g) > .01 + 1e-12 for g in gaps),
+            "sell_10k_over_1pct_n": sum(t["sell_10k_cost_pct"] is None or t["sell_10k_cost_pct"] > .01 + 1e-12 for t in scope),
+            "sell_10k_no_route_n": sum(t["sell_10k_cost_pct"] is None for t in scope),
+            "median_sell_10k_pct": med([t["sell_10k_cost_pct"] for t in scope]),
+            "median_buy_10k_pct": med([t["buy_10k_cost_pct"] for t in scope]),
+            "median_round_trip_10k_pct": med([t["round_trip_10k_pct"] for t in scope]),
+            "median_depth_down_usd": med([t["depth"]["down_usd"] for t in scope]),
+            "last_trade_holds_1k_n": sum(
+                t["gap_pct"] > .01 + 1e-12 and t["exec_sell_1k_pct"] is not None and t["exec_sell_1k_pct"] > .01 + 1e-12
+                or t["gap_pct"] < -.01 - 1e-12 and t["exec_buy_1k_pct"] is not None and t["exec_buy_1k_pct"] < -.01 - 1e-12
+                for t in scope),
             "median_gap": med(gaps), "p10_gap": percentile(gaps, .1), "p90_gap": percentile(gaps, .9),
             "median_abs_gap": med([abs(g) for g in gaps]),
             "p90_abs_gap": percentile([abs(g) for g in gaps], .9),
@@ -211,8 +221,10 @@ def build(snapshot, universe):
             if isinstance(recorded_bisect, dict):
                 ladder += [dict(quote_cost(q, decimals, conversion["share_multiplier"], reference["price"], comparable),
                                 refine=True) for q in recorded_bisect.get("quotes", [])]
-            def cost(side):
-                return next((q["cost_pct"] for q in ladder if q["side"] == side and q["size_usd"] == 10000), None)
+            def cost(side, size=10000):
+                return next((q["cost_pct"] for q in ladder if q["side"] == side and q["size_usd"] == size), None)
+            sell_1k, buy_1k = cost("sell", 1000), cost("buy", 1000)
+            sell_10k, buy_10k = cost("sell"), cost("buy")
             result = {"mint": mint, "coin_id": token.get("coin_id"), "symbol": token.get("symbol") or "—",
                       "issuer": token.get("issuer") or "Unknown issuer", "rwa_id": rwa["id"],
                       "asset": rwa.get("name") or rwa["id"], "asset_type": rwa.get("asset_type"), "decimals": decimals,
@@ -226,7 +238,11 @@ def build(snapshot, universe):
                       "depth": token_depth(mint, snapshot.get("depth", {}).get(token.get("coin_id"))),
                       "ladder": ladder, "sale_capacity": capacity,
                       "largest_sale_within_1pct_usd": capacity["largest_sale_within_1pct_usd"],
-                      "buy_10k_cost_pct": cost("buy"), "sell_10k_cost_pct": cost("sell"),
+                      "buy_10k_cost_pct": buy_10k, "sell_10k_cost_pct": sell_10k,
+                      "exec_sell_1k_pct": -sell_1k if sell_1k is not None else None,
+                      "exec_buy_1k_pct": buy_1k,
+                      "exec_mid_gap_pct": (buy_1k - sell_1k) / 2 if buy_1k is not None and sell_1k is not None else None,
+                      "round_trip_10k_pct": buy_10k + sell_10k if buy_10k is not None and sell_10k is not None else None,
                       "controls": {k: controls.get(k) for k in (
                           "status", "program", "mint_authority", "freeze_authority", "permanent_delegate",
                           "pausable", "default_account_state", "transfer_fee", "transfer_hook",
@@ -279,7 +295,7 @@ def main(argv=None):
     result = build(read_json(args.snapshot), read_json(args.universe))
     write_json(args.out, result)
     h = result["headline"]
-    print(f"Model: {h['over_1pct_n']} of {h['scope_n']} >1%; derived -> {args.out}")
+    print(f"Model: {h['sell_10k_over_1pct_n']} of {h['scope_n']} cost >1% to sell $10k; derived -> {args.out}")
 
 
 if __name__ == "__main__":

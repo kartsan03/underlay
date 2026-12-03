@@ -32,12 +32,24 @@ copies. Asset pages display those counts with an omission note.
 
 ## Your holdings and swaps
 
-The first table contains only headline-scope tokens, sorted by absolute gap.
+The headline counts tokens costing more than 1% to sell $10k against the
+perp-index reference, including missing $10k routes (disclosed separately).
+Small secondary values show median sell, buy and round trip $10k costs,
+CoinGecko depth −2%, and last-trade gaps over 1% that hold at $1k executable
+prices. Missing values are excluded from medians. A positive last-trade gap
+holds only when the $1k sell price remains over +1%; a negative one needs the
+$1k buy price below −1%. Missing quotes cannot confirm a gap.
+
+The main snapshot table contains only headline-scope tokens, sorted by sell
+$10k cost descending, with missing routes first.
 Comparable tradeable tokens outside that scope have a separate table with
 reserve, volume and reference-quality reasons. Non-comparable tokens follow.
 On asset pages, the controls table shows the multiplier in force at the
 snapshot, plus scheduled multiplier changes with UTC dates. Costs beyond
 ±100% use a capped display label; the derived data retains the exact value.
+The hero strip plots sell $10k cost from 0% to 5%; triangles at the right edge
+mark costs above 5% or missing routes. History plots the same headline count;
+older observations without it are omitted.
 
 Under **Your holdings**, enter a Solana address and choose **Look up**, or use
 **Connect wallet** when a Wallet Standard wallet registers. Multiple wallets
@@ -48,11 +60,18 @@ server and stores no address. The browser never calls Solana RPC.
 Each tracked holding sums Jupiter's `uiAmount` across token accounts; those
 amounts already include Token-2022 scaling. Rows sort by value at the snapshot
 reference, flag frozen accounts, show issuer powers, and identify an issuer
-with a lower gap or lower $10k buy cost for the same asset. Tokens outside the
-derived universe are counted separately. The displayed sale cost comes from
+with a lower “Last trade vs reference” value or lower $10k buy cost for the
+same asset. Tokens outside the derived universe are counted separately.
+The displayed sale cost comes from
 the nearest dollar-size snapshot rung, including a failed route; its size and
 snapshot time remain visible. It is an estimate for the holding, not a fresh
 executable quote.
+
+Full holdings facts are included only for tradeable tokens (positive price,
+reserve at least $5k). Other mints retain identity fields and show
+“No DEX exit at size (reserve under $5k): exit through the issuer”, with
+controls unknown. The rendered index loads this pruned data from local
+`assets/tokens.js`, which works with `file://` and keeps the HTML small.
 
 Choose **Swap**, then a target of USDC or the cheaper issuer's token. The
 default sale is the smaller of the holding and $50 at the reference. Amounts
@@ -107,7 +126,12 @@ python3 -m rwadesk.fetch --universe data/universe.json --out data/snapshots/2026
 ```
 
 Fetch supports `--no-jupiter`, `--no-depth`, `--no-rpc`. Explicit runs quote on
-every invocation, including odd UTC hours. Depth and RPC controls cover
+every invocation, including odd UTC hours. Every quoted mint (reserve at
+least $1k) gets both sell and buy $1k rungs. The executable mid averages those
+two effective per-share prices before comparing with the reference; it is
+unknown if either quote is missing. Round trip $10k adds buy and sell costs,
+and is unknown if either is missing. Old snapshots without buy $1k still model.
+Depth and RPC controls cover
 tradeable mints (price positive, reserve at least $5k); skipped or unavailable
 controls remain unknown, including the multiplier. Headline scope includes
 stocks, ETFs and gold, with reserve at least $25k, volume positive, comparable
@@ -132,12 +156,14 @@ the generated Method page for the full rules.
 
 ## Real versus simplified
 
-CoinGecko supplies the measured headline: per-share on-chain token prices
-from `/onchain/networks/solana/tokens/multi`, compared with the median fresh
-index from `/derivatives`. `/rwas/{id}?tokens=true` supplies identity and
+The measured headline uses Jupiter quote API execution costs against
+CoinGecko's median fresh index from `/derivatives`.
+CoinGecko `/onchain/networks/solana/tokens/multi` supplies the last-trade price,
+reserve and volume. A last trade can be a buy or a sell; the cost to sell or
+buy now comes from executable quotes. `/rwas/{id}?tokens=true` supplies identity and
 issuer mapping; `/coins/{id}/tickers?depth=true` supplies pool depth. These
-sources are named alongside the generated tables. Jupiter verifies
-size-specific execution costs and supplies live holdings and swap execution;
+sources are named alongside the generated tables. Jupiter supplies
+size-specific execution costs, live holdings and swap execution;
 it does not replace the CoinGecko reference.
 
 The snapshot reference is not live during wallet interaction. Current balances

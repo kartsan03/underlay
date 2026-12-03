@@ -172,6 +172,20 @@ def replay_token(rwa, token, snapshot, ref):
         capacity_status = "not comparable"
     costs = {side: next((q["cost"] for q in ladder if q["side"] == side and q["size"] == 10000), None)
              for side in ("buy", "sell")}
+    sell_1k = next((q["cost"] for q in ladder if q["side"] == "sell" and q["size"] == 1000), None)
+    buy_1k = next((q["cost"] for q in ladder if q["side"] == "buy" and q["size"] == 1000), None)
+    entry = snapshot.get("depth", {}).get(token.get("coin_id")) or {}
+    depths = []
+    if not entry.get("mint") or entry["mint"].upper() == mint.upper():
+        for row in entry.get("tickers", []):
+            base = row.get("base")
+            if base is None:
+                base = entry.get("mint", "")
+            if str(base).upper() != mint.upper() or row.get("is_stale") or row.get("is_anomaly"):
+                continue
+            value = numeric(row.get("cost_to_move_down_usd"))
+            if value is not None and value >= 0:
+                depths.append(value)
     return {"multiplier": multiplier if known else None, "multiplier_known": known,
             "share_multiplier": effective, "per_share_price": per_share, "multiplier_flag": flag,
             "raw_ratio": price / reference if price is not None and reference else None,
@@ -180,6 +194,11 @@ def replay_token(rwa, token, snapshot, ref):
             "reference_price": reference, "reference_venue_count": ref["venue_count"], "reference_quality": ref["quality"],
             "largest_sale_within_1pct_usd": capacity, "sale_capacity": {"status": capacity_status},
             "buy_10k_cost_pct": costs["buy"], "sell_10k_cost_pct": costs["sell"],
+            "exec_sell_1k_pct": -sell_1k if sell_1k is not None else None,
+            "exec_buy_1k_pct": buy_1k,
+            "exec_mid_gap_pct": (buy_1k - sell_1k) / 2 if buy_1k is not None and sell_1k is not None else None,
+            "round_trip_10k_pct": costs["buy"] + costs["sell"] if all(v is not None for v in costs.values()) else None,
+            "depth": {"down_usd": math.fsum(depths) if depths else None},
             "session": session_at(snapshot["fetched_at"], rwa.get("asset_type"))}
 
 
@@ -241,6 +260,16 @@ def recheck(snapshot, universe, derived):
     caps = [t["largest_sale_within_1pct_usd"] for t in scope if t["largest_sale_within_1pct_usd"] is not None]
     excluded = [t for t in tokens if t["tradeable"] and not t["comparable"]]
     expected = {"scope_n": len(scope), "over_1pct_n": sum(abs(g) > .01 + 1e-12 for g in gaps),
+                "sell_10k_over_1pct_n": sum(t["sell_10k_cost_pct"] is None or t["sell_10k_cost_pct"] > .01 + 1e-12 for t in scope),
+                "sell_10k_no_route_n": sum(t["sell_10k_cost_pct"] is None for t in scope),
+                "median_sell_10k_pct": middle([t["sell_10k_cost_pct"] for t in scope]),
+                "median_buy_10k_pct": middle([t["buy_10k_cost_pct"] for t in scope]),
+                "median_round_trip_10k_pct": middle([t["round_trip_10k_pct"] for t in scope]),
+                "median_depth_down_usd": middle([t["depth"]["down_usd"] for t in scope]),
+                "last_trade_holds_1k_n": sum(
+                    t["gap_pct"] > .01 + 1e-12 and t["exec_sell_1k_pct"] is not None and t["exec_sell_1k_pct"] > .01 + 1e-12
+                    or t["gap_pct"] < -.01 - 1e-12 and t["exec_buy_1k_pct"] is not None and t["exec_buy_1k_pct"] < -.01 - 1e-12
+                    for t in scope),
                 "median_gap": middle(gaps), "p10_gap": quantile(gaps, .1), "p90_gap": quantile(gaps, .9),
                 "median_abs_gap": middle([abs(g) for g in gaps]), "p90_abs_gap": quantile([abs(g) for g in gaps], .9),
                 "median_largest_sale_within_1pct_usd": middle(caps), "sale_capacity_n": len(caps),

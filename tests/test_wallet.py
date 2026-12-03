@@ -34,6 +34,22 @@ class WalletTests(OfflineTest):
         assert.equal(parsed.rows[2].shares,.25);
         """)
 
+    def test_nontradeable_holding_identity_no_exit_unknown_controls_and_no_swap(self):
+        self.snapshot['tokens']['MintLow']['total_reserve_in_usd'] = 4999
+        self.node("""
+        const token=input.tokens.find(t=>t.mint==='MintLow');
+        assert.equal(token.tradeable,false); assert.equal(token.controls,undefined);
+        const b=createBrowser({holdings:{tokens:{MintLow:[{uiAmount:2,isFrozen:true}]}}});
+        b.elements['holdings-address'].value=address; await b.elements['holdings-lookup'].click();
+        const row=b.elements['holdings-body'].children[0];
+        assert.match(row.children[0].textContent,/ACMl/); assert.match(row.children[0].textContent,/Frozen/);
+        assert.equal(row.children[1].textContent,'2'); assert.equal(row.children[2].textContent,'—');
+        assert.equal(row.children[4].textContent,'No DEX exit at size (reserve under $5k): exit through the issuer');
+        assert.equal(row.children[6].textContent,'unknown'); assert.equal(row.children[8].children.length,0);
+        assert.equal(b.elements['holdings-other'].textContent,'0 other tokens not covered');
+        assert.equal(b.calls.length,1);
+        """)
+
     def test_nearest_rung_including_failed_route_and_tie(self):
         self.node("""
         const ladder=[{side:'buy',size_usd:500,cost_pct:.5},{side:'sell',size_usd:1000,cost_pct:.01},

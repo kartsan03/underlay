@@ -28,22 +28,23 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:400 var(
 a{color:inherit;text-underline-offset:3px}a:hover{text-decoration:underline}
 h1,h2,h3,strong,b,th{font-weight:500}h1,h2,h3{font-size:var(--t-secondary);margin:0 0 16px}
 p{margin:8px 0}.meta,.sources{font-size:var(--t-meta);color:var(--ink-2)}.muted{color:var(--ink-2)}
-.wrap{max-width:1440px;margin:auto;padding:0 24px;overflow-wrap:anywhere}.topbar{border-bottom:1px solid var(--line)}
+.wrap{max-width:1440px;margin:auto;padding:0 24px;overflow-wrap:break-word}.topbar{border-bottom:1px solid var(--line)}
 .header-line{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}button,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:4px 8px;max-width:100%}button{cursor:pointer}button:disabled{color:var(--ink-2);cursor:default}[hidden]{display:none!important}
-.wrap,.header-line>*,.kpi>*,.secondaries,.metric{min-width:0}.meta,.scope,.sources,.header-line,.swap-panel{overflow-wrap:anywhere}
+.wrap,.header-line>*,.kpi>*,.secondaries,.metric{min-width:0}.sources{overflow-wrap:anywhere}
 .wallet-controls,.swap-inputs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.wallet-controls input{width:26em;min-width:0}.swap-panel{border-top:1px solid var(--line);padding:12px 0;margin-top:12px}.swap-panel label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.swap-panel input{width:12em}.swap-panel p{white-space:normal}.swap-host{min-width:0}
 .kpi{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:32px 0 24px}.primary{font-size:var(--t-primary);font-weight:500;line-height:1;letter-spacing:-.02em;white-space:nowrap;margin-bottom:12px}
 .scope{max-width:66ch;color:var(--ink-2)}.secondaries{display:flex;flex-wrap:wrap;gap:16px 28px}.metric{display:flex;flex-direction:column;text-decoration:none}.sec{font-size:var(--t-secondary);font-weight:500}
 section{margin:28px 0 36px}.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;font-size:var(--t-base)}
 th{text-align:left;color:var(--ink-2);background:var(--surface);white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
-th:first-child,td:first-child{padding-left:0}td{min-width:108px}td:first-child{min-width:152px}.numeric{white-space:nowrap}td small{display:block;font-size:var(--t-meta);color:var(--ink-2)}
+th:first-child,td:first-child{padding-left:0}td{min-width:108px;overflow-wrap:break-word}td:first-child{min-width:152px}.numeric{white-space:nowrap}td small{display:block;font-size:var(--t-meta);color:var(--ink-2)}
 .sources{margin:10px 0 0}.bad{background:var(--accent);color:var(--accent-ink);padding:1px 4px}.code{font:400 var(--t-meta)/1.5 'Space Mono',monospace;overflow-wrap:anywhere}
-.strip{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}.axis,.tick,.history-line{stroke:var(--line);stroke-width:1}.point{fill:var(--ink)}.problem{fill:var(--accent)}.closed{fill:var(--surface)}.strip text{fill:var(--ink-2);font:400 var(--t-meta) 'Space Grotesk',sans-serif}.history-line{fill:none;stroke:var(--ink)}
+.strip.phone-strip{display:none}.strip{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}.axis,.tick,.history-line{stroke:var(--line);stroke-width:1}.point{fill:var(--ink)}.problem{fill:var(--accent)}.closed{fill:var(--surface)}.strip text{fill:var(--ink-2);font:400 var(--t-meta) 'Space Grotesk',sans-serif}.history-line{fill:none;stroke:var(--ink)}
 .method{max-width:88ch}.method section{border-top:1px solid var(--line);padding-top:20px}.method h2{font-size:var(--t-secondary)}
 footer{border-top:1px solid var(--line);padding:24px 0;margin-top:48px}.attribution{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.attr-item{display:inline-flex;align-items:center;gap:10px;color:var(--ink-2);text-decoration:none}.attr-item img{height:22px;width:auto;filter:grayscale(1)}.logo-dark{display:block}.logo-light{display:none}html[data-theme=light] .logo-dark{display:none}html[data-theme=light] .logo-light{display:block}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-@media(max-width:700px){.wrap{padding:0 16px}.header-line{padding-top:12px;padding-bottom:12px;align-items:flex-start}.header-line>*{max-width:100%}.kpi{flex-direction:column;align-items:stretch;gap:20px}.secondaries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.primary{font-size:var(--t-primary);white-space:normal;overflow-wrap:anywhere}.strip-wrap{min-width:0}.attribution{align-items:flex-start;flex-direction:column}td{padding:10px}}
+@media(max-width:700px){.wrap{padding:0 16px}.header-line{padding-top:12px;padding-bottom:12px;align-items:flex-start}.header-line>*{max-width:100%}.kpi{flex-direction:column;align-items:stretch;gap:20px}.secondaries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.primary{font-size:var(--t-primary);white-space:normal;overflow-wrap:break-word}.strip-wrap{min-width:0}.attribution{align-items:flex-start;flex-direction:column}td{padding:10px}}
+@media(max-width:599px){.strip.desktop-strip{display:none}.strip.phone-strip{display:block}}
 """
 
 THEME_JS = """(() => {
@@ -65,9 +66,9 @@ SOURCES = {
     "reference": "Reference: CoinGecko /derivatives index, median of venues",
     "price": "Price, reserve, volume: CoinGecko /onchain/networks/solana/tokens/multi",
     "depth": "Depth: CoinGecko /coins/{id}/tickers?depth=true, ±2% per pool summed",
-    "fills": "Fills and sale capacity: Jupiter quote API, cost vs reference",
+    "fills": "Sell $1k, sell $10k, buy $10k, round trip $10k and sale capacity: Jupiter quote API, cost measured against the CoinGecko /derivatives index",
     "controls": "Controls and multiplier: Solana RPC getMultipleAccounts mint account",
-    "gap": "Gap: onchain tokens/multi price ÷ mint multiplier ÷ /derivatives reference − 1",
+    "gap": "Last trade vs reference: CoinGecko /onchain/networks/solana/tokens/multi price ÷ mint multiplier ÷ /derivatives reference − 1",
     "hedge": "Index, price, basis, raw funding, open interest, trade age: CoinGecko /derivatives",
 }
 
@@ -149,49 +150,65 @@ def page(title, body, derived, prefix="", wallet=False):
             + ('<script id="wallet-script">' + WALLET_JS + '</script>' if wallet else '') + '</body></html>')
 
 
-def gap_strip(tokens):
-    dots = []
-    for i, t in enumerate(sorted(tokens, key=lambda x: x["gap_pct"])):
-        gap = t["gap_pct"]
-        x = 40 + (min(.03, max(-.03, gap)) + .03) / .06 * 920
-        y = 30 + (i % 5) * 9
-        cls = "problem" if abs(gap) > .01 + 1e-12 else "point"
-        title = f'<title>{esc(t["symbol"])} · {pct(gap)}' + (" · clipped at axis limit" if abs(gap) > .03 else "") + "</title>"
-        shape = (f'<path class="{cls}" d="M{x-4},{y+4} L{x+4},{y+4} L{x},{y-4} Z">{title}</path>'
-                 if abs(gap) > .03 else f'<circle class="{cls}" cx="{x:.3f}" cy="{y}" r="3">{title}</circle>')
-        dots.append(f'<a href="asset/{slug(t["rwa_id"])}.html">{shape}</a>')
-    ticks = "".join(f'<line class="tick" x1="{x}" x2="{x}" y1="74" y2="80"/><text x="{x}" y="99" text-anchor="middle">{label}</text>'
-                    for x, label in ((40, "−3%"), (346.67, "−1%"), (500, "0%"), (653.33, "+1%"), (960, "+3%")))
-    return ('<section aria-label="Gap distribution"><div class="strip-wrap"><svg class="strip" viewBox="0 0 1000 108" role="img" aria-label="One dot per in-scope token, gap from minus 3 to plus 3 percent">'
-            '<line class="axis" x1="40" x2="960" y1="74" y2="74"/>' + ticks + "".join(dots)
-            + '</svg></div><p class="sources">Sources: ' + esc(SOURCES["gap"])
-            + ' · One dot per in-scope token · Triangles mark clipped values · Accent: |gap| &gt; 1%</p></section>')
+def cost_strip(tokens):
+    views = []
+    for width, height, cls in ((1000, 108, "desktop-strip"), (360, 180, "phone-strip")):
+        left, right = 24, width - 24
+        baseline = height - 34
+        dots = []
+        for i, t in enumerate(sorted(tokens, key=lambda t: (t["sell_10k_cost_pct"] is None, t["sell_10k_cost_pct"] or 0))):
+            cost = t["sell_10k_cost_pct"]
+            clipped = cost is None or cost > .05
+            x = left + min(.05, max(0, cost if cost is not None else .05)) / .05 * (right - left)
+            y = 24 + i % 5 * (24 if width == 360 else 9)
+            problem = cost is None or cost > .01 + 1e-12
+            dot_cls = "problem" if problem else "point"
+            title = (f'<title>{esc(t["symbol"])} · Sell $10k cost '
+                     + (cost_pct(cost) if cost is not None else "no $10k route")
+                     + (" · clipped at axis limit" if clipped or cost is not None and cost < 0 else "") + '</title>')
+            shape = (f'<path class="{dot_cls}" d="M{x-4:.2f},{y+4} L{x+4:.2f},{y+4} L{x:.2f},{y-4} Z">{title}</path>'
+                     if clipped else f'<circle class="{dot_cls}" cx="{x:.2f}" cy="{y}" r="3">{title}</circle>')
+            dots.append(f'<a href="asset/{slug(t["rwa_id"])}.html">{shape}</a>')
+        ticks = "".join(f'<text x="{left + value / 5 * (right-left):.2f}" y="{height-9}" text-anchor="middle">{value}%</text>'
+                        for value in (0, 1, 3, 5))
+        views.append(f'<svg class="strip {cls}" viewBox="0 0 {width} {height}" role="img" aria-label="Sell $10k cost, 0 to 5 percent; one marker per in-scope token">'
+                     f'<line class="axis" x1="{left}" x2="{right}" y1="{baseline}" y2="{baseline}"/>'
+                     + ticks + "".join(dots) + '</svg>')
+    return ('<section aria-label="Executable sell cost distribution"><div class="strip-wrap">' + "".join(views)
+            + '</div><p class="sources">Sources: ' + esc(SOURCES["fills"])
+            + ' · One marker per in-scope token · Triangles: above 5% or no $10k route · Negative costs at 0% · Accent: cost &gt; 1% or no route</p></section>')
 
 
 def history_strip(history):
+    history = sorted([r for r in history or [] if r.get("sell_10k_over_1pct_n") is not None], key=lambda r: r["fetched_at"])
     if not history:
         return ""
-    history = sorted(history, key=lambda r: r["fetched_at"])
     times = [timestamp(r["fetched_at"]).timestamp() for r in history]
     span = times[-1] - times[0]
-    xs = [40 + (t - times[0]) / span * 920 if span else 500 for t in times]
-    maximum = max(1, max(r["over_1pct_n"] for r in history))
-    ys = [76 - 50 * r["over_1pct_n"] / maximum for r in history]
-    bands, dots = [], []
-    for i, row in enumerate(history):
-        left = (xs[i - 1] + xs[i]) / 2 if i else 40
-        right = (xs[i] + xs[i + 1]) / 2 if i + 1 < len(xs) else 960
-        if row["session"]["state"] == "closed":
-            bands.append(f'<rect class="closed" x="{left:.3f}" y="15" width="{right-left:.3f}" height="63"/>')
-        cls = "problem" if row["over_1pct_n"] > 0 else "point"
-        dots.append(f'<circle class="{cls}" cx="{xs[i]:.3f}" cy="{ys[i]:.3f}" r="3"><title>'
-                    f'{esc(row["fetched_at"])} · {row["over_1pct_n"]} of {row["scope_n"]}</title></circle>')
-    points = " ".join(f"{x:.3f},{y:.3f}" for x, y in zip(xs, ys))
-    return ('<section><h2>Over 1% by snapshot</h2><div class="strip-wrap"><svg class="strip" viewBox="0 0 1000 108" role="img" aria-label="Historical over-one-percent token count; shaded bands mark closed US sessions">'
-            + "".join(bands) + f'<polyline class="history-line" points="{points}"/>' + "".join(dots)
-            + f'<text x="40" y="99">{esc(history[0]["fetched_at"])}</text><text x="960" y="99" text-anchor="end">{esc(history[-1]["fetched_at"])}</text>'
-            '</svg></div><p class="sources">Sources: historical derived snapshots · ' + esc(SOURCES["gap"])
-            + ' · Shaded bands: observed closed sessions, midpoint boundaries · Snapshot scopes may differ</p></section>')
+    maximum = max(1, max(r["sell_10k_over_1pct_n"] for r in history))
+    views = []
+    for width, height, cls in ((1000, 108, "desktop-strip"), (360, 180, "phone-strip")):
+        left, right = 24, width - 24
+        xs = [left + (t - times[0]) / span * (right-left) if span else width / 2 for t in times]
+        ys = [height - 34 - (height - 60) * r["sell_10k_over_1pct_n"] / maximum for r in history]
+        bands, dots = [], []
+        for i, row in enumerate(history):
+            start = (xs[i - 1] + xs[i]) / 2 if i else left
+            end = (xs[i] + xs[i + 1]) / 2 if i + 1 < len(xs) else right
+            if row["session"]["state"] == "closed":
+                bands.append(f'<rect class="closed" x="{start:.2f}" y="15" width="{end-start:.2f}" height="{height-47}"/>')
+            dot_cls = "problem" if row["sell_10k_over_1pct_n"] > 0 else "point"
+            dots.append(f'<circle class="{dot_cls}" cx="{xs[i]:.2f}" cy="{ys[i]:.2f}" r="3"><title>'
+                        f'{esc(row["fetched_at"])} · {row["sell_10k_over_1pct_n"]} of {row["scope_n"]}</title></circle>')
+        points = " ".join(f"{x:.2f},{y:.2f}" for x, y in zip(xs, ys))
+        # Dates only on the axis; exact timestamps are in the marker tooltips.
+        views.append(f'<svg class="strip {cls}" viewBox="0 0 {width} {height}" role="img" aria-label="Historical sell $10k over-one-percent count; shaded bands mark closed US sessions">'
+                     + "".join(bands) + f'<polyline class="history-line" points="{points}"/>' + "".join(dots)
+                     + f'<text x="{left}" y="{height-9}">{esc(history[0]["fetched_at"][:10])}</text>'
+                     + f'<text x="{right}" y="{height-9}" text-anchor="end">{esc(history[-1]["fetched_at"][:10])}</text></svg>')
+    return ('<section><h2>Sell $10k cost over 1% by snapshot</h2><div class="strip-wrap">' + "".join(views)
+            + '</div><p class="sources">Sources: historical derived snapshots · ' + esc(SOURCES["fills"])
+            + ' · Includes missing $10k routes · Old snapshots without this count omitted · Shaded bands: observed closed sessions, midpoint boundaries · Snapshot scopes may differ</p></section>')
 
 
 def short_controls(t):
@@ -217,15 +234,17 @@ def capacity_label(t):
     return label + f'<small>{esc(c["method"])}{bound}</small>'
 
 
-def fill_label(t, side):
-    value = t[f"{side}_10k_cost_pct"]
+def fill_label(t, side, size=10000):
+    quote = next((q for q in t["ladder"] if q["side"] == side and q["size_usd"] == size), None)
+    value = t[f"{side}_10k_cost_pct"] if size == 10000 else quote["cost_pct"] if quote else None
     if value is not None:
         return badge(value, absolute=False)
-    quote = next((q for q in t["ladder"] if q["side"] == side and q["size_usd"] == 10000), None)
+    if side == "sell" and size == 10000 and t["in_scope"]:
+        return '<span class="bad">no $10k route</span>'
     return '<span class="bad">no route at this size</span>' if quote and quote["status"] == "no route at this size" else esc(quote["status"]) if quote else "—"
 
 
-def tokens_data(d):
+def token_records(d):
     """Explicit public allowlist: derived token facts, never venue rows or credentials."""
     fields = ("mint", "symbol", "issuer", "asset", "rwa_id", "decimals", "share_multiplier",
               "per_share_price", "reference_price", "gap_pct", "comparable", "in_scope")
@@ -233,6 +252,9 @@ def tokens_data(d):
     for t in d["tokens"]:
         by_asset.setdefault(t["rwa_id"], []).append(t)
     for t in d["tokens"]:
+        if not t["tradeable"]:
+            result.append({**{k: t[k] for k in ("mint", "symbol", "issuer", "asset", "rwa_id")}, "tradeable": False})
+            continue
         others = [o for o in by_asset[t["rwa_id"]] if o["issuer"] != t["issuer"]
                   and o["tradeable"] and o["comparable"] and t["comparable"] and (
                       o["gap_pct"] < t["gap_pct"] or
@@ -249,9 +271,17 @@ def tokens_data(d):
                                         + list(t["controls"].get("controls") or [])))},
                        "cheaper_issuer": {k: cheaper[k] for k in
                            ("mint", "symbol", "issuer", "gap_pct", "buy_10k_cost_pct")} if cheaper else None})
+    return result
+
+
+def token_json(d):
     # A token label can contain </script>. HTML escaping would break JSON parsing.
-    encoded = json.dumps(result, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    return '<script type="application/json" id="tokens-data">' + encoded + '</script>'
+    return json.dumps(token_records(d), ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
+def tokens_data(d, src=None):
+    return ('<script type="application/json" id="tokens-data">' + ("" if src else token_json(d)) + '</script>'
+            + (f'<script src="{esc(src)}"></script>' if src else ""))
 
 
 def wallet_controls(holdings=False):
@@ -266,7 +296,7 @@ def wallet_controls(holdings=False):
 
 def holdings_panel():
     # Dynamic rows use the same table wrapper and typography as snapshot rows.
-    html = table(["Token / issuer", "Shares", "Value at reference", "Gap", "Sell now", "Sale within 1%",
+    html = table(["Token / issuer", "Shares", "Value at reference", "Last trade vs reference", "Sell now", "Sale within 1%",
                   "Controls", "Cheaper issuer", "Swap"], [], ["fills", "reference", "controls"],
                  empty="Look up an address or connect a wallet")
     return ('<section id="your-holdings"><h2>Your holdings</h2>' + wallet_controls(True)
@@ -281,47 +311,50 @@ def outside_reason(t):
         (t["reference_quality"] not in ("ok", "single venue"), "reference weak")) if condition)
 
 
-def index_page(d, history=None):
+def index_page(d, history=None, tokens_src=None):
     h = d["headline"]
-    metric = f'{h["over_1pct_n"]} of {h["scope_n"]}'
+    metric = f'{h["sell_10k_over_1pct_n"]} of {h["scope_n"]}'
     time_label = d["fetched_at"].replace("T", " ").replace("Z", " UTC")
-    scope = (f'tokenized stocks, ETFs and gold on Solana more than 1% from the reference · reserve ≥ $25k · '
-             f'{time_label} · US market {h["session"]["state"]}')
+    scope = (f'tokenized stocks, ETFs and gold on Solana cost more than 1% to sell $10k, against the perp-index reference '
+             f'· reserve ≥ $25k · {time_label} · US market {h["session"]["state"]} '
+             f'· incl. {h["sell_10k_no_route_n"]} with no $10k route')
     metrics = [
-        (pct(h["median_gap"]), "Median gap", "tokens"),
-        (money(h["median_largest_sale_within_1pct_usd"]), "Median sale within 1%", "tokens"),
-        (str(h["issuer_pairs_apart_n"]), "Assets with issuer gaps >0.5%", "tokens"),
-        (str(h["not_comparable_n"]), "Not comparable · tradeable", "not-comparable"),
+        (pct(h["median_sell_10k_pct"], False), "Median sell $10k cost"),
+        (pct(h["median_buy_10k_pct"], False), "Median buy $10k cost"),
+        (pct(h["median_round_trip_10k_pct"], False), "Median round trip $10k"),
+        (money(h["median_depth_down_usd"]), "Median depth −2% · CoinGecko"),
+        (f'{h["last_trade_holds_1k_n"]} of {h["over_1pct_n"]}', "Last-trade gaps over 1% that hold at $1k executable prices"),
     ]
-    secondaries = "".join(f'<a class="metric" href="#{anchor}"><span class="sec">{esc(value)}</span><span class="meta">{esc(label)}</span></a>'
-                          for value, label, anchor in metrics)
+    secondaries = "".join(f'<a class="metric" href="#tokens"><span class="sec">{esc(value)}</span><span class="meta">{esc(label)}</span></a>'
+                          for value, label in metrics)
     body = f'<div class="kpi"><div><div class="primary" id="primary">{metric}</div><div class="scope">{esc(scope)}</div></div><div class="secondaries">{secondaries}</div></div>'
     body += ('<p class="meta">Reference: perp index median, not the exchange quote · Fresh venues only · '
-             'Volume &gt; 0 · Reference quality: ok or single venue</p>'
-             f'<p class="sources">Sources: {esc(SOURCES["gap"])} · Scope: {esc(SOURCES["price"])} · US session: supplied calendar</p>'
-             f'<p class="meta">Gap p10 / p90: {pct(h["p10_gap"])} / {pct(h["p90_gap"])} · '
-             f'Sale median: {h["sale_capacity_n"]} numeric capacities, including estimates and lower bounds · '
-             f'{h["sale_under_1k_n"]} under $1k excluded · Jupiter quote API</p>')
+             'Volume &gt; 0 · Reference quality: ok or single venue · Medians exclude missing values</p>'
+             f'<p class="sources">Sources: {esc(SOURCES["fills"])} · {esc(SOURCES["depth"])} · '
+             f'{esc(SOURCES["gap"])} · Scope: {esc(SOURCES["price"])} · US session: supplied calendar</p>')
     if d.get("notes", {}).get("partial_snapshot"):
         body += '<p><span class="bad">Partial snapshot · fetch stopped at the call cap</span></p>'
-    body += gap_strip([t for t in d["tokens"] if t["in_scope"]])
+    body += cost_strip([t for t in d["tokens"] if t["in_scope"]])
+    body += holdings_panel()
     body += history_strip(history)
     scoped_rows, outside_rows = [], []
-    for t in sorted([t for t in d["tokens"] if t["tradeable"] and t["comparable"]], key=lambda t: -abs(t["gap_pct"])):
+    for t in sorted([t for t in d["tokens"] if t["tradeable"] and t["comparable"]],
+                    key=lambda t: (t["sell_10k_cost_pct"] is not None, -(t["sell_10k_cost_pct"] or 0))):
         link = f'asset/{slug(t["rwa_id"])}.html'
         token = f'<a href="{link}">{esc(t["symbol"])}<small>{esc(t["issuer"])}</small></a>'
-        share_price = money(t["per_share_price"]) + ('<small>source applies multiplier</small>' if t["multiplier_flag"] else "")
-        row = [token, esc(t["asset"]), share_price,
-                     money(t["reference_price"]) + f'<small>{t["reference_venue_count"]} venues · {esc(t["reference_quality"])}</small>',
-                     badge(t["gap_pct"]), money(t["depth"]["down_usd"]) + ('<small>partial pool coverage</small>'
-                     if t["depth"]["down_usd"] is not None and not t["depth"].get("complete") else ""), fill_label(t, "sell"), capacity_label(t),
-                     fill_label(t, "buy"), esc(short_controls(t))]
+        row = [token, esc(t["asset"]),
+               money(t["reference_price"]) + f'<small>{t["reference_venue_count"]} venues · {esc(t["reference_quality"])}</small>',
+               badge(t["gap_pct"]), fill_label(t, "sell", 1000), fill_label(t, "sell"), fill_label(t, "buy"),
+               badge(t["round_trip_10k_pct"], absolute=False), capacity_label(t),
+               money(t["depth"]["down_usd"]) + ('<small>partial pool coverage</small>'
+                    if t["depth"]["down_usd"] is not None and not t["depth"].get("complete") else ""),
+               esc(short_controls(t))]
         if t["in_scope"]:
             scoped_rows.append(row)
         else:
             outside_rows.append(row + [esc(outside_reason(t))])
-    headers = ["Token / issuer", "Asset", "Per-share price", "Reference", "Gap", "Depth −2% · CG", "Sell $10k cost", "Sale within 1%", "Buy $10k cost", "Controls"]
-    sources = ["identity", "price", "reference", "gap", "depth", "fills", "controls"]
+    headers = ["Token / issuer", "Asset", "Reference (venues)", "Last trade vs reference", "Sell $1k cost", "Sell $10k cost", "Buy $10k cost", "Round trip $10k", "Sale within 1%", "Depth −2% · CoinGecko", "Controls"]
+    sources = ["identity", "price", "reference", "gap", "fills", "depth", "controls"]
     body += '<section id="tokens"><h2>Headline scope</h2>' + table(headers, scoped_rows, sources) + '</section>'
     body += '<section id="outside-scope"><h2>Outside headline scope</h2>' + table(headers + ["Reason"], outside_rows, sources) + '</section>'
     rows = [[f'<a href="asset/{slug(t["rwa_id"])}.html">{esc(t["symbol"])}</a>', esc(t["issuer"]),
@@ -330,7 +363,7 @@ def index_page(d, history=None):
     body += '<section id="not-comparable"><h2>Not comparable · tradeable</h2>' + table(
         ["Token", "Issuer", "Raw price / reference", "After conversion", "Reason"], rows,
         ["identity", "price", "reference", "controls"]) + '</section>'
-    body += holdings_panel() + tokens_data(d)
+    body += tokens_data(d, tokens_src)
     return page("Snapshot", body, d, wallet=True)
 
 
@@ -373,11 +406,11 @@ def asset_page(d, rwa):
     body += f'<p class="sources">Sources: {esc(SOURCES["reference"])}</p></section>'
     rows = [[esc(t["symbol"]), esc(t["issuer"]), money(t["per_share_price"]), badge(t["gap_pct"]),
              fill_label(t, "buy"), fill_label(t, "sell"), esc(t["not_comparable_reason"]) if not t["comparable"] else "comparable"] for t in tokens]
-    body += '<section><h2>Issuer comparison</h2>' + table(["Token", "Issuer", "Per-share price", "Gap", "Buy $10k cost", "Sell $10k cost", "Units"], rows,
+    body += '<section><h2>Issuer comparison</h2>' + table(["Token", "Issuer", "Per-share price", "Last trade vs reference", "Buy $10k cost", "Sell $10k cost", "Units"], rows,
                                                        ["identity", "price", "reference", "fills", "controls"])
     # Issuer names stay exclusively in table data cells.
     best_buy, best_sell = comp["cheapest_buy_10k"], comp["best_sell_10k"]
-    rows = [["Gap spread between issuers", pct(comp["gap_spread"], False), "—"],
+    rows = [["Last trade vs reference spread between issuers", pct(comp["gap_spread"], False), "—"],
             ["Cheapest buy · $10k", badge(best_buy["buy_10k_cost_pct"], False) if best_buy else "—", esc(best_buy["issuer"]) if best_buy else "—"],
             ["Best sell · $10k", badge(best_sell["sell_10k_cost_pct"], False) if best_sell else "—", esc(best_sell["issuer"]) if best_sell else "—"]]
     body += table(["Measure", "Value", "Issuer"], rows, ["gap", "fills", "identity"]) + '</section>'
@@ -423,10 +456,11 @@ def asset_page(d, rwa):
 
 def method_page(d):
     sections = [
+        ("Last trade vs reference and executable prices", "A last trade can be a buy or a sell; the cost to sell or buy now comes from executable quotes. Last trade vs reference is the per-share last-trade price divided by the reference, minus one. The executable mid is the mean of the $1k sell and buy effective per-share prices, divided by the reference, minus one; both quotes are required. Round trip $10k adds the buy and sell $10k costs; both quotes are required."),
         ("Reference", "The reference is the median of perpetual-contract indexes from CoinGecko /derivatives, rather than the exchange quote. An index is distinct from a perp's traded price. It provides a cross-venue reference when no exchange price is supplied by the RWA endpoints; it does not prove that the index follows the listed share while its market is closed."),
         ("Filters and quality", "Keep perpetuals with no expiry, a positive index and a trade in the preceding two hours. Exclude symbols containing a token symbol of the asset (upper case, letters and digits only, trailing token-symbol digits stripped, at least four characters, different from the asset symbol). Use one contract per named venue: freshest trade, then highest open interest. Drop indexes more than 5% from the first median, then recompute. Quality is ok with at least two venues whose middle half (interquartile range) spans at most 1% of the reference; a single venue needs at least $1 million open interest. Other references are weak. Hedge totals include kept venues only."),
         ("Shares and comparability", "Solana RPC getMultipleAccounts reads the mint's ScaledUiAmount multiplier. Divide the raw-token price from CoinGecko onchain tokens/multi by that multiplier. Raw token amounts in fills become shares using the same effective multiplier. If dividing leaves a gap beyond 10% while the original price is within 10%, retain the original price, use an effective fill multiplier of one, and flag that the price source already applies the multiplier. An unavailable or malformed multiplier is unknown. Pre-IPO tokens have no exchange price. Gold ratios near 1 / 31.1035 indicate grams rather than troy ounces. Remaining gaps beyond ±10% are not comparable; near-integer ratios are labelled as possible splits or ratios, without claiming the cause."),
-        ("Scope", "A tradeable token has a positive price and at least $5,000 reserve. The headline includes stocks, ETFs and gold with at least $25,000 reserve, positive 24-hour volume, comparable units, and reference quality ok or single venue. Exclusion counts cover tradeable tokens. The main table contains headline-scope tokens only; a second table gives reasons for comparable tradeable tokens outside that scope. Gaps are per-share price / reference − 1. Quantiles interpolate linearly at (n − 1) × percentile. Issuer gap spread uses headline-scope tokens of different issuers (thin pools carry stale prices); its headline counts assets whose spread exceeds 0.5%."),
+        ("Scope", "A tradeable token has a positive price and at least $5,000 reserve. The headline includes stocks, ETFs and gold with at least $25,000 reserve, positive 24-hour volume, comparable units, and reference quality ok or single venue. Exclusion counts cover tradeable tokens. The main table contains headline-scope tokens only; a second table gives reasons for comparable tradeable tokens outside that scope. The headline counts sell $10k costs over 1%, including tokens with no $10k route. The no-route count is disclosed. Median costs, round trips and depth exclude missing values. A last-trade gap over +1% holds only if the $1k sell price is still over +1%; one below −1% holds only if the $1k buy price is still below −1%. Missing quotes do not confirm a gap. Quantiles interpolate linearly at (n − 1) × percentile. Issuer gap spread uses headline-scope tokens of different issuers; only headline-scope tokens enter that spread."),
         ("Depth and fills", "CoinGecko /coins/{id}/tickers?depth=true reports the cost to move each pool ±2%. Sum only mint-matched Solana DEX rows without stale or anomaly flags. Missing depth stays unknown. This sum approximates what a router finds; cross-token pools can overlap and do not guarantee additive executable depth. Jupiter quote API fills verify size-specific costs: sell cost = 1 − USDC proceeds / (shares sold × reference); buy cost = USDC paid / (shares bought × reference) − 1. Quotes are point-in-time routes, not executed trades. USDC is treated as one US dollar; fees outside a quote and transaction costs are excluded."),
         ("Sale capacity", "The largest sale within 1% uses the first crossing of a sell cost above 1%, treating a missing route as a limit. Recorded bisection returns the largest passing quoted size and an upper bound, using at most five extra quotes. Without it, interpolate successful ladder costs linearly in dollar size and label the result ladder estimate. A failed route supplies a bound only. A passing highest rung is a lower bound, displayed with ≥. If the $1,000 rung fails, show under $1k. The median uses available numeric capacities, including estimates and lower bounds, with the sample count shown; under-$1k and missing capacities are excluded."),
         ("Session", "Stocks and ETFs use America/New_York, 09:30–16:00 weekdays, with the supplied holidays and 13:00 early closes. The calendar covers November 2026 through January 2027 only. Outside that window the session is unknown. Gold is n/a. While the US market is closed the perp index may move on its own. A snapshot measures a gap at one time; it does not establish that gaps widen during closed sessions. History bands mark observed closed-session samples using midpoint boundaries, not exact session transitions."),
@@ -449,7 +483,9 @@ def render(derived, out, history=None):
     for old in (out / "asset").glob("*.html"):
         if old.name not in wanted:
             old.unlink()
-    (out / "index.html").write_text(index_page(derived, history), encoding="utf-8")
+    (out / "assets" / "tokens.js").write_text(
+        "document.getElementById(\"tokens-data\").textContent=JSON.stringify(" + token_json(derived) + ");", encoding="utf-8")
+    (out / "index.html").write_text(index_page(derived, history, "assets/tokens.js"), encoding="utf-8")
     (out / "method.html").write_text(method_page(derived), encoding="utf-8")
     for rwa in derived["rwas"]:
         if rwa["id"] in ids:
