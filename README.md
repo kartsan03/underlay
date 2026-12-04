@@ -1,184 +1,126 @@
-# rwa-desk
+# RWA desk
 
-What it costs to get in or out of a tokenized stock or gold token on Solana,
-compared with a fresh perpetual-index median. Trading track: tokenized-asset
-premium tracker, with funding, executable quote costs, and issuer controls.
+What does it cost to get in or out of a tokenized stock, ETF or gold token on Solana right now, compared with the
+real thing? And what can the token's issuer do to your balance? RWA desk answers both for every such token with at
+least $25k of DEX liquidity, several times a day. It compares executable Jupiter quotes with a reference price built
+from perpetual-futures indexes (CoinGecko `/derivatives`), reads each token's mint account on Solana, and lets you
+look up your own holdings and preview or sign a swap from your wallet.
+
+Live site: *(link added when published)* · Demo video: *(link added when published)*
+
+![Index page: the share of tokens that cost more than 1% to sell $10k, then every token](docs/screenshots/index-1440.png)
+
+## What I found (2026-12-04 11:20 UTC, US market closed)
+
+- **Selling $10k costs more than 1% for 49 of 82 tokenized stocks, ETFs and gold tokens.** That counts 2 with no
+  $10k route at all. Over the previous 24 hours the count ranged from 40 to 49 (6 runs). The median token costs
+  1.44% to sell $10k and 1.27% to buy $10k; a $10k round trip costs 2.48%. CoinGecko's pool depth is more conservative (median
+  $3,967 within 2% below the price); Jupiter finds more by routing across pools.
+- **A last trade is not a price you can get.** 8 tokens had a last trade more than 1% away from the reference. At
+  $1k executable prices, none of them was still more than 1% away in the same direction. A last trade can be a buy or
+  a sell; the price you get depends on which side you are on and how much you trade.
+- **Token units hide corporate actions.** Most of these tokens use the Token-2022 scaled-amount extension: dividends
+  and splits raise a multiplier, so one raw token unit can be worth more than one share. Price feeds quote the raw
+  unit. Without dividing by the multiplier in force, one leveraged-ETF token looks 104% more expensive than its
+  reference; after dividing, the gap is under 2%. The site reads the multiplier, including scheduled changes, from the
+  mint account at every run.
+- **The issuer keeps strong powers over every token in scope.** Of the 82 tokens, 80 let the issuer move any
+  holder's balance (permanent delegate), 80 let it pause transfers, and all 82 let it freeze accounts and mint more.
+  The site shows these next to the costs, so a buyer can compare issuers of the same stock on both.
+- **Costs were about the same with the US market closed.** Over 12 quoted snapshots on 3-4 December (3 with the
+  market open), the median token's $10k sale cost 1.04% open and 1.10% closed, and 30 of 67 tokens cost more while
+  closed. The reference kept moving overnight (median 2.45%), and no venue's index moved toward the Solana token
+  prices when the market closed, so the gap is not measured against the tokens themselves.
+
+## Who it is for
+
+Someone on Solana who holds, or is about to buy, a tokenized stock or gold token. The decisions this helps with:
+buy or sell now or wait, which issuer's token to hold, how much to trade at once, and whether a hedge is cheap.
+
+- **Index page:** the headline, a strip with one dot per token, and a table sorted by the cost to sell $10k. Each row
+  shows the reference and its venue count, last trade vs reference, sell $1k and $10k, buy $10k, the round trip, the
+  largest sale that stays within 1%, CoinGecko depth and the issuer's powers.
+- **Asset pages:** every issuer's token for one stock side by side, the perp venues behind the reference, funding,
+  basis and open interest for a hedge, the multiplier in force and any scheduled change.
+- **Your holdings:** paste an address or connect a wallet. Each tokenized holding shows its value at the reference,
+  what selling it would cost at the nearest measured size, whether an account is frozen, the issuer's powers, and a
+  cheaper issuer of the same stock when there is one.
+- **Swap:** preview a Jupiter quote for selling to USDC or switching to the cheaper issuer, with the cost against the
+  reference; a second click asks your wallet to sign. Default size $50.
+
+| Asset page (two issuers of one stock) | Phone, 375 px |
+|---|---|
+| ![Asset page](docs/screenshots/asset-nvidia-1440.png) | ![Index on a phone](docs/screenshots/index-375.png) |
+
+## How CoinGecko API is used
+
+| Endpoint | What it gives the product |
+|---|---|
+| `/rwas/markets`, `/rwas/{id}?tokens=true` | Which tokens exist: every RWA and its Solana mint per issuer (782 RWAs, 1,099 mints) |
+| `/onchain/networks/solana/tokens/multi` | Last-trade price, DEX reserve and 24 h volume per mint: scope and last trade vs reference |
+| `/derivatives?rwa_ids=` | Perp index per venue: the reference (median of fresh venues); funding, basis and open interest for the hedge view |
+| `/coins/{id}/tickers?depth=true` | Cost to move each pool 2% down: depth per token |
+
+No RWA endpoint carries the exchange price of the underlying, so the reference is the median index of fresh
+perpetual contracts: one contract per venue, traded in the last two hours, outliers beyond 5% dropped. Perps on the
+tokenized version itself are excluded. Quality is "ok" when at least two venues agree within 1% across their middle
+half. Units are checked before any comparison: per-gram gold against a per-ounce index, pre-IPO tokens and possible
+splits are flagged instead of shown. Each page names the endpoint behind each column.
+
+## How Solana is used
+
+- **Mint accounts (RPC `getMultipleAccounts`).** Token-2022 extensions decoded at every run: the scaled-amount
+  multiplier and any scheduled new one, permanent delegate, pausable, freeze and mint authorities, transfer hook,
+  default account state, transfer fee.
+- **Jupiter quotes.** A sell and buy ladder per token ($1k to $1M by liquidity), plus up to five extra quotes to find
+  the largest sale within 1% of the reference. Costs are measured per share, using the multiplier in force.
+- **In your browser, no server.** Holdings come from Jupiter's keyless holdings endpoint; a wallet connects through
+  Wallet Standard; the swap is built by Jupiter, simulated, and signed and sent by your wallet
+  (`solana:signAndSendTransaction`). The page never holds funds or keys, never calls Solana RPC, and stores nothing.
+
+## Checks
+
+- 182 offline tests.
+- `rwadesk.recheck` replays the reference, unit conversion, every cost, the scope and the headline from the raw
+  snapshot with separately written code, on every run; a mismatch stops the run before anything is rendered. Latest:
+  153,103 checks, 0 mismatches (2026-12-04 11:20 UTC).
+- The closed-market measurement above is in the method page with its numbers; the scripts that produced it read the
+  same private snapshots.
 
 ## Try it without a key
-
-Render the captured, derived judge sample with one command:
 
 ```sh
 python3 -m rwadesk.render --derived docs/sample/derived.json --out site/
 ```
 
-Open `site/index.html` directly. Python 3.11 and its standard library are enough;
-no database, package install, API key or local server is needed. The snapshot
-tables work offline. Wallet holdings and current swap previews require the
-browser to reach Jupiter. The coordinator supplies `docs/sample/derived.json`
-from a live run; `tests/fixtures/derived-slim.json` is a small synthetic test
-fixture, not a market finding.
+Python 3.11, standard library only. Open `site/index.html`. The sample is a derived snapshot (no raw API responses);
+holdings and swap previews still need the browser to reach Jupiter.
 
-To prepare a public sample from a private derived run:
+## Run it live
 
-```sh
-python3 -m rwadesk.model --slim data/derived/latest.json docs/sample/derived.json
-```
-
-This keeps derived token facts and quote ladders for tradeable tokens; other
-tokens keep identity only. Raw token prices, reserves and volumes are omitted;
-reserve bands and trading flags preserve scope reasons. Only assets with a
-tradeable token retain reference and comparison records. Kept/dropped perp
-contracts become counts by disposition, and both hedge copies omit per-venue
-funding rows. Asset pages display those counts with an omission note. The
-sample uses compact JSON.
-
-## Your holdings and swaps
-
-The headline counts tokens costing more than 1% to sell $10k against the
-perp-index reference, including missing $10k routes (disclosed separately).
-Small secondary values show median sell, buy and round trip $10k costs,
-CoinGecko depth −2%, and last-trade gaps over 1% that hold at $1k executable
-prices. Missing values are excluded from medians. A positive last-trade gap
-holds only when the $1k sell price remains over +1%; a negative one needs the
-$1k buy price below −1%. Missing quotes cannot confirm a gap.
-
-The main snapshot table contains only headline-scope tokens, sorted by sell
-$10k cost descending, with missing routes first.
-Comparable tradeable tokens outside that scope have a separate table with
-reserve, volume and reference-quality reasons. Non-comparable tokens follow.
-On asset pages, the controls table shows the multiplier in force at the
-snapshot, plus scheduled multiplier changes with UTC dates. Costs beyond
-±100% use a capped display label; the derived data retains the exact value.
-The hero strip plots sell $10k cost from 0% to 5%; triangles at the right edge
-mark costs above 5% or missing routes. History plots the same headline count;
-older observations without it are omitted.
-
-Under **Your holdings**, enter a Solana address and choose **Look up**, or use
-**Connect wallet** when a Wallet Standard wallet registers. Multiple wallets
-appear by name in a selector. The address travels directly from the browser to
-Jupiter's keyless `/ultra/v1/holdings/{address}` endpoint. This site has no
-server and stores no address. The browser never calls Solana RPC.
-
-Each tracked holding sums Jupiter's `uiAmount` across token accounts; those
-amounts already include Token-2022 scaling. Rows sort by value at the snapshot
-reference, flag frozen accounts, show issuer powers, and identify an issuer
-with a lower “Last trade vs reference” value or lower $10k buy cost for the
-same asset. Tokens outside the derived universe are counted separately.
-The displayed sale cost comes from
-the nearest dollar-size snapshot rung, including a failed route; its size and
-snapshot time remain visible. It is an estimate for the holding, not a fresh
-executable quote.
-
-Full holdings facts are included only for tradeable tokens (positive price,
-reserve at least $5k). Other mints retain identity fields and show
-“No DEX exit at size (reserve under $5k): exit through the issuer”, with
-controls unknown. The rendered index loads this pruned data from local
-`assets/tokens.js`, which works with `file://` and keeps the HTML small.
-
-Choose **Swap**, then a target of USDC or the cheaper issuer's token. The
-default sale is the smaller of the holding and $50 at the reference. Amounts
-are shares; conversion back to raw units divides by `share_multiplier`, then
-multiplies by `10^decimals` and floors with integer arithmetic. Asset pages
-also offer buy-with-USDC and sell-to-USDC previews, defaulting to $50.
-
-**Preview** calls Jupiter `/swap/v1/quote` with `slippageBps=50`. It shows both
-amounts, cost versus the dated snapshot reference, Jupiter's reported price
-impact, route labels and the quote's age. A looked-up address can preview but
-cannot sign. With a connected wallet, a separate **Sign in wallet** click
-builds the transaction through `/swap/v1/swap`, with dynamic compute limits
-and automatic priority fees. Quotes must be younger than 30 seconds both
-before and after building. Simulation errors prevent signing; edited amounts
-or changed accounts require another preview. The wallet receives the decoded
-versioned transaction through `solana:signAndSendTransaction` on
-`solana:mainnet`. A returned signature links to Solscan. The wallet sends the
-transaction; this site does not relay it.
-
-## Run it
-
-Python 3.11+, standard library only. Tests and the captured-data path are offline:
+Needs a CoinGecko API key with the onchain and RWA endpoints. Export `COINGECKO_API_KEY` (and optionally
+`SOLANA_RPC_URL`; both are listed in `.env.example`), then:
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 -m rwadesk.model --snapshot PRIVATE_SNAPSHOT.json.gz --universe PRIVATE_UNIVERSE.json --out data/derived/latest.json
-python3 -m rwadesk.recheck --snapshot PRIVATE_SNAPSHOT.json.gz --universe PRIVATE_UNIVERSE.json --derived data/derived/latest.json
-python3 -m rwadesk.history summarize --derived data/derived/latest.json --out data/history
-python3 -m rwadesk.history build --dir data/history --out data/history.json
-python3 -m rwadesk.render --derived data/derived/latest.json --history data/history.json --out site/
-```
-
-Open `site/index.html`; `t` toggles the theme. Fonts use the same Google Fonts
-link as LTVProof, with a system fallback offline. No external JavaScript.
-
-The coordinator can run the **live** pipeline after exporting
-`COINGECKO_API_KEY` (optional `SOLANA_RPC_URL`):
-
-```sh
 python3 -m rwadesk.run --out data/
 ```
 
-This reuses a complete universe younger than 24 hours, fetches a private gzip
-snapshot, models it, independently rechecks it, and renders `data/site/` with
-history. CoinGecko's default run cap is 1,500 attempts including retries;
-`--cg-call-cap` overrides it. A cap or provider error stops the run before
-rendering partial results. Individual commands:
+One run takes about 21 minutes (about 210 CoinGecko calls and 1,080 Jupiter quotes, paced) and writes a private
+snapshot, the derived file, the recheck and `data/site/`. Raw snapshots stay in `data/` (ignored by git).
 
-```sh
-python3 -m rwadesk.universe --out data/universe.json
-python3 -m rwadesk.fetch --universe data/universe.json --out data/snapshots/2026-12-03/1225.json.gz
-```
+## Real and simplified
 
-Fetch supports `--no-jupiter`, `--no-depth`, `--no-rpc`. Explicit runs quote on
-every invocation, including odd UTC hours. Every quoted mint (reserve at
-least $1k) gets both sell and buy $1k rungs. The executable mid averages those
-two effective per-share prices before comparing with the reference; it is
-unknown if either quote is missing. Round trip $10k adds buy and sell costs,
-and is unknown if either is missing. Old snapshots without buy $1k still model.
-Depth and RPC controls cover
-tradeable mints (price positive, reserve at least $5k); skipped or unavailable
-controls remain unknown, including the multiplier. Headline scope includes
-stocks, ETFs and gold, with reserve at least $25k, volume positive, comparable
-units and reference quality ok or single venue. Exclusion counts cover
-tradeable tokens. Public asset pages cover tradeable assets.
+Real: live CoinGecko data, live Jupiter routes and on-chain mint reads. The swap path is real too: Jupiter builds a
+mainnet transaction, the page refuses it if Jupiter's simulation reports an error, and your wallet signs and sends it.
+I checked that path with an unsigned mainnet simulation and with test wallets in code; I have not sent a signed swap
+through the page myself. Simplified:
 
-The index is a reference, **not an exchange quote**. One freshest contract per
-named venue prevents duplicate contracts from inflating reference quality;
-ties use highest open interest. Closed sessions do not establish index
-independence. The session calendar covers November 2026–January 2027 only.
-Unknown dates stay unknown. Funding is shown raw, never annualised.
+- The reference is a perp index, not the exchange quote. CoinGecko's derivatives rows are about 10 minutes old when
+  fetched; the run fetches them right after the quote ladder so the reference falls inside the quote window.
+- Quotes are routes at one moment, not executed trades. USDC counts as $1. Fees outside a quote are not counted.
+- The holdings view uses the latest snapshot's costs, not fresh quotes; the swap preview is fresh.
+- The US session calendar covers November 2026 to January 2027.
 
-Pool depth is CoinGecko's ±2% approximation; Jupiter quotes are point-in-time
-routes, not executed trades. Sale capacities show interpolation, bisection
-bounds or a highest-rung lower bound. The median excludes unknown and under-$1k
-capacities, includes numeric estimates and lower bounds, and shows its sample
-count. USDC is assumed to equal $1; transaction costs outside quotes are omitted.
-
-`data/` and `site/` are ignored. Keep raw API data private; publish derived pages
-only. Fixtures are small and synthetic. No deployment is performed here. See
-the generated Method page for the full rules.
-
-## Real versus simplified
-
-The measured headline uses Jupiter quote API execution costs against
-CoinGecko's median fresh index from `/derivatives`.
-CoinGecko `/onchain/networks/solana/tokens/multi` supplies the last-trade price,
-reserve and volume. A last trade can be a buy or a sell; the cost to sell or
-buy now comes from executable quotes. `/rwas/{id}?tokens=true` supplies identity and
-issuer mapping; `/coins/{id}/tickers?depth=true` supplies pool depth. These
-sources are named alongside the generated tables. Jupiter supplies
-size-specific execution costs, live holdings and swap execution;
-it does not replace the CoinGecko reference.
-
-The snapshot reference is not live during wallet interaction. Current balances
-can therefore be valued against an older reference or multiplier. Pool depth
-is an approximation, other-issuer comparisons use snapshot gaps and $10k buy
-costs, USDC is assumed to equal $1, and fees outside the quote are omitted.
-Signing tests use fake wallets and fake HTTP responses; real extension
-discovery, CORS, wallet approval and mainnet submission need coordinator
-verification in a browser. Node 22 is used only for the offline JavaScript
-tests; no npm packages are required.
-
-Mint parsing, pacing/bisection patterns, CSS approach, and CoinGecko and
-GeckoTerminal attribution lockups are adapted from LTVProof. Data provided by
-[CoinGecko](https://www.coingecko.com/en/api); on-chain data provided by
+Data provided by [CoinGecko](https://www.coingecko.com/en/api); on-chain data provided by
 [GeckoTerminal](https://www.geckoterminal.com).
