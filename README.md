@@ -16,7 +16,9 @@ Live site: *(link added when published)* · Demo video: *(link added when publis
 
 - **Selling $10k costs more than 1% against CoinGecko's perp-index price for 49 of 82 tokenized stocks, ETFs and
   gold tokens.** That counts 2 with no $10k route at all. Over the previous 24 hours the count ranged from 40 to 49
-  (6 runs). The median token costs 1.44% to sell $10k and 1.27% to buy $10k; a $10k round trip costs 2.48%. CoinGecko's pool depth shows at least
+  (6 runs). The median token costs 1.44% to sell $10k and 1.27% to buy $10k; a $10k round trip costs 2.48%. By
+  issuer: 36 of 51 Backpack Securities tokens and 9 of 26 xStocks tokens cost more than 1% to sell $10k (median
+  4.03% and 0.39%). CoinGecko's pool depth shows at least
   $10k within 2% below the price for 26 of 80 tokens, and Jupiter sells $10k within 2% for all 26. CoinGecko's depth
   is the conservative figure: Jupiter routes 20 of the other 54 within 2% as well, by using more pools.
 - **A last trade is not a price you can get.** 8 tokens had a last trade more than 1% away from the reference. At
@@ -24,12 +26,12 @@ Live site: *(link added when published)* · Demo video: *(link added when publis
   a sell; the price you get depends on which side you are on and how much you trade.
 - **Token units hide corporate actions.** Most of these tokens use the Token-2022 scaled-amount extension: dividends
   and splits raise a multiplier, so one raw token unit can be worth more than one share. Price feeds quote the raw
-  unit. Without dividing by the multiplier in force, one leveraged-ETF token looks 104% more expensive than its
-  reference; after dividing, the gap is under 2%. The site reads the multiplier, including scheduled changes, from the
+  unit. xStocks' TQQQx (ProShares UltraPro QQQ) reads about 102% above its reference until its price is divided by
+  the token's multiplier of about 2. After dividing, the gap is under 2%. The site reads the multiplier, including scheduled changes, from the
   mint account at every run.
-- **The issuer keeps strong powers over every token in scope.** Of the 82 tokens, 80 let the issuer move any
-  holder's balance (permanent delegate), 80 let it pause transfers, and all 82 let it freeze accounts and mint more.
-  The site shows these next to the costs, so a buyer can compare issuers of the same stock on both.
+- **The issuer keeps strong powers over every token in scope.** Every Backpack Securities and xStocks token in
+  scope lets its issuer freeze accounts, pause transfers and move balances. These powers are read from each token's
+  mint account on Solana. The site shows these next to the costs, so a buyer can compare issuers of the same stock on both.
 - **Early data: closing time did not raise the cost.** This rests on little data so far: 12 quoted snapshots on 3-4
   December, only 3 of them with the US market open. In those, the median token's $10k sale cost 1.04% open and 1.10%
   closed, and 30 of 67 tokens cost more while closed. A full weekend is being recorded to test it properly. The reference kept moving overnight (median 2.45%), and no venue's index moved toward the Solana token
