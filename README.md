@@ -30,9 +30,9 @@ Live site: *(link added when published)* · Demo video: *(link added when publis
 - **The issuer keeps strong powers over every token in scope.** Of the 82 tokens, 80 let the issuer move any
   holder's balance (permanent delegate), 80 let it pause transfers, and all 82 let it freeze accounts and mint more.
   The site shows these next to the costs, so a buyer can compare issuers of the same stock on both.
-- **Costs were about the same with the US market closed.** Over 12 quoted snapshots on 3-4 December (3 with the
-  market open), the median token's $10k sale cost 1.04% open and 1.10% closed, and 30 of 67 tokens cost more while
-  closed. The reference kept moving overnight (median 2.45%), and no venue's index moved toward the Solana token
+- **Early data: closing time did not raise the cost.** This rests on little data so far: 12 quoted snapshots on 3-4
+  December, only 3 of them with the US market open. In those, the median token's $10k sale cost 1.04% open and 1.10%
+  closed, and 30 of 67 tokens cost more while closed. A full weekend is being recorded to test it properly. The reference kept moving overnight (median 2.45%), and no venue's index moved toward the Solana token
   prices when the market closed, so the gap is not measured against the tokens themselves.
 
 ## Who it is for
@@ -83,10 +83,12 @@ splits are flagged instead of shown. Each page names the endpoint behind each co
 
 ## Checks
 
-- 182 offline tests.
-- `rwadesk.recheck` replays the reference, unit conversion, every cost, the scope and the headline from the raw
-  snapshot with separately written code, on every run; a mismatch stops the run before anything is rendered. Latest:
-  153,103 checks, 0 mismatches (2026-12-04 11:20 UTC).
+- 194 offline tests.
+- On every run, `rwadesk.recheck` recomputes the reference, unit conversion, every cost, the scope and the headline
+  from the raw snapshot with separately written code; a mismatch stops the run before anything is rendered. This
+  checks that the published numbers follow from the data as described (latest run: every value matched); it does not
+  check the market data itself. The external checks are the cross-checks above: CoinGecko depth against Jupiter, and
+  the closed-market test of the reference.
 - The closed-market measurement above is in the method page with its numbers; the scripts that produced it read the
   same private snapshots.
 
