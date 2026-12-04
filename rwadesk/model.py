@@ -20,7 +20,7 @@ def multiplier_in_force(scaled, at_epoch):
 
 
 def share_conversion(price, reference, controls, at_epoch=None):
-    """Return price per share and the SAME effective amount multiplier for fills."""
+    """Return the per-share price; fills always use the mint multiplier in force."""
     scaled = controls.get("scaled_ui_amount") or {}
     multiplier = number(multiplier_in_force(scaled, at_epoch), 1 if not scaled else None)
     known = controls.get("status") == "ok" and multiplier is not None and multiplier > 0
@@ -29,7 +29,7 @@ def share_conversion(price, reference, controls, at_epoch=None):
     converted = price / effective if price is not None else None
     if price and reference and known and abs(converted / reference - 1) > .10 + 1e-12 \
             and abs(price / reference - 1) <= .10 + 1e-12:
-        effective, converted = 1, price
+        converted = price
         flag = "price source already applies the multiplier"
     return {"multiplier": multiplier if known else None, "share_multiplier": effective,
             "multiplier_known": known, "per_share_price": converted, "multiplier_flag": flag}
@@ -268,8 +268,22 @@ def build(snapshot, universe):
 
 
 def slim(derived):
-    """Publish aggregate reference evidence without per-venue contracts or funding rows."""
+    """Publish pruned token facts and aggregate reference evidence for tradeable assets."""
     result = copy.deepcopy(derived)
+    for token in result["tokens"]:
+        if not token["tradeable"]:
+            identity = {k: token[k] for k in ("mint", "symbol", "issuer", "asset", "rwa_id", "asset_type")}
+            token.clear()
+            token.update(identity, tradeable=False)
+            continue
+        if "reserve_usd" in token:
+            token["reserve_band"] = "$25k+" if token["reserve_usd"] >= 25000 else "$5k-$25k"
+        if "volume_24h_usd" in token:
+            token["traded_24h"] = token["volume_24h_usd"] > 0
+        for key in ("price_usd", "reserve_usd", "volume_24h_usd"):
+            token.pop(key, None)
+    public = {t["rwa_id"] for t in result["tokens"] if t["tradeable"]}
+    result["rwas"] = [r for r in result["rwas"] if r["id"] in public]
     for rwa in result["rwas"]:
         ref = rwa["reference"]
         for key in ("kept", "dropped"):
@@ -292,7 +306,7 @@ def main(argv=None):
     if args.slim:
         if args.snapshot or args.universe or args.out:
             parser.error("--slim IN OUT is separate from snapshot modelling")
-        write_json(args.slim[1], slim(read_json(args.slim[0])))
+        write_json(args.slim[1], slim(read_json(args.slim[0])), compact=True)
         print(f"Slim derived -> {args.slim[1]}")
         return
     if not all((args.snapshot, args.universe, args.out)):

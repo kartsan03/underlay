@@ -42,7 +42,7 @@ class WalletTests(OfflineTest):
         const b=createBrowser({holdings:{tokens:{MintLow:[{uiAmount:2,isFrozen:true}]}}});
         b.elements['holdings-address'].value=address; await b.elements['holdings-lookup'].click();
         const row=b.elements['holdings-body'].children[0];
-        assert.match(row.children[0].textContent,/ACMl/); assert.match(row.children[0].textContent,/Frozen/);
+        assert.match(row.children[0].textContent,/ACML/); assert.match(row.children[0].textContent,/Frozen/);
         assert.equal(row.children[1].textContent,'2'); assert.equal(row.children[2].textContent,'—');
         assert.equal(row.children[4].textContent,'No DEX exit at size (reserve under $5k): exit through the issuer');
         assert.equal(row.children[6].textContent,'unknown'); assert.equal(row.children[8].children.length,0);

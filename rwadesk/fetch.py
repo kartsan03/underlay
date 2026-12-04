@@ -164,6 +164,18 @@ def fetch_snapshot(universe, client, *, no_jupiter=False, no_depth=False, no_rpc
         snapshot["fetched_at"] = fetched_at or utc_now()
         if not no_jupiter:
             preliminary = build(snapshot, universe)
+            resized = False
+            for token in preliminary["tokens"]:
+                source = snapshot["jupiter"].get(token["mint"])
+                if token["multiplier_flag"] and source:
+                    price = token["price_usd"] * token["share_multiplier"]
+                    snapshot["jupiter"][token["mint"]] = {
+                        "price_used": price, "decimals": source["decimals"], "resized_for_multiplier": True,
+                        "quotes": [quote(client, token["mint"], price, source["decimals"], q["side"], q["size_usd"])
+                                   for q in source["quotes"]]}
+                    resized = True
+            if resized:
+                preliminary = build(snapshot, universe)
             for token in preliminary["tokens"]:
                 if token["in_scope"] and token["mint"] in snapshot["jupiter"]:
                     snapshot["exit_bisect"][token["mint"]] = bisect_exit_ladder(

@@ -190,7 +190,7 @@ class RenderRoundThreeTests(OfflineTest):
         self.d['tokens'][1]['gap_pct'] = 0
         html = render.index_page(self.d)
         main = re.search(r'<section id="tokens">(.*?)</section>', html, re.S)[1]
-        self.assertLess(main.index('ACMb'), main.index('ACMx'))
+        self.assertLess(main.index('ACMB'), main.index('ACMX'))
         self.assertIn('no $10k route', main)
         self.assertEqual(re.findall(r'<th scope="col">(.*?)</th>', main), [
             'Token / issuer', 'Asset', 'Reference (venues)', 'Last trade vs reference',
@@ -199,7 +199,7 @@ class RenderRoundThreeTests(OfflineTest):
         self.assertIn('Jupiter quote API, cost measured against the CoinGecko /derivatives index', main)
         self.d['tokens'][1]['sell_10k_cost_pct'] = .04
         main = re.search(r'<section id="tokens">(.*?)</section>', render.index_page(self.d), re.S)[1]
-        self.assertLess(main.index('ACMb'), main.index('ACMx'))
+        self.assertLess(main.index('ACMB'), main.index('ACMX'))
 
     def test_hero_cost_axis_positions_triangle_clipping_and_problem_accent(self):
         for cost, shape, cls, position in [(0, 'circle', 'point', 'cx="24.00"'),

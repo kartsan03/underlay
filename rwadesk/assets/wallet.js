@@ -11,6 +11,7 @@
   const positive = value => finite(value) && Number(value) > 0;
   const fmt = value => finite(value) ? Number(value).toLocaleString('en-US', {maximumSignificantDigits: 6}) : '—';
   const dollars = value => finite(value) ? '$' + fmt(value) : '—';
+  const symbol = token => String(token.symbol ?? '—').toUpperCase();
   const errorText = error => error?.message || String(error);
   const percent = value => !finite(value) ? '—' : Math.abs(value) > 1 ?
     (value > 0 ? 'over +100%' : 'over −100%') : (value >= 0 ? '+' : '−') + (Math.abs(value) * 100).toFixed(2) + '%';
@@ -192,7 +193,7 @@
       const choices = holding ? [{label: 'To USDC', input: token, output: USDC}] :
         [{label: 'Buy with USDC', input: USDC, output: token}, {label: 'Sell to USDC', input: token, output: USDC}];
       const cheaper = byMint.get(token.cheaper_issuer?.mint);
-      if (holding && cheaper) choices.push({label: 'To ' + cheaper.symbol + ' · ' + cheaper.issuer, input: token, output: cheaper});
+      if (holding && cheaper) choices.push({label: 'To ' + symbol(cheaper) + ' · ' + cheaper.issuer, input: token, output: cheaper});
       choices.forEach((choice, i) => { const option = node('option', choice.label); option.value = String(i); target.append(option); });
       target.value = '0';
       const previewButton = node('button', 'Preview'), signButton = node('button', 'Sign in wallet');
@@ -222,7 +223,7 @@
           if (revision !== version || text !== amount.value || selected !== target.value || !host.isConnected) return;
           result = quoted;
           const view = quoteView(result);
-          message(feedback, 'You send ' + fmt(view.sent) + ' ' + current.input.symbol + ' · You receive ' + fmt(view.received) + ' ' + current.output.symbol + ' · ');
+          message(feedback, 'You send ' + fmt(view.sent) + ' ' + symbol(current.input) + ' · You receive ' + fmt(view.received) + ' ' + symbol(current.output) + ' · ');
           feedback.append(node('span', 'Cost vs snapshot reference ' + percent(view.cost), view.cost > .01 ? 'bad' : ''),
             node('span', ' · Reference ' + token.fetched_at + ' · Price impact ' + fmt(view.impact) + '% (Jupiter) · Route ' + (view.route || 'Unknown')));
           showAge(); signButton.hidden = !canSign();
@@ -253,7 +254,7 @@
       tbody.replaceChildren(); panels.length = 0;
       for (const holding of parsed.rows) {
         const {token, shares, value, frozen} = holding, row = node('tr');
-        const name = node('td', token.symbol + ' · ' + token.issuer);
+        const name = node('td', symbol(token) + ' · ' + token.issuer);
         if (frozen) name.append(node('span', 'Frozen', 'bad'));
         if (token.tradeable === false) {
           row.append(name, node('td', fmt(shares)), node('td', '—'), node('td', '—'),
@@ -276,7 +277,7 @@
         const cap = node('td', capacity(token.sale_capacity), token.sale_capacity?.status === 'under $1k' ? 'bad' : '');
         const controls = node('td', token.controls.flags.join(' · ') || 'No controls reported');
         const alternative = token.cheaper_issuer;
-        const cheaper = node('td', alternative ? alternative.issuer + ' · ' + alternative.symbol + ' · Last trade vs reference ' + percent(alternative.gap_pct) +
+        const cheaper = node('td', alternative ? alternative.issuer + ' · ' + symbol(alternative) + ' · Last trade vs reference ' + percent(alternative.gap_pct) +
           ' · buy $10k cost ' + percent(alternative.buy_10k_cost_pct) : '—');
         const swap = node('td'), host = node('td', undefined, 'swap-host'), inline = node('tr');
         host.colSpan = 9; inline.append(host); inline.hidden = true;

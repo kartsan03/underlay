@@ -25,10 +25,13 @@ To prepare a public sample from a private derived run:
 python3 -m rwadesk.model --slim data/derived/latest.json docs/sample/derived.json
 ```
 
-This keeps reference prices, venue counts, spreads, quality, hedge totals,
-token facts and quote ladders. It replaces kept/dropped perp contracts with
-counts by disposition and removes per-venue funding rows from both hedge
-copies. Asset pages display those counts with an omission note.
+This keeps derived token facts and quote ladders for tradeable tokens; other
+tokens keep identity only. Raw token prices, reserves and volumes are omitted;
+reserve bands and trading flags preserve scope reasons. Only assets with a
+tradeable token retain reference and comparison records. Kept/dropped perp
+contracts become counts by disposition, and both hedge copies omit per-venue
+funding rows. Asset pages display those counts with an omission note. The
+sample uses compact JSON.
 
 ## Your holdings and swaps
 

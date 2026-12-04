@@ -188,7 +188,7 @@ class RenderTests(OfflineTest):
     def test_empty_missing_controls_and_escape(self):
         self.d["tokens"][0]["symbol"] = '<script>alert("x")</script>'
         html = index_page(self.d)
-        self.assertIn("&lt;script&gt;", html)
+        self.assertIn("&lt;SCRIPT&gt;", html)
         self.assertNotIn('<script>alert', html)
         empty = build({"fetched_at": self.snapshot["fetched_at"]}, self.universe)
         html = index_page(empty)

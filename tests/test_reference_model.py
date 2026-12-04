@@ -96,7 +96,7 @@ class ModelTests(OfflineTest):
         exception = share_conversion(99.8, 100, control)
         self.assertEqual(exception["per_share_price"], 99.8)
         self.assertEqual(exception["multiplier"], 8)
-        self.assertEqual(exception["share_multiplier"], 1)
+        self.assertEqual(exception["share_multiplier"], 8)
         self.assertEqual(exception["multiplier_flag"], "price source already applies the multiplier")
 
     def test_scheduled_multiplier_applies_after_its_effective_time(self):
@@ -146,7 +146,7 @@ class ModelTests(OfflineTest):
 
     def test_jupiter_exception_uses_effective_multiplier(self):
         conversion = share_conversion(100, 100, {"status": "ok", "scaled_ui_amount": {"multiplier": "8"}})
-        q = {"side": "sell", "size_usd": 1000, "status": 200, "in_amount": "1000", "out_amount": "995000000"}
+        q = {"side": "sell", "size_usd": 1000, "status": 200, "in_amount": "125", "out_amount": "995000000"}
         self.assertAlmostEqual(quote_cost(q, 2, conversion["share_multiplier"], 100)["cost_pct"], .005)
 
     def test_failed_quote_no_route(self):

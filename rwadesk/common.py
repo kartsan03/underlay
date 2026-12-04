@@ -36,12 +36,13 @@ def read_json(path):
         return json.load(handle)
 
 
-def write_json(path, value):
+def write_json(path, value, *, compact=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "wt", encoding="utf-8") as handle:
-        json.dump(value, handle, indent=2, allow_nan=False)
+        json.dump(value, handle, indent=None if compact else 2,
+                  separators=(",", ":") if compact else None, allow_nan=False)
         handle.write("\n")
 
 

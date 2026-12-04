@@ -116,7 +116,7 @@ def replay_token(rwa, token, snapshot, ref):
     flag = None
     reference = ref["price"]
     if price and reference and known and abs(per_share / reference - 1) > .10 + 1e-12 and abs(price / reference - 1) <= .10 + 1e-12:
-        effective, per_share, flag = 1, price, "price source already applies the multiplier"
+        per_share, flag = price, "price source already applies the multiplier"
     ratio = per_share / reference if per_share is not None and reference else None
     reason = None
     if rwa["id"].endswith("-pre-ipo"):

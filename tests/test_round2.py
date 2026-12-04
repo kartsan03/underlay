@@ -21,8 +21,8 @@ class RoundTwoTests(OfflineTest):
         self.d['tokens'][2].update(volume_24h_usd=0, reference_quality='weak')
         html = render.index_page(self.d)
         main = re.search(r'<section id="tokens">(.*?)</section>', html, re.S)[1]
-        self.assertNotIn('ACMl', main)
-        self.assertLess(main.index('ACMx'), main.index('ACMb'))
+        self.assertNotIn('ACML', main)
+        self.assertLess(main.index('ACMX'), main.index('ACMB'))
         outside = re.search(r'<section id="outside-scope">(.*?)</section>', html, re.S)
         self.assertIsNotNone(outside)
         self.assertIn('Outside headline scope', outside[1])
@@ -161,7 +161,9 @@ class RoundTwoTests(OfflineTest):
             slim = read_json(out)
         self.assertEqual(self.d, original)
         self.assertEqual(slim['headline'], self.d['headline'])
-        self.assertEqual(slim['tokens'], self.d['tokens'])
+        for before, after in zip(self.d['tokens'], slim['tokens']):
+            for key in before.keys() - {'price_usd', 'reserve_usd', 'volume_24h_usd'}:
+                self.assertEqual(after[key], before[key])
         for before, after in zip(self.d['rwas'], slim['rwas']):
             ref, compact = before['reference'], after['reference']
             self.assertEqual(compact['kept'], {'kept': len(ref['kept'])})
