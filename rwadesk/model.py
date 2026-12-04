@@ -193,6 +193,8 @@ def headlines(tokens, rwas, fetched_at):
 
 def build(snapshot, universe):
     fetched_at = snapshot["fetched_at"]
+    quote_window = ({"start": snapshot["quotes_started_at"], "end": snapshot["finished_at"]}
+                    if snapshot.get("quotes_started_at") and snapshot.get("finished_at") else None)
     snapshot_epoch = timestamp(fetched_at).timestamp()
     tokens, rwas = [], []
     for rwa in universe["rwas"]:
@@ -256,7 +258,8 @@ def build(snapshot, universe):
                      "asset_type": rwa.get("asset_type"), "reference": reference, "hedge": reference["hedge"],
                      "comparison": comparison(these), "mints": [t["mint"] for t in these],
                      "session": session_at(fetched_at, rwa.get("asset_type"))})
-    return {"schema_version": 1, "fetched_at": fetched_at, "headline": headlines(tokens, rwas, fetched_at),
+    return {"schema_version": 1, "fetched_at": fetched_at, "quote_window": quote_window,
+            "headline": headlines(tokens, rwas, fetched_at),
             "tokens": tokens, "rwas": rwas,
             "notes": {"percentage_units": "fraction", "not_comparable_scope": "tradeable tokens",
                       "headline_assets": "stocks, ETFs and gold", "reference": "perp index median, not exchange quote",

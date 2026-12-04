@@ -80,9 +80,26 @@ def fetch_snapshot(universe, client, *, no_jupiter=False, no_depth=False, no_rpc
             snapshot["errors"].append({"stage": path.split("/")[1], "status": status})
             return None
         return data
+    def fetch_tokens():
+        fresh = {}
+        for offset in range(0, len(mints), 50):
+            data = cg(f"/onchain/networks/solana/tokens/multi/{','.join(mints[offset:offset + 50])}",
+                      include="top_pools")
+            snapshot["fetched_at"] = fetched_at or utc_now()
+            for row in (data or {}).get("data", []):
+                attrs = row.get("attributes") or {}
+                pools = ((row.get("relationships") or {}).get("top_pools") or {}).get("data") or []
+                fresh[attrs.get("address")] = {
+                    "price_usd": attrs.get("price_usd"), "decimals": attrs.get("decimals"),
+                    "total_reserve_in_usd": attrs.get("total_reserve_in_usd"),
+                    "volume_usd_h24": (attrs.get("volume_usd") or {}).get("h24"),
+                    "market_cap_usd": attrs.get("market_cap_usd"), "fdv_usd": attrs.get("fdv_usd"),
+                    "top_pools": [p.get("id") for p in pools[:3]]}
+            snapshot["tokens"] = fresh
     try:
         for page in range(1, 40):
             data = cg("/rwas/markets", per_page=250, page=page)
+            snapshot["fetched_at"] = fetched_at or utc_now()
             if not isinstance(data, list):
                 break
             for row in data:
@@ -90,27 +107,7 @@ def fetch_snapshot(universe, client, *, no_jupiter=False, no_depth=False, no_rpc
                     snapshot["rwas_market"][row["id"]] = row.get("tokenized_market_data")
             if len(data) < 250:
                 break
-        for offset in range(0, len(mints), 50):
-            data = cg(f"/onchain/networks/solana/tokens/multi/{','.join(mints[offset:offset + 50])}",
-                      include="top_pools")
-            for row in (data or {}).get("data", []):
-                attrs = row.get("attributes") or {}
-                pools = ((row.get("relationships") or {}).get("top_pools") or {}).get("data") or []
-                snapshot["tokens"][attrs.get("address")] = {
-                    "price_usd": attrs.get("price_usd"), "decimals": attrs.get("decimals"),
-                    "total_reserve_in_usd": attrs.get("total_reserve_in_usd"),
-                    "volume_usd_h24": (attrs.get("volume_usd") or {}).get("h24"),
-                    "market_cap_usd": attrs.get("market_cap_usd"), "fdv_usd": attrs.get("fdv_usd"),
-                    "top_pools": [p.get("id") for p in pools[:3]]}
-        for offset in range(0, len(ids), 50):
-            for page in range(1, 30):
-                data = cg("/derivatives", rwa_ids=",".join(ids[offset:offset + 50]), per_page=250, page=page)
-                if not isinstance(data, list):
-                    break
-                for row in data:
-                    snapshot["perps"].setdefault(row.get("rwa_id"), []).append({k: row.get(k) for k in PERP_FIELDS})
-                if len(data) < 250:
-                    break
+        fetch_tokens()
         tradeable = [m for m in mints if number(snapshot["tokens"].get(m, {}).get("price_usd"), 0) > 0
                      and number(snapshot["tokens"].get(m, {}).get("total_reserve_in_usd"), 0) >= 5000]
         if not no_depth:
@@ -133,8 +130,9 @@ def fetch_snapshot(universe, client, *, no_jupiter=False, no_depth=False, no_rpc
                 accounts = ((data or {}).get("result") or {}).get("value") or []
                 for i, mint in enumerate(batch):
                     snapshot["mint_controls"][mint] = parse_mint_controls(accounts[i] if status == 200 and i < len(accounts) else None)
-        snapshot["fetched_at"] = fetched_at or utc_now()
         if not no_jupiter:
+            snapshot["quotes_started_at"] = utc_now()
+            # Size the ladder from the initial token fetch; keep price_used for bisection.
             for mint in mints:
                 market = snapshot["tokens"].get(mint) or {}
                 price = number(market.get("price_usd"), 0)
@@ -151,15 +149,28 @@ def fetch_snapshot(universe, client, *, no_jupiter=False, no_depth=False, no_rpc
                 if reserve >= 5000:
                     rows.append(quote(client, mint, price, decimals, "buy", 10000))
                 snapshot["jupiter"][mint] = {"price_used": price, "decimals": decimals, "quotes": rows}
-            snapshot["fetched_at"] = fetched_at or utc_now()
+            snapshot["quotes_finished_at"] = utc_now()
+            fetch_tokens()
+        for offset in range(0, len(ids), 50):
+            for page in range(1, 30):
+                data = cg("/derivatives", rwa_ids=",".join(ids[offset:offset + 50]), per_page=250, page=page)
+                snapshot["fetched_at"] = fetched_at or utc_now()
+                if not isinstance(data, list):
+                    break
+                for row in data:
+                    snapshot["perps"].setdefault(row.get("rwa_id"), []).append({k: row.get(k) for k in PERP_FIELDS})
+                if len(data) < 250:
+                    break
+        snapshot["fetched_at"] = fetched_at or utc_now()
+        if not no_jupiter:
             preliminary = build(snapshot, universe)
             for token in preliminary["tokens"]:
-                if token["in_scope"]:
+                if token["in_scope"] and token["mint"] in snapshot["jupiter"]:
                     snapshot["exit_bisect"][token["mint"]] = bisect_exit_ladder(
                         client, token, snapshot["jupiter"][token["mint"]])
     except CallCapReached:
         snapshot["stopped_reason"] = "coingecko_call_cap_reached"
-    snapshot["fetched_at"] = fetched_at or utc_now()
+    snapshot["finished_at"] = utc_now()
     snapshot["calls"] = dict(client.calls)
     snapshot["seconds"] = round(time.monotonic() - started, 1)
     return snapshot

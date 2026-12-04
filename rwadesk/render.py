@@ -343,7 +343,10 @@ def index_page(d, history=None, tokens_src=None):
             + headline_range(history, d["fetched_at"]) + f'</div><div class="secondaries">{secondaries}</div></div>')
     age = h.get("median_reference_age_min")
     age_label = f", median {age:.0f} min old" if age is not None else ""
-    body += (f'<p class="meta">Reference: perp index median, not the exchange quote{age_label} · Fresh venues only · '
+    window = d.get("quote_window")
+    quotes_label = (f' · Jupiter quotes {timestamp(window["start"]):%H:%M}–{timestamp(window["end"]):%H:%M} UTC'
+                    if window else "")
+    body += (f'<p class="meta">Reference: perp index median, not the exchange quote{age_label}{quotes_label} · Fresh venues only · '
              'Volume &gt; 0 · Reference quality: ok or single venue · Medians exclude missing values</p>'
              f'<p class="sources">Sources: {esc(SOURCES["fills"])} · {esc(SOURCES["depth"])} · '
              f'{esc(SOURCES["gap"])} · Scope: {esc(SOURCES["price"])} · US session: supplied calendar</p>')
@@ -477,7 +480,8 @@ def method_page(d):
                      f"{age:.0f} minutes old when this site fetches it (median across the venues used; the exact value is on each page). "
                      if age is not None else "The perp index comes from CoinGecko's derivatives data. Its age is unavailable for this snapshot. ")
     reference_age += ("Token prices and Jupiter quotes are near-live, so in a fast market every cost measured against the reference moves together. "
-                      "The index page shows the range of the headline over the last 24 hours for that reason. The round trip hardly depends on the reference.")
+                      "The index page shows the range of the headline over the last 24 hours for that reason. The round trip hardly depends on the reference. "
+                      "The perp index and token prices are fetched right after the main Jupiter quote ladder, so the reference falls inside the quote window shown on the index page.")
     sections = [
         ("Last trade vs reference and executable prices", "A last trade can be a buy or a sell; the cost to sell or buy now comes from executable quotes. Last trade vs reference is the per-share last-trade price divided by the reference, minus one. The executable mid is the mean of the $1k sell and buy effective per-share prices, divided by the reference, minus one; both quotes are required. Round trip $10k adds the buy and sell $10k costs; both quotes are required."),
         ("Reference", "The reference is the median of perpetual-contract indexes from CoinGecko /derivatives, rather than the exchange quote. An index is distinct from a perp's traded price. It provides a cross-venue reference when no exchange price is supplied by the RWA endpoints; it does not prove that the index follows the listed share while its market is closed."),
