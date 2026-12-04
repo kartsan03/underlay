@@ -98,7 +98,7 @@ def quote_cost(quote, decimals, share_multiplier, reference, comparable=True):
     """A quote's cost relative to the reference, with token amounts in shares."""
     result = {"side": quote.get("side"), "size_usd": number(quote.get("size_usd")),
               "status": "no route at this size", "cost_pct": None,
-              "shares": None, "cash_usd": None}
+              "shares": None, "cash_usd": None, "at": quote.get("at")}
     incoming, outgoing = number(quote.get("in_amount")), number(quote.get("out_amount"))
     if quote.get("status") not in (200, "ok") or not incoming or not outgoing or outgoing <= 0:
         return result
@@ -176,6 +176,9 @@ def headlines(tokens, rwas, fetched_at):
             "median_round_trip_10k_pct": med([t["round_trip_10k_pct"] for t in scope]),
             "median_reference_age_min": med([r["reference"]["age_minutes"] for r in rwas if r["id"] in assets]),
             "median_depth_down_usd": med([t["depth"]["down_usd"] for t in scope]),
+            "median_quote_index_skew_min": med([t["quote_index_skew_min"] for t in scope]),
+            "p90_quote_index_skew_min": percentile([t["quote_index_skew_min"] for t in scope
+                                                    if t["quote_index_skew_min"] is not None], .9),
             "depth_known_n": sum(t["depth"]["down_usd"] is not None for t in scope),
             "depth_10k_n": sum(t["depth"]["down_usd"] is not None and t["depth"]["down_usd"] >= 10000 for t in scope),
             "depth_10k_confirmed_n": sum(
@@ -233,6 +236,12 @@ def build(snapshot, universe):
             def cost(side, size=10000):
                 return next((q["cost_pct"] for q in ladder if q["side"] == side and q["size_usd"] == size), None)
             sell_1k, buy_1k = cost("sell", 1000), cost("buy", 1000)
+            # Minutes between each answered ladder quote and the index's own time (median trade time of its venues).
+            index_time = (snapshot_epoch - reference["age_minutes"] * 60
+                          if reference.get("age_minutes") is not None else None)
+            skews = [abs(timestamp(q["at"]).timestamp() - index_time) / 60 for q in source.get("quotes", [])
+                     if index_time is not None and q.get("at") and q.get("status") in (200, "ok")
+                     and (number(q.get("in_amount")) or 0) > 0 and (number(q.get("out_amount")) or 0) > 0]
             sell_10k, buy_10k = cost("sell"), cost("buy")
             result = {"mint": mint, "coin_id": token.get("coin_id"), "symbol": token.get("symbol") or "—",
                       "issuer": token.get("issuer") or "Unknown issuer", "rwa_id": rwa["id"],
@@ -252,6 +261,7 @@ def build(snapshot, universe):
                       "exec_buy_1k_pct": buy_1k,
                       "exec_mid_gap_pct": (buy_1k - sell_1k) / 2 if buy_1k is not None and sell_1k is not None else None,
                       "round_trip_10k_pct": buy_10k + sell_10k if buy_10k is not None and sell_10k is not None else None,
+                      "quote_index_skew_min": med(skews),
                       "controls": {k: controls.get(k) for k in (
                           "status", "program", "mint_authority", "freeze_authority", "permanent_delegate",
                           "pausable", "default_account_state", "transfer_fee", "transfer_hook",

@@ -149,6 +149,14 @@ def replay_token(rwa, token, snapshot, ref):
             dollars = (b if raw["side"] == "sell" else a) / 1e6
             cost = 1 - dollars / (shares * reference) if raw["side"] == "sell" else dollars / (shares * reference) - 1
         ladder.append({"size": numeric(raw.get("size_usd")), "side": raw.get("side"), "cost": cost})
+    index_time = (datetime.fromisoformat(snapshot["fetched_at"].replace("Z", "+00:00")).timestamp()
+                  - ref["age_minutes"] * 60 if ref.get("age_minutes") is not None else None)
+    skew_minutes = []
+    for raw in source.get("quotes", []):
+        a, b = numeric(raw.get("in_amount")), numeric(raw.get("out_amount"))
+        if index_time is not None and raw.get("at") and raw.get("status") in (200, "ok") and a and b and a > 0 and b > 0:
+            when = datetime.fromisoformat(raw["at"].replace("Z", "+00:00")).timestamp()
+            skew_minutes.append(abs(when - index_time) / 60)
     capacity, capacity_status = None, "unavailable"
     recorded = snapshot.get("exit_bisect", {}).get(mint)
     if comparable and recorded is not None:
@@ -199,6 +207,7 @@ def replay_token(rwa, token, snapshot, ref):
             "exec_buy_1k_pct": buy_1k,
             "exec_mid_gap_pct": (buy_1k - sell_1k) / 2 if buy_1k is not None and sell_1k is not None else None,
             "round_trip_10k_pct": costs["buy"] + costs["sell"] if all(v is not None for v in costs.values()) else None,
+            "quote_index_skew_min": middle(skew_minutes),
             "depth": {"down_usd": math.fsum(depths) if depths else None},
             "session": session_at(snapshot["fetched_at"], rwa.get("asset_type"))}
 
@@ -270,6 +279,9 @@ def recheck(snapshot, universe, derived):
                 "median_round_trip_10k_pct": middle([t["round_trip_10k_pct"] for t in scope]),
                 "median_reference_age_min": middle(reference_ages),
                 "median_depth_down_usd": middle([t["depth"]["down_usd"] for t in scope]),
+                "median_quote_index_skew_min": middle([t["quote_index_skew_min"] for t in scope]),
+                "p90_quote_index_skew_min": quantile([t["quote_index_skew_min"] for t in scope
+                                                      if t["quote_index_skew_min"] is not None], .9),
                 "depth_known_n": len([t for t in scope if t["depth"]["down_usd"] is not None]),
                 "depth_10k_n": len([t for t in scope if (t["depth"]["down_usd"] or 0) >= 10000]),
                 "depth_10k_confirmed_n": len([t for t in scope if (t["depth"]["down_usd"] or 0) >= 10000

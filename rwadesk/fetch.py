@@ -24,7 +24,7 @@ def quote(client, mint, price, decimals, side, size):
             "in_amount": data.get("inAmount") if ok else None,
             "price_impact_pct": data.get("priceImpactPct") if ok else None,
             "route": [h.get("swapInfo", {}).get("label") for h in data.get("routePlan", [])] if ok else [],
-            "error": None if ok else "no route at this size"}
+            "error": None if ok else "no route at this size", "at": utc_now()}
 
 
 def bisect_exit_ladder(client, token, source, max_quotes=5):

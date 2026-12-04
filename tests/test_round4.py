@@ -298,7 +298,9 @@ class MethodNotesTests(OfflineTest):
                 'The index page shows the range of the headline over the last 24 hours for that reason. '
                 'The round trip hardly depends on the reference. '
                 'The perp index and token prices are fetched right after the main Jupiter quote ladder, '
-                'so the reference falls inside the quote window shown on the index page.')
+                'so the reference falls inside the quote window shown on the index page. '
+                "Each quote records when it was answered; the index page shows how many minutes each token's quotes "
+                "are from the index's own time (the median trade time of its venues), and the asset pages list every quote time.")
         self.d['headline']['median_reference_age_min'] = None
         self.assertIn('Its age is unavailable for this snapshot.', self.section('Reference age'))
         self.assertNotRegex(self.section('Reference age'), r'\b(?:None|\d+ minutes)\b')

@@ -359,7 +359,10 @@ def index_page(d, history=None, tokens_src=None):
     window = d.get("quote_window")
     quotes_label = (f' · Jupiter quotes {timestamp(window["start"]):%H:%M}–{timestamp(window["end"]):%H:%M} UTC'
                     if window else "")
-    body += (f'<p class="meta">Reference: perp index median, not the exchange quote{age_label}{quotes_label} · Fresh venues only · '
+    skew = h.get("median_quote_index_skew_min")
+    skew_label = (f' · quotes a median {skew:.0f} min from the index time (90th percentile {h["p90_quote_index_skew_min"]:.0f} min)'
+                  if skew is not None and h.get("p90_quote_index_skew_min") is not None else "")
+    body += (f'<p class="meta">Reference: perp index median, not the exchange quote{age_label}{quotes_label}{skew_label} · Fresh venues only · '
              'Volume &gt; 0 · Reference quality: ok or single venue · Medians exclude missing values'
              + (f' · Median CoinGecko depth −2% {esc(money(h["median_depth_down_usd"]))}' if "depth_10k_n" in h else "") + '</p>'
              f'<p class="sources">Sources: {esc(SOURCES["fills"])} · {esc(SOURCES["depth"])} · '
@@ -375,7 +378,9 @@ def index_page(d, history=None, tokens_src=None):
         link = f'asset/{slug(t["rwa_id"])}.html'
         token = f'<a href="{link}">{symbol(t["symbol"])}<small>{esc(t["issuer"])}</small></a>'
         row = [token, esc(t["asset"]),
-               money(t["reference_price"]) + f'<small>{t["reference_venue_count"]} venues · {esc(t["reference_quality"])}</small>',
+               money(t["reference_price"]) + f'<small>{t["reference_venue_count"]} venues · {esc(t["reference_quality"])}'
+               + (f' · quotes {t["quote_index_skew_min"]:.0f} min from index time' if t.get("quote_index_skew_min") is not None else "")
+               + '</small>',
                badge(t["gap_pct"]), fill_label(t, "sell", 1000), fill_label(t, "sell"), fill_label(t, "buy"),
                badge(t["round_trip_10k_pct"], absolute=False), capacity_label(t),
                money(t["depth"]["down_usd"]) + ('<small>partial pool coverage</small>'
@@ -466,10 +471,11 @@ def asset_page(d, rwa):
     rows = []
     for t in tokens:
         for q in t["ladder"]:
-            rows.append([symbol(t["symbol"]), esc(q["side"]), money(q["size_usd"]) + ('<small>bisection</small>' if q.get("refine") else ""), raw(q["shares"]), money(q["cash_usd"]),
+            rows.append([symbol(t["symbol"]), esc(q["side"]), money(q["size_usd"]) + ('<small>bisection</small>' if q.get("refine") else ""),
+                         esc(q["at"][11:19]) if q.get("at") else "—", raw(q["shares"]), money(q["cash_usd"]),
                          badge(q["cost_pct"], absolute=False),
                          '<span class="bad">no route at this size</span>' if q["status"] == "no route at this size" else esc(q["status"])])
-    body += '<section><h2>Jupiter ladder</h2>' + table(["Token", "Side", "Nominal size", "Shares", "USDC", "Cost vs reference", "Route"],
+    body += '<section><h2>Jupiter ladder</h2>' + table(["Token", "Side", "Nominal size", "Quoted at (UTC)", "Shares", "USDC", "Cost vs reference", "Route"],
                                                      rows, ["fills", "reference", "controls"]) + '</section>'
     rows = [[symbol(t["symbol"]) + f'<small class="code">{esc(t["mint"])}</small>', capacity_label(t), multiplier_label(t, d["fetched_at"]), raw(t["share_multiplier"]),
              esc(t["multiplier_flag"]) if t["multiplier_flag"] else "raw price ÷ multiplier",
@@ -495,7 +501,8 @@ def method_page(d):
                      if age is not None else "The perp index comes from CoinGecko's derivatives data. Its age is unavailable for this snapshot. ")
     reference_age += ("Token prices and Jupiter quotes are near-live, so in a fast market every cost measured against the reference moves together. "
                       "The index page shows the range of the headline over the last 24 hours for that reason. The round trip hardly depends on the reference. "
-                      "The perp index and token prices are fetched right after the main Jupiter quote ladder, so the reference falls inside the quote window shown on the index page.")
+                      "The perp index and token prices are fetched right after the main Jupiter quote ladder, so the reference falls inside the quote window shown on the index page. "
+                      "Each quote records when it was answered; the index page shows how many minutes each token's quotes are from the index's own time (the median trade time of its venues), and the asset pages list every quote time.")
     sections = [
         ("Last trade vs reference and executable prices", "A last trade can be a buy or a sell; the cost to sell or buy now comes from executable quotes. Last trade vs reference is the per-share last-trade price divided by the reference, minus one. The executable mid is the mean of the $1k sell and buy effective per-share prices, divided by the reference, minus one; both quotes are required. Round trip $10k adds the buy and sell $10k costs; both quotes are required."),
         ("Reference", "The reference is the median of perpetual-contract indexes from CoinGecko /derivatives, rather than the exchange quote. An index is distinct from a perp's traded price. It provides a cross-venue reference when no exchange price is supplied by the RWA endpoints; it does not prove that the index follows the listed share while its market is closed."),
