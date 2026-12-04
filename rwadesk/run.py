@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 from pathlib import Path
+import shutil
 
 from .common import read_json, timestamp, write_json
 from .fetch import fatal_errors, fetch_snapshot
@@ -54,8 +55,27 @@ def run(out, client=None):
     summarize(derived, out / "history")
     history = build_history(out / "history")
     write_json(out / "history.json", history)
-    site = render(derived, out / "site", history)
-    print(f"Site: {site}")
+    site, new, old = out / "site", out / "site.new", out / "site.old"
+    if new.exists():
+        shutil.rmtree(new)
+    try:
+        render(derived, new, history)
+        if old.exists():
+            shutil.rmtree(old)
+        if site.exists():
+            site.rename(old)
+        try:
+            new.rename(site)
+        except OSError:
+            if old.exists():
+                old.rename(site)
+            raise
+    finally:
+        if new.exists():
+            shutil.rmtree(new)
+    if old.exists():
+        shutil.rmtree(old)
+    print(f"Site: {site.resolve()}")
     return 0
 
 

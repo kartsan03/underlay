@@ -78,7 +78,7 @@ class HistoryTests(OfflineTest):
         with tempfile.TemporaryDirectory() as tmp:
             row = summarize(build(self.snapshot, self.universe), tmp)
             self.assertEqual(set(row), {"fetched_at", "session", "scope_n", "over_1pct_n", "median_abs_gap", "p90_abs_gap",
-                                        "sell_10k_over_1pct_n", "median_sell_10k_pct"})
+                                        "sell_10k_over_1pct_n", "median_sell_10k_pct", "median_reference_age_min"})
             self.assertEqual(len(list(Path(tmp).glob("*.json"))), 1)
             self.assertEqual(row["scope_n"], 2)
 

@@ -87,6 +87,7 @@ def replay_reference(rwa, rows, fetched_at):
     elif len(kept) == 1 and (kept[0]["open_interest"] or 0) >= 1e6:
         quality = "single venue"
     return {"price": price, "first_median": first, "venue_count": len(kept), "venue_spread": spread, "venue_iqr": iqr,
+            "age_minutes": middle([v["age_seconds"] / 60 for v in kept]),
             "quality": quality, "kept": kept, "dropped": dropped,
             "hedge": {"total_open_interest_usd": sum(v["open_interest"] or 0 for v in kept),
                       "open_interest_complete": all(v["open_interest"] is not None for v in kept),
@@ -233,7 +234,7 @@ def recheck(snapshot, universe, derived):
             mismatches.append(f"{path}: expected {expected!r}, got {actual!r}")
     actual_tokens = {t["mint"]: t for t in derived.get("tokens", [])}
     actual_rwas = {r["id"]: r for r in derived.get("rwas", [])}
-    tokens, spreads = [], []
+    tokens, spreads, reference_ages = [], [], []
     expected_mints = [t["mint"] for r in universe["rwas"] for t in r.get("solana_tokens", [])]
     compare("token mints", sorted(expected_mints), sorted(t["mint"] for t in derived.get("tokens", [])))
     compare("RWA ids", sorted(r["id"] for r in universe["rwas"]), sorted(r["id"] for r in derived.get("rwas", [])))
@@ -250,6 +251,8 @@ def recheck(snapshot, universe, derived):
             these.append(dict(calculated, issuer=token.get("issuer") or "Unknown issuer"))
             tokens.append(calculated)
         eligible = [t for t in these if t["in_scope"]]
+        if eligible:
+            reference_ages.append(ref["age_minutes"])
         pairs = [abs(a["gap_pct"] - b["gap_pct"]) for i, a in enumerate(eligible) for b in eligible[i + 1:]
                  if a["issuer"] != b["issuer"]]
         spread = max(pairs) if pairs else None
@@ -265,6 +268,7 @@ def recheck(snapshot, universe, derived):
                 "median_sell_10k_pct": middle([t["sell_10k_cost_pct"] for t in scope]),
                 "median_buy_10k_pct": middle([t["buy_10k_cost_pct"] for t in scope]),
                 "median_round_trip_10k_pct": middle([t["round_trip_10k_pct"] for t in scope]),
+                "median_reference_age_min": middle(reference_ages),
                 "median_depth_down_usd": middle([t["depth"]["down_usd"] for t in scope]),
                 "last_trade_holds_1k_n": sum(
                     t["gap_pct"] > .01 + 1e-12 and t["exec_sell_1k_pct"] is not None and t["exec_sell_1k_pct"] > .01 + 1e-12

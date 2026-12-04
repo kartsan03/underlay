@@ -311,6 +311,18 @@ def outside_reason(t):
         (t["reference_quality"] not in ("ok", "single venue"), "reference weak")) if condition)
 
 
+def headline_range(history, fetched_at):
+    now = timestamp(fetched_at).timestamp()
+    rows = [r for r in history or [] if r.get("sell_10k_over_1pct_n") is not None
+            and 0 <= now - timestamp(r["fetched_at"]).timestamp() <= 86400]
+    if len(rows) < 2:
+        return ""
+    def span(key):
+        lo, hi = min(r[key] for r in rows), max(r[key] for r in rows)
+        return str(lo) if lo == hi else f"{lo}–{hi}"
+    return f'<p class="meta">Last 24 h: {span("sell_10k_over_1pct_n")} of {span("scope_n")} ({len(rows)} runs)</p>'
+
+
 def index_page(d, history=None, tokens_src=None):
     h = d["headline"]
     metric = f'{h["sell_10k_over_1pct_n"]} of {h["scope_n"]}'
@@ -327,8 +339,11 @@ def index_page(d, history=None, tokens_src=None):
     ]
     secondaries = "".join(f'<a class="metric" href="#tokens"><span class="sec">{esc(value)}</span><span class="meta">{esc(label)}</span></a>'
                           for value, label in metrics)
-    body = f'<div class="kpi"><div><div class="primary" id="primary">{metric}</div><div class="scope">{esc(scope)}</div></div><div class="secondaries">{secondaries}</div></div>'
-    body += ('<p class="meta">Reference: perp index median, not the exchange quote · Fresh venues only · '
+    body = (f'<div class="kpi"><div><div class="primary" id="primary">{metric}</div><div class="scope">{esc(scope)}</div>'
+            + headline_range(history, d["fetched_at"]) + f'</div><div class="secondaries">{secondaries}</div></div>')
+    age = h.get("median_reference_age_min")
+    age_label = f", median {age:.0f} min old" if age is not None else ""
+    body += (f'<p class="meta">Reference: perp index median, not the exchange quote{age_label} · Fresh venues only · '
              'Volume &gt; 0 · Reference quality: ok or single venue · Medians exclude missing values</p>'
              f'<p class="sources">Sources: {esc(SOURCES["fills"])} · {esc(SOURCES["depth"])} · '
              f'{esc(SOURCES["gap"])} · Scope: {esc(SOURCES["price"])} · US session: supplied calendar</p>')
@@ -401,8 +416,10 @@ def multiplier_label(t, fetched_at):
 def asset_page(d, rwa):
     tokens = [t for t in d["tokens"] if t["rwa_id"] == rwa["id"] and t["tradeable"]]
     ref, comp, hedge = rwa["reference"], rwa["comparison"], rwa["hedge"]
+    age = ref.get("age_minutes")
+    age_label = f" · {age:.0f} min old" if age is not None else ""
     body = f'<section><h1>{esc(rwa["name"])}</h1><p class="meta">{esc(rwa["session"]["label"])} · {esc(SOURCES["identity"])}</p>'
-    body += f'<div class="primary">{money(ref["price"])}</div><p class="scope">Perp index median · {ref["venue_count"]} venues · {esc(ref["quality"])} · interquartile spread {pct(ref.get("venue_iqr"), False)} · full range {pct(ref["venue_spread"], False)}</p>'
+    body += f'<div class="primary">{money(ref["price"])}</div><p class="scope">Perp index median · {ref["venue_count"]} venues{age_label} · {esc(ref["quality"])} · interquartile spread {pct(ref.get("venue_iqr"), False)} · full range {pct(ref["venue_spread"], False)}</p>'
     body += f'<p class="sources">Sources: {esc(SOURCES["reference"])}</p></section>'
     rows = [[esc(t["symbol"]), esc(t["issuer"]), money(t["per_share_price"]), badge(t["gap_pct"]),
              fill_label(t, "buy"), fill_label(t, "sell"), esc(t["not_comparable_reason"]) if not t["comparable"] else "comparable"] for t in tokens]
@@ -455,15 +472,23 @@ def asset_page(d, rwa):
 
 
 def method_page(d):
+    age = d["headline"].get("median_reference_age_min")
+    reference_age = ("The perp index comes from CoinGecko's derivatives data, which is about "
+                     f"{age:.0f} minutes old when this site fetches it (median across the venues used; the exact value is on each page). "
+                     if age is not None else "The perp index comes from CoinGecko's derivatives data. Its age is unavailable for this snapshot. ")
+    reference_age += ("Token prices and Jupiter quotes are near-live, so in a fast market every cost measured against the reference moves together. "
+                      "The index page shows the range of the headline over the last 24 hours for that reason. The round trip hardly depends on the reference.")
     sections = [
         ("Last trade vs reference and executable prices", "A last trade can be a buy or a sell; the cost to sell or buy now comes from executable quotes. Last trade vs reference is the per-share last-trade price divided by the reference, minus one. The executable mid is the mean of the $1k sell and buy effective per-share prices, divided by the reference, minus one; both quotes are required. Round trip $10k adds the buy and sell $10k costs; both quotes are required."),
         ("Reference", "The reference is the median of perpetual-contract indexes from CoinGecko /derivatives, rather than the exchange quote. An index is distinct from a perp's traded price. It provides a cross-venue reference when no exchange price is supplied by the RWA endpoints; it does not prove that the index follows the listed share while its market is closed."),
+        ("Reference age", reference_age),
         ("Filters and quality", "Keep perpetuals with no expiry, a positive index and a trade in the preceding two hours. Exclude symbols containing a token symbol of the asset (upper case, letters and digits only, trailing token-symbol digits stripped, at least four characters, different from the asset symbol). Use one contract per named venue: freshest trade, then highest open interest. Drop indexes more than 5% from the first median, then recompute. Quality is ok with at least two venues whose middle half (interquartile range) spans at most 1% of the reference; a single venue needs at least $1 million open interest. Other references are weak. Hedge totals include kept venues only."),
         ("Shares and comparability", "Solana RPC getMultipleAccounts reads the mint's ScaledUiAmount multiplier. Divide the raw-token price from CoinGecko onchain tokens/multi by that multiplier. Raw token amounts in fills become shares using the same effective multiplier. If dividing leaves a gap beyond 10% while the original price is within 10%, retain the original price, use an effective fill multiplier of one, and flag that the price source already applies the multiplier. An unavailable or malformed multiplier is unknown. Pre-IPO tokens have no exchange price. Gold ratios near 1 / 31.1035 indicate grams rather than troy ounces. Remaining gaps beyond ±10% are not comparable; near-integer ratios are labelled as possible splits or ratios, without claiming the cause."),
         ("Scope", "A tradeable token has a positive price and at least $5,000 reserve. The headline includes stocks, ETFs and gold with at least $25,000 reserve, positive 24-hour volume, comparable units, and reference quality ok or single venue. Exclusion counts cover tradeable tokens. The main table contains headline-scope tokens only; a second table gives reasons for comparable tradeable tokens outside that scope. The headline counts sell $10k costs over 1%, including tokens with no $10k route. The no-route count is disclosed. Median costs, round trips and depth exclude missing values. A last-trade gap over +1% holds only if the $1k sell price is still over +1%; one below −1% holds only if the $1k buy price is still below −1%. Missing quotes do not confirm a gap. Quantiles interpolate linearly at (n − 1) × percentile. Issuer gap spread uses headline-scope tokens of different issuers; only headline-scope tokens enter that spread."),
         ("Depth and fills", "CoinGecko /coins/{id}/tickers?depth=true reports the cost to move each pool ±2%. Sum only mint-matched Solana DEX rows without stale or anomaly flags. Missing depth stays unknown. This sum approximates what a router finds; cross-token pools can overlap and do not guarantee additive executable depth. Jupiter quote API fills verify size-specific costs: sell cost = 1 − USDC proceeds / (shares sold × reference); buy cost = USDC paid / (shares bought × reference) − 1. Quotes are point-in-time routes, not executed trades. USDC is treated as one US dollar; fees outside a quote and transaction costs are excluded."),
         ("Sale capacity", "The largest sale within 1% uses the first crossing of a sell cost above 1%, treating a missing route as a limit. Recorded bisection returns the largest passing quoted size and an upper bound, using at most five extra quotes. Without it, interpolate successful ladder costs linearly in dollar size and label the result ladder estimate. A failed route supplies a bound only. A passing highest rung is a lower bound, displayed with ≥. If the $1,000 rung fails, show under $1k. The median uses available numeric capacities, including estimates and lower bounds, with the sample count shown; under-$1k and missing capacities are excluded."),
-        ("Session", "Stocks and ETFs use America/New_York, 09:30–16:00 weekdays, with the supplied holidays and 13:00 early closes. The calendar covers November 2026 through January 2027 only. Outside that window the session is unknown. Gold is n/a. While the US market is closed the perp index may move on its own. A snapshot measures a gap at one time; it does not establish that gaps widen during closed sessions. History bands mark observed closed-session samples using midpoint boundaries, not exact session transitions."),
+        ("Session", "Stocks and ETFs use America/New_York, 09:30–16:00 weekdays, with the supplied holidays and 13:00 early closes. The calendar covers November 2026 through January 2027 only. Outside that window the session is unknown. Gold is n/a. A snapshot measures a gap at one time; it does not establish that gaps widen during closed sessions. History bands mark observed closed-session samples using midpoint boundaries, not exact session transitions."),
+        ("While the US market is closed", "Measured over 18 hourly snapshots on 3-4 December 2026 (12 with the US market closed): the perp index kept moving while the exchange was closed (median move 2.45% between 22:25 and 05:25 UTC), and no venue moved toward the Solana token prices when the market closed; each venue's median distance to the token price was 0.30-0.40% both open and closed. Gaps were no smaller while closed (median 0.31% closed, 0.34% open). We found no sign that the index follows the tokens it is compared with."),
         ("Funding and controls", "Funding rates and basis are shown exactly in the reporting venue's units from CoinGecko /derivatives. Funding intervals differ and are unknown here; funding is never annualised. Mint controls report issuer powers found by Solana RPC, without judging the asset. Unknown controls are never treated as absent."),
         ("Data boundary", "Pages and history contain derived results and current-snapshot display values only. Raw API responses and credentials stay outside the published site. No page uses a live API key. The independent recheck replays reference, conversion, gap, scope and headline arithmetic from the private snapshot without importing the production model or reference module."),
         ("Holdings and swaps", "On request, the browser sends an address to Jupiter Ultra holdings and sums each mint's uiAmount across accounts. This amount already includes Token-2022 scaling. Holdings values use the snapshot reference; sell costs use the nearest dollar-size snapshot rung, including failed routes. Other issuers are shown when their gap or $10k buy cost is lower. Live swap previews use Jupiter with 50 basis points slippage and costs relative to the snapshot reference, treating USDC as $1. Signing requires an explicit second click, a connected Wallet Standard account and a quote younger than 30 seconds; a simulation error prevents signing. The wallet signs and sends the transaction. The browser never calls Solana RPC. No address or quote is stored by this site."),

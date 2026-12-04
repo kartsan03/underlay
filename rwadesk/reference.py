@@ -73,6 +73,7 @@ def build_reference(rwa, rows, fetched_at):
                "single venue" if len(kept) == 1 and (kept[0]["open_interest"] or 0) >= 1_000_000
                else "weak")
     return {"price": reference, "first_median": center, "venue_count": len(kept),
+            "age_minutes": med([v["age_seconds"] / 60 for v in kept]),
             "venue_spread": spread, "venue_iqr": iqr, "quality": quality, "kept": kept, "dropped": dropped,
             "hedge": {"total_open_interest_usd": sum(v["open_interest"] or 0 for v in kept),
                       "open_interest_complete": all(v["open_interest"] is not None for v in kept),

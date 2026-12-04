@@ -163,6 +163,7 @@ def comparison(tokens):
 
 def headlines(tokens, rwas, fetched_at):
     scope = [t for t in tokens if t["in_scope"]]
+    assets = {t["rwa_id"] for t in scope}
     gaps = [t["gap_pct"] for t in scope]
     caps = [t["largest_sale_within_1pct_usd"] for t in scope
             if t["largest_sale_within_1pct_usd"] is not None]
@@ -173,6 +174,7 @@ def headlines(tokens, rwas, fetched_at):
             "median_sell_10k_pct": med([t["sell_10k_cost_pct"] for t in scope]),
             "median_buy_10k_pct": med([t["buy_10k_cost_pct"] for t in scope]),
             "median_round_trip_10k_pct": med([t["round_trip_10k_pct"] for t in scope]),
+            "median_reference_age_min": med([r["reference"]["age_minutes"] for r in rwas if r["id"] in assets]),
             "median_depth_down_usd": med([t["depth"]["down_usd"] for t in scope]),
             "last_trade_holds_1k_n": sum(
                 t["gap_pct"] > .01 + 1e-12 and t["exec_sell_1k_pct"] is not None and t["exec_sell_1k_pct"] > .01 + 1e-12
