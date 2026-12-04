@@ -84,7 +84,9 @@ class RateLimitedHttpClient:
         return self._request("jup", JUPITER_URL + "?" + query)
 
     def rpc(self, mints):
+        return self.rpc_call("getMultipleAccounts", [mints, {"encoding": "jsonParsed"}])
+
+    def rpc_call(self, method, params):
         url = os.environ.get("SOLANA_RPC_URL") or "https://api.mainnet-beta.solana.com"
-        payload = {"jsonrpc": "2.0", "id": 1, "method": "getMultipleAccounts",
-                   "params": [mints, {"encoding": "jsonParsed"}]}
+        payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
         return self._request("rpc", url, json.dumps(payload).encode())
