@@ -2,9 +2,11 @@
 
 What does it cost to get in or out of a tokenized stock, ETF or gold token on Solana right now, compared with the
 real thing? And what can the token's issuer do to your balance? RWA desk answers both for every such token with at
-least $25k of DEX liquidity, several times a day. It compares executable Jupiter quotes with a reference price built
-from perpetual-futures indexes (CoinGecko `/derivatives`), reads each token's mint account on Solana, and lets you
-look up your own holdings and preview or sign a swap from your wallet.
+least $25k of DEX liquidity, several times a day. It is built on CoinGecko's RWA data: the RWA endpoints map 782
+real-world assets to 1,099 Solana mints, and CoinGecko's derivatives data lists perpetual contracts for 496 of those
+assets, whose median index becomes the reference price. Executable Jupiter quotes are measured against that price,
+each token's mint account is read on Solana, and you can look up your own holdings and preview or sign a swap from
+your wallet.
 
 Live site: *(link added when published)* · Demo video: *(link added when published)*
 
@@ -12,10 +14,11 @@ Live site: *(link added when published)* · Demo video: *(link added when publis
 
 ## What I found (2026-12-04 11:20 UTC, US market closed)
 
-- **Selling $10k costs more than 1% for 49 of 82 tokenized stocks, ETFs and gold tokens.** That counts 2 with no
-  $10k route at all. Over the previous 24 hours the count ranged from 40 to 49 (6 runs). The median token costs
-  1.44% to sell $10k and 1.27% to buy $10k; a $10k round trip costs 2.48%. CoinGecko's pool depth is more conservative (median
-  $3,967 within 2% below the price); Jupiter finds more by routing across pools.
+- **Selling $10k costs more than 1% against CoinGecko's perp-index price for 49 of 82 tokenized stocks, ETFs and
+  gold tokens.** That counts 2 with no $10k route at all. Over the previous 24 hours the count ranged from 40 to 49
+  (6 runs). The median token costs 1.44% to sell $10k and 1.27% to buy $10k; a $10k round trip costs 2.48%. CoinGecko's pool depth shows at least
+  $10k within 2% below the price for 26 of 80 tokens, and Jupiter sells $10k within 2% for all 26. CoinGecko's depth
+  is the conservative figure: Jupiter routes 20 of the other 54 within 2% as well, by using more pools.
 - **A last trade is not a price you can get.** 8 tokens had a last trade more than 1% away from the reference. At
   $1k executable prices, none of them was still more than 1% away in the same direction. A last trade can be a buy or
   a sell; the price you get depends on which side you are on and how much you trade.
