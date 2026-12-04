@@ -22,7 +22,7 @@ class RoundTwoTests(OfflineTest):
         html = render.index_page(self.d)
         main = re.search(r'<section id="tokens">(.*?)</section>', html, re.S)[1]
         self.assertNotIn('ACML', main)
-        self.assertLess(main.index('ACMX'), main.index('ACMB'))
+        self.assertLess(main.index('ACMB'), main.index('ACMX'))
         outside = re.search(r'<section id="outside-scope">(.*?)</section>', html, re.S)
         self.assertIsNotNone(outside)
         self.assertIn('Outside headline scope', outside[1])
@@ -70,7 +70,8 @@ class RoundTwoTests(OfflineTest):
         self.assertRegex(css, r'\.scroll\{[^}]*overflow-x:auto;max-width:100%')
         self.assertRegex(css, r'\.strip\{[^}]*width:100%;height:auto')
         html = render.index_page(self.d)
-        self.assertIn('viewBox="0 0 1000 108"', html)
+        self.assertIn('viewBox="0 0 1200 ', html)
+        self.assertIn('viewBox="0 0 343 ', html)
         self.assertEqual(html.count('<svg'), 2)
         self.assertEqual(html.count('<circle'), 2 * self.d['headline']['scope_n'])
 
@@ -119,11 +120,12 @@ class RoundTwoTests(OfflineTest):
 
     def test_holdings_markup_privacy_hidden_connect_and_hairline_inputs(self):
         html = render.index_page(self.d)
-        self.assertIn('<h2>Your holdings</h2>', html)
+        self.assertIn('<section id="your-holdings" hidden><h2>Your holdings</h2>', html)
         self.assertIn('id="holdings-lookup" type="button">Look up', html)
-        self.assertIn('id="wallet-connect" type="button" hidden>Connect wallet', html)
+        self.assertIn('id="wallet-connect" type="button">Connect wallet', html)
         self.assertIn('id="wallet-select" aria-label="Wallet" hidden', html)
-        self.assertIn("Your address goes from your browser to Jupiter's API. This site has no server.", html)
+        self.assertNotIn("This site has no server.", html)
+        self.assertIn("Your address goes from your browser to Jupiter's API only; nothing is stored.", html)
         self.assertRegex(render.CSS, r'button,input,select\{[^}]*border:1px solid var\(--line\)')
         script = re.search(r'<script id="wallet-script">(.*?)</script>', html, re.S)[1]
         for forbidden in ('api.mainnet-beta', 'getTokenAccounts', 'getBalance', 'getLatestBlockhash', 'localStorage', 'sessionStorage', 'https://api.'):

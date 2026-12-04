@@ -174,12 +174,14 @@ class RenderRoundThreeTests(OfflineTest):
         d = model.build(self.snapshot, self.universe)
         html = render.index_page(d)
         self.assertIn('id="primary">2 of 2', html)
-        for label in ("cost more than 1% to sell $10k, against CoinGecko&#x27;s perp-index price (median of fresh venues, /derivatives)",
+        for label in ("cost more than 1% to sell $10k against CoinGecko&#x27;s perp index",
                       'incl. 1 with no $10k route', 'Median sell $10k cost', 'Median buy $10k cost',
                       'Median round trip $10k', 'CoinGecko depth ≥ $10k within 2% · Jupiter confirms',
                       'Median CoinGecko depth −2% ' + render.money(d['headline']['median_depth_down_usd']),
                       'Last-trade gaps over 1% that hold at $1k executable prices'):
             self.assertIn(label, html)
+        sec_block = re.search(r'<div class="secondaries">(.*?)</div></div>', html, re.S)[1]
+        self.assertEqual(sec_block.count('class="metric"'), 3)
         for key, formatter in [('median_sell_10k_pct', lambda v: render.pct(v, False)),
                                ('median_buy_10k_pct', lambda v: render.pct(v, False)),
                                ('median_round_trip_10k_pct', lambda v: render.pct(v, False))]:
@@ -190,31 +192,35 @@ class RenderRoundThreeTests(OfflineTest):
         self.d['tokens'][1]['gap_pct'] = 0
         html = render.index_page(self.d)
         main = re.search(r'<section id="tokens">(.*?)</section>', html, re.S)[1]
-        self.assertLess(main.index('ACMB'), main.index('ACMX'))
-        self.assertIn('no $10k route', main)
-        self.assertEqual(re.findall(r'<th scope="col">(.*?)</th>', main), [
-            'Token / issuer', 'Asset', 'Reference (venues)', 'Last trade vs reference',
-            'Sell $1k cost', 'Sell $10k cost', 'Buy $10k cost', 'Round trip $10k',
-            'Sale within 1%', 'Depth −2% · CoinGecko', 'Controls'])
-        self.assertIn('Jupiter quote API, cost measured against the CoinGecko /derivatives index', main)
+        # Inside a group, tokens sort ascending by sell $10k cost with no route last.
+        self.assertLess(main.index('ACMX'), main.index('ACMB'))
+        self.assertIn('title="no $10k route">no route</span>', main)
+        self.assertEqual(re.findall(r'<th scope="col"><button[^>]*>(.*?)</button></th>', main), [
+            'Token / issuer', 'Sell $1k', 'Sell $10k', 'Buy $10k', 'Round trip $10k',
+            'Sale within 1%', 'Depth −2% · CoinGecko', 'Last trade vs reference',
+            'Controls', 'Multiplier'])
+        drawer = re.search(r'<dialog id="method-drawer".*?</dialog>', html, re.S)[0]
+        self.assertIn('Jupiter quote API, cost measured against the CoinGecko /derivatives index', drawer)
         self.d['tokens'][1]['sell_10k_cost_pct'] = .04
         main = re.search(r'<section id="tokens">(.*?)</section>', render.index_page(self.d), re.S)[1]
-        self.assertLess(main.index('ACMB'), main.index('ACMX'))
+        self.assertLess(main.index('ACMX'), main.index('ACMB'))
 
     def test_hero_cost_axis_positions_triangle_clipping_and_problem_accent(self):
-        for cost, shape, cls, position in [(0, 'circle', 'point', 'cx="24.00"'),
-                                           (.01, 'circle', 'point', 'cx="214.40"'),
-                                           (.02, 'circle', 'problem', 'cx="404.80"'),
-                                           (.05, 'circle', 'problem', 'cx="976.00"'),
-                                           (.06, 'path', 'problem', 'L976.00'),
-                                           (None, 'path', 'problem', 'L976.00')]:
+        # Axis left=220, right=1170 -> width 950 across 0..5%.
+        anchor = dict(self.d['tokens'][1], sell_10k_cost_pct=0)
+        for cost, shape, cls, position in [(0, 'circle', 'point', 'cx="220.00"'),
+                                           (.01, 'circle', 'point', 'cx="410.00"'),
+                                           (.02, 'circle', 'problem', 'cx="600.00"'),
+                                           (.05, 'circle', 'problem', 'cx="1170.00"'),
+                                           (.06, 'path', 'problem', 'L1170.00'),
+                                           (None, 'path', 'problem', 'L1170.00')]:
             with self.subTest(cost=cost):
                 t = dict(self.d['tokens'][0], sell_10k_cost_pct=cost)
-                svg = render.cost_strip([t]).split('</svg>')[0]
+                svg = render.issuer_comparison([t, anchor], self.d['rwas']).split('</svg>')[0]
                 self.assertIn(f'<{shape} class="{cls}"', svg)
                 self.assertIn(position, svg)
                 self.assertIn('0 to 5 percent', svg)
-        self.assertIn('no $10k route', render.cost_strip([dict(t, sell_10k_cost_pct=None)]))
+        self.assertIn('no $10k route', render.issuer_comparison([dict(t, sell_10k_cost_pct=None), anchor], self.d['rwas']))
 
     def test_history_new_count_only_legacy_rows_skipped_not_zero(self):
         old = dict(self.d['headline'], fetched_at='2026-12-03T11:00:00Z', over_1pct_n=999)
@@ -230,22 +236,25 @@ class RenderRoundThreeTests(OfflineTest):
 
     def test_phone_specific_viewbox_keeps_six_pixel_dots_and_word_wrapping(self):
         html = render.index_page(self.d)
-        self.assertIn('viewBox="0 0 360 180"', html)
+        self.assertIn('viewBox="0 0 343 ', html)
         phone = re.search(r'<svg class="strip phone-strip"(.*?)</svg>', html, re.S)[1]
-        self.assertIn('r="3"', phone)
-        # At 375px minus 32px gutters, these dots are 5.7px across.
-        self.assertGreater(6 * (375 - 32) / 360, 5)
+        self.assertIn('r="3.5"', phone)
+        # At 375px minus 32px gutters (343px), r=3.5 dots are 7.0px across.
+        self.assertGreater(7 * (375 - 32) / 343, 6)
         self.assertIn('.strip.phone-strip{display:none}', render.CSS)
         self.assertIn('@media(max-width:599px){.strip.desktop-strip{display:none}.strip.phone-strip{display:block}}', render.CSS)
         self.assertRegex(render.CSS, r'td\{[^}]*overflow-wrap:break-word')
         anywhere_selectors = re.findall(r'([^{}]+)\{[^{}]*overflow-wrap:anywhere', render.CSS)
-        self.assertEqual(anywhere_selectors, ['.sources', '.code'])
+        self.assertEqual(anywhere_selectors, ['.source-cell', '.code'])
 
     def test_holdings_immediately_after_hero_before_history_and_snapshot_tables(self):
         html = render.index_page(self.d, [self.d['headline']])
-        self.assertRegex(html, r'</p></section><section id="your-holdings">')
-        self.assertLess(html.index('id="your-holdings"'), html.index('<h2>Sell $10k cost over 1% by snapshot'))
-        self.assertLess(html.index('id="your-holdings"'), html.index('id="tokens"'))
+        self.assertIn('<section id="your-holdings" hidden>', html)
+        self.assertLess(html.index('<div class="kpi">'), html.index('id="tokens"'))
+        self.assertLess(html.index('id="tokens"'), html.index('id="issuer-comparison"'))
+        self.assertNotIn('Headline count by snapshot', html)
+        method_html = render.method_page(self.d, history=[self.d['headline']])
+        self.assertIn('<h2>Headline count by snapshot</h2>', method_html)
 
     def test_compact_records_tradeable_boundary_and_safe_encoding(self):
         self.snapshot['tokens']['MintLow']['total_reserve_in_usd'] = 4999

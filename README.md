@@ -42,9 +42,12 @@ Live site: *(link added when published)* · Demo video: *(link added when publis
 Someone on Solana who holds, or is about to buy, a tokenized stock or gold token. The decisions this helps with:
 buy or sell now or wait, which issuer's token to hold, how much to trade at once, and whether a hedge is cheap.
 
-- **Index page:** the headline, a strip with one dot per token, and a table sorted by the cost to sell $10k. Each row
-  shows the reference and its venue count, last trade vs reference, sell $1k and $10k, buy $10k, the round trip, the
-  largest sale that stays within 1%, CoinGecko depth and the issuer's powers.
+- **Index page:** the headline, then every token grouped by stock with its issuers side by side (largest DEX
+  reserve first; filter and sort in the browser). Each token row shows sell $1k and $10k, buy $10k, the round trip,
+  the largest sale that stays within 1%, CoinGecko depth, last trade vs reference, the issuer's powers and the
+  multiplier; each stock's row shows the reference and its venue count. Below: the $10k sale cost by issuer for
+  stocks with two or more issuers, and the tokens whose raw price is far off until divided by their multiplier. One
+  "Method & sources" panel names the endpoint behind every column.
 - **Asset pages:** every issuer's token for one stock side by side, the perp venues behind the reference, funding,
   basis and open interest for a hedge, the multiplier in force and any scheduled change.
 - **Your holdings:** paste an address or connect a wallet. Each tokenized holding shows its value at the reference,
@@ -85,7 +88,7 @@ splits are flagged instead of shown. Each page names the endpoint behind each co
 
 ## Checks
 
-- 194 offline tests.
+- 226 offline tests.
 - On every run, `rwadesk.recheck` recomputes the reference, unit conversion, every cost, the scope and the headline
   from the raw snapshot with separately written code; a mismatch stops the run before anything is rendered. This
   checks that the published numbers follow from the data as described (latest run: every value matched); it does not

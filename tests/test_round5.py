@@ -234,7 +234,7 @@ class DisplayTests(OfflineTest):
             self.assertIn('ACMX', visible)
             self.assertNotIn('aCmX', visible)
         self.assertIn('<h3>ACMX</h3>', render.asset_page(d, d['rwas'][0]))
-        self.assertIn('<title>ACMX · Sell $10k cost', render.cost_strip([d['tokens'][0]]))
+        self.assertIn('<title>ACMX · Sell $10k cost', render.issuer_comparison([d['tokens'][0], d['tokens'][1]], d['rwas']))
         self.assertEqual(d['tokens'][0]['symbol'], 'aCmX')
         self.assertEqual(render.token_records(d)[0]['symbol'], 'aCmX')
 

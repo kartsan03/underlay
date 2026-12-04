@@ -171,11 +171,20 @@
     const connect = doc.getElementById('wallet-connect'), select = doc.getElementById('wallet-select');
     const status = doc.getElementById('wallet-status'), address = doc.getElementById('holdings-address');
     const tbody = doc.getElementById('holdings-body'), other = doc.getElementById('holdings-other');
+    const holdingsSection = doc.getElementById('your-holdings');
     let session = null, version = 0, lookupVersion = 0, unsubscribe;
     const panels = [];
     const node = (tag, text, cls) => { const el = doc.createElement(tag); if (text !== undefined) el.textContent = text;
       if (cls) el.className = cls; return el; };
-    function message(el, text, problem = false) { el.textContent = text; el.className = problem ? 'bad' : ''; }
+    function message(el, text, problem = false) { if (!el) return; el.textContent = text; el.className = problem ? 'bad' : ''; }
+    function revealHoldings() {
+      if (holdingsSection) {
+        holdingsSection.hidden = false;
+        holdingsSection.scrollIntoView?.({behavior: 'smooth', block: 'start'});
+      } else if (status) {
+        status.scrollIntoView?.({behavior: 'smooth', block: 'nearest'});
+      }
+    }
     function reset() { version++; session = null; unsubscribe?.(); unsubscribe = null; panels.forEach(panel => panel.invalidate()); }
     function capacity(cap) {
       if (!cap) return '—';
@@ -293,7 +302,8 @@
       message(status, parsed.rows.length ? parsed.rows.length + ' tokenized holdings found' : 'Nothing tokenized found');
     }
     const wallets = discoverWallets(win, registered => {
-      connect.hidden = registered.length === 0; select.hidden = registered.length < 2;
+      if (connect) connect.hidden = false;
+      select.hidden = registered.length < 2;
       const previous = select.value; select.replaceChildren();
       registered.forEach((wallet, i) => { const option = node('option', wallet.name); option.value = String(i); select.append(option); });
       select.value = String(Math.min(Number(previous) || 0, Math.max(0, registered.length - 1)));
@@ -301,8 +311,9 @@
     });
     select.addEventListener('change', () => { lookupVersion++; reset(); message(status, 'Connect the selected wallet'); });
     connect.addEventListener('click', async () => {
-      reset(); const revision = version, request = ++lookupVersion, wallet = wallets[Number(select.value) || 0];
-      if (!wallet) return;
+      reset(); revealHoldings();
+      const revision = version, request = ++lookupVersion, wallet = wallets[Number(select.value) || 0];
+      if (!wallet) { message(status, 'No Solana wallet found in this browser'); return; }
       connect.disabled = true;
       try {
         const response = await wallet.features['standard:connect'].connect();
@@ -321,15 +332,31 @@
       finally { connect.disabled = false; }
     });
     if (address) {
-      address.addEventListener('input', () => { lookupVersion++; reset(); });
-      doc.getElementById('holdings-lookup').addEventListener('click', async () => {
-        reset(); const request = ++lookupVersion;
+      const lookupButton = doc.getElementById('holdings-lookup');
+      const runLookup = async () => {
+        const value = address.value.trim();
+        if (!tbody) {
+          if (validAddress(value) && win.location) {
+            win.location.href = '../index.html#address=' + encodeURIComponent(value);  // fragment: never sent to a server
+          } else {
+            revealHoldings();
+            message(status, 'Enter a valid Solana address (32–44 base58 characters)');
+          }
+          return;
+        }
+        reset(); revealHoldings(); const request = ++lookupVersion;
         try {
           message(status, 'Looking up…');
-          const parsed = await lookup(address.value.trim(), tokens);
+          const parsed = await lookup(value, tokens);
           if (request === lookupVersion) draw(parsed, null);
         } catch (error) { if (request === lookupVersion) message(status, errorText(error)); }
-      });
+      };
+      address.addEventListener('input', () => { lookupVersion++; reset(); });
+      address.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault?.(); runLookup(); } });
+      if (lookupButton) lookupButton.addEventListener('click', runLookup);
+      const queryAddr = typeof URLSearchParams !== 'undefined' && win.location?.hash
+        ? new URLSearchParams(win.location.hash.slice(1)).get('address') : null;
+      if (queryAddr && tbody) { address.value = queryAddr; runLookup(); }
     }
     for (const host of doc.querySelectorAll('[data-swap-mint]')) {
       const token = byMint.get(host.getAttribute('data-swap-mint'));

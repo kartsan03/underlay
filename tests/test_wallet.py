@@ -163,11 +163,18 @@ class WalletTests(OfflineTest):
 
     def test_dom_lookup_idle_empty_invalid_and_http_failure(self):
         self.node("""
-        const b=createBrowser(); assert.equal(b.calls.length,0); assert.equal(b.elements['wallet-connect'].hidden,true);
-        b.elements['holdings-address'].value='invalid'; await b.elements['holdings-lookup'].click();
-        assert.equal(b.calls.length,0); assert.match(b.elements['wallet-status'].textContent,/valid Solana/);
-        b.elements['holdings-address'].value=address; await b.elements['holdings-lookup'].click();
-        assert.match(b.elements['wallet-status'].textContent,/Nothing tokenized/); assert.equal(b.elements['holdings-other'].textContent,'0 other tokens not covered');
+        const b=createBrowser(); assert.equal(b.calls.length,0);
+        assert.equal(b.elements['wallet-connect'].hidden,false);
+        assert.equal(b.elements['your-holdings'].hidden,true);
+        await b.elements['wallet-connect'].click();
+        assert.equal(b.elements['your-holdings'].hidden,false);
+        assert.equal(b.elements['wallet-status'].textContent,'No Solana wallet found in this browser');
+        const b2=createBrowser(); assert.equal(b2.elements['your-holdings'].hidden,true);
+        b2.elements['holdings-address'].value='invalid'; await b2.elements['holdings-lookup'].click();
+        assert.equal(b2.elements['your-holdings'].hidden,false);
+        assert.equal(b2.calls.length,0); assert.match(b2.elements['wallet-status'].textContent,/valid Solana/);
+        b2.elements['holdings-address'].value=address; await b2.elements['holdings-lookup'].click();
+        assert.match(b2.elements['wallet-status'].textContent,/Nothing tokenized/); assert.equal(b2.elements['holdings-other'].textContent,'0 other tokens not covered');
         const broken=createBrowser({status:503}); broken.elements['holdings-address'].value=address;
         await broken.elements['holdings-lookup'].click(); assert.match(broken.elements['wallet-status'].textContent,/HTTP 503/);
         assert.equal(broken.elements['holdings-lookup'].disabled,false);

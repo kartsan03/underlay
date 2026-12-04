@@ -147,13 +147,15 @@ class SwapsStripRenderTests(OfflineTest):
         self.assertIn("$100.50", section)
         self.assertIn("$100.00<small>9 venues · index time 9 min from the fill</small>", section)
         self.assertIn("$100.00<small>5 s before</small>", section)
-        self.assertIn(
-            '<p class="sources">Sources: Solana RPC getTransaction (fill) · '
-            'CoinGecko /derivatives perp index fetched right after each swap · '
-            'CoinGecko 1-second pool OHLCV in USDC (/onchain/networks/solana/pools/{pool}/ohlcv/second)</p>',
-            section,
-        )
-        self.assertEqual(section.count("<table>"), section.count('</table></div><p class="sources">Sources:'))
+        self.assertNotIn('<p class="sources">', section)
+        page_html = render.index_page(self.d, fills=[high, low, beneficial])
+        drawer = re.search(r'<dialog id="method-drawer".*?</dialog>', page_html, re.S)[0]
+        for expected_src in (
+            'Solana RPC getTransaction (fill)',
+            'CoinGecko /derivatives perp index fetched right after each swap',
+            'CoinGecko 1-second pool OHLCV in USDC (/onchain/networks/solana/pools/{pool}/ohlcv/second)',
+        ):
+            self.assertIn(expected_src, drawer)
         self.assertNotRegex(section, r"\b(?:NaN|None|null|undefined)\b")
 
     def test_switch_row_renders_arrow_and_dashes_for_missing_fields(self):

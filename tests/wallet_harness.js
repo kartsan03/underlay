@@ -58,9 +58,10 @@ function createBrowser(options = {}) {
     elements[id] = new Element(); root.append(elements[id]);
   }
   if (!options.asset) {
-    for (const id of ['holdings-address', 'holdings-lookup', 'holdings-body']) { elements[id] = new Element(); root.append(elements[id]); }
+    for (const id of ['holdings-address', 'holdings-lookup', 'holdings-body', 'your-holdings']) { elements[id] = new Element(); root.append(elements[id]); }
+    elements['your-holdings'].hidden = true;
   }
-  elements['wallet-connect'].hidden = elements['wallet-select'].hidden = true;
+  elements['wallet-connect'].hidden = false; elements['wallet-select'].hidden = true;
   elements['tokens-data'].textContent = JSON.stringify(input.tokens);
   const hosts = [];
   if (options.asset) for (const token of input.tokens.filter(token => token.comparable)) {

@@ -145,7 +145,10 @@ class RenderTests(OfflineTest):
                     self.assertIn("geckoterminal-lockup-light-bg.svg", html)
                     self.assertNotRegex(re.sub(r'<script\b.*?</script>', '', html, flags=re.S), r"\b(?:NaN|None|null|undefined)\b")
                     self.assertNotIn(SECRET, html)
-                    self.assertEqual(html.count("<table>"), html.count('</table></div><p class="sources">Sources:'))
+                    self.assertNotIn('<p class="sources">', html)
+                    self.assertIn('id="method-drawer"', html)
+                    self.assertIn('class="hdr-logo"', html)
+                    self.assertNotIn("Data: CoinGecko · GeckoTerminal", html)
                     self.assertNotRegex(html, r'<script[^>]+src="https?://')
                     parser = Links()
                     parser.feed(html)
@@ -199,8 +202,12 @@ class RenderTests(OfflineTest):
     def test_history_strip_and_closed_bands(self):
         h = self.d["headline"]
         history = [{k: h[k] for k in ("fetched_at", "session", "scope_n", "sell_10k_over_1pct_n", "median_sell_10k_pct")}]
-        html = index_page(self.d, history)
-        self.assertIn("Sell $10k cost over 1% by snapshot", html)
+        from rwadesk.render import method_page
+        idx_html = index_page(self.d, history)
+        self.assertNotIn("Headline count by snapshot", idx_html)
+        self.assertNotIn('id="history-chart"', idx_html)
+        html = method_page(self.d, history=history)
+        self.assertIn("Headline count by snapshot", html)
         self.assertIn('class="closed"', html)
         self.assertIn("midpoint boundaries", html)
         self.assertNotRegex(re.sub(r'<script\b.*?</script>', '', html, flags=re.S), r"\b(?:NaN|None|null|undefined)\b")
