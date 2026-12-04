@@ -14,6 +14,24 @@ from .recheck import recheck
 from .render import render
 from .universe import build_universe
 
+FILLS_PATH = Path(__file__).resolve().parents[1] / "docs" / "fills" / "fills.json"
+
+
+def load_fills(path=None):
+    path = FILLS_PATH if path is None else Path(path)
+    if not path.exists():
+        return None
+    try:
+        data = read_json(path)
+        fills = data["fills"] if isinstance(data, dict) else None
+        if not isinstance(fills, list) or not all(isinstance(row, dict) for row in fills):
+            raise ValueError("expected an object with a 'fills' list")
+        return fills
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        reason = str(error).splitlines()[0] if str(error) else type(error).__name__
+        print(f"Warning: skipping fills ({path}): {reason}")
+        return None
+
 
 def run(out, client=None):
     out = Path(out)
@@ -55,11 +73,12 @@ def run(out, client=None):
     summarize(derived, out / "history")
     history = build_history(out / "history")
     write_json(out / "history.json", history)
+    fills = load_fills()
     site, new, old = out / "site", out / "site.new", out / "site.old"
     if new.exists():
         shutil.rmtree(new)
     try:
-        render(derived, new, history)
+        render(derived, new, history, fills)
         if old.exists():
             shutil.rmtree(old)
         if site.exists():

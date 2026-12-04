@@ -70,6 +70,9 @@ SOURCES = {
     "controls": "Controls and multiplier: Solana RPC getMultipleAccounts mint account",
     "gap": "Last trade vs reference: CoinGecko /onchain/networks/solana/tokens/multi price ÷ mint multiplier ÷ /derivatives reference − 1",
     "hedge": "Index, price, basis, raw funding, open interest, trade age: CoinGecko /derivatives",
+    "real_fill": "Solana RPC getTransaction (fill)",
+    "real_index": "CoinGecko /derivatives perp index fetched right after each swap",
+    "real_pool": "CoinGecko 1-second pool OHLCV in USDC (/onchain/networks/solana/pools/{pool}/ohlcv/second)",
 }
 
 
@@ -335,7 +338,89 @@ def headline_range(history, fetched_at):
     return f'<p class="meta">Last 24 h: {span("sell_10k_over_1pct_n")} of {span("scope_n")} ({len(rows)} runs)</p>'
 
 
-def index_page(d, history=None, tokens_src=None):
+def _graded_fills(fills, rwa_id=None):
+    return [f for f in (fills or []) if isinstance(f, dict) and f.get("status") == "graded"
+            and (rwa_id is None or f.get("rwa_id") == rwa_id)]
+
+
+def swaps_section(fills, rwa_id=None, rwas=None):
+    graded = _graded_fills(fills, rwa_id)
+    if not graded:
+        return ""
+    names = rwas if isinstance(rwas, dict) else {r["id"]: r.get("name") or r["id"] for r in (rwas or [])}
+    by_asset = {}
+    for f in graded:
+        rid = f.get("rwa_id")
+        issuers = by_asset.setdefault(rid, [])
+        for iss in (f.get("issuer"), f.get("to_issuer") if f.get("side") == "switch" else None):
+            if iss and iss not in issuers:
+                issuers.append(iss)
+    clauses = []
+    for rid, issuers in by_asset.items():
+        name = esc(names.get(rid, rid))
+        parts = [f"from {esc(i)}" for i in issuers]
+        if not parts:
+            clauses.append(name)
+        elif len(parts) == 1:
+            clauses.append(f"{name} {parts[0]}")
+        else:
+            clauses.append(f'{name} {", ".join(parts[:-1])} and {parts[-1]}')
+    lead = f"<p>Real swaps through this page: {'; '.join(clauses)}, graded against CoinGecko's perp index.</p>"
+    rows = []
+    for f in graded:
+        bt = f.get("block_time")
+        if bt is None:
+            time_cell = "—"
+        else:
+            try:
+                time_cell = esc(timestamp(bt).strftime("%Y-%m-%d %H:%M:%S"))
+            except (ValueError, TypeError, OSError):
+                time_cell = esc(bt)
+        side = f.get("side")
+        if side == "switch":
+            token_cell = (f'{symbol(f.get("symbol"))} · {esc(f.get("issuer"))} → '
+                          f'{symbol(f.get("to_symbol"))} · {esc(f.get("to_issuer"))}')
+        else:
+            token_cell = f'{symbol(f.get("symbol"))} · {esc(f.get("issuer"))}'
+        venues = number(f.get("reference_venue_count"))
+        mins = number(f.get("index_minutes_from_fill"))
+        index_meta = []
+        if venues is not None:
+            index_meta.append(f"{venues:.0f} venues")
+        if mins is not None:
+            index_meta.append(f"index time {abs(mins):.0f} min from the fill")
+        index_cell = money(f.get("reference_price")) + (
+            f'<small>{" · ".join(index_meta)}</small>' if index_meta else "")
+        pool_price = number(f.get("pool_before_price"))
+        pool_secs = number(f.get("pool_before_seconds"))
+        pool_cell = (money(pool_price) + (f"<small>{pool_secs:.0f} s before</small>" if pool_secs is not None else "")
+                     if pool_price is not None else "—")
+        sig = f.get("signature")
+        if sig:
+            sig_str = str(sig)
+            short_sig = f"{sig_str[:8]}…{sig_str[-8:]}" if len(sig_str) > 16 else sig_str
+            tx_cell = (f'<a class="code" href="https://solscan.io/tx/{esc(sig_str)}" '
+                       f'target="_blank" rel="noopener noreferrer">{esc(short_sig)}</a>')
+        else:
+            tx_cell = "—"
+        rows.append([
+            time_cell,
+            esc(side),
+            token_cell,
+            money(f.get("usdc")),
+            money(f.get("price_per_share")),
+            index_cell,
+            badge(number(f.get("cost_vs_index_pct")), absolute=False),
+            pool_cell,
+            tx_cell,
+        ])
+    headers = ["Time (UTC)", "Side", "Token · issuer", "USDC", "Paid per share",
+               "CoinGecko index", "Cost vs index", "Pool's last trade before", "Transaction"]
+    return ('<section id="real-swaps"><h2>Real swaps through this page</h2>'
+            + lead + table(headers, rows, ["real_fill", "real_index", "real_pool"]) + "</section>")
+
+
+def index_page(d, history=None, tokens_src=None, fills=None):
     h = d["headline"]
     metric = f'{h["sell_10k_over_1pct_n"]} of {h["scope_n"]}'
     time_label = d["fetched_at"].replace("T", " ").replace("Z", " UTC")
@@ -369,6 +454,7 @@ def index_page(d, history=None, tokens_src=None):
              f'{esc(SOURCES["gap"])} · Scope: {esc(SOURCES["price"])} · US session: supplied calendar</p>')
     if d.get("notes", {}).get("partial_snapshot"):
         body += '<p><span class="bad">Partial snapshot · fetch stopped at the call cap</span></p>'
+    body += swaps_section(fills, rwas=d.get("rwas"))
     body += cost_strip([t for t in d["tokens"] if t.get("in_scope")])
     body += holdings_panel()
     body += history_strip(history)
@@ -435,7 +521,7 @@ def multiplier_label(t, fetched_at):
     return label
 
 
-def asset_page(d, rwa):
+def asset_page(d, rwa, fills=None):
     tokens = [t for t in d["tokens"] if t["rwa_id"] == rwa["id"] and t["tradeable"]]
     ref, comp, hedge = rwa["reference"], rwa["comparison"], rwa["hedge"]
     age = ref.get("age_minutes")
@@ -486,6 +572,7 @@ def asset_page(d, rwa):
     rows = [[symbol(t["symbol"]), esc(p["market"]), esc(p["target"]), money(p["down_usd"]), money(p["up_usd"])]
             for t in tokens for p in t["depth"]["pools"]]
     body += '<section><h2>CoinGecko pool depth</h2>' + table(["Token", "Pool venue", "Paired token", "Down 2%", "Up 2%"], rows, ["depth"]) + '</section>'
+    body += swaps_section(fills, rwa["id"], [rwa])
     body += '<section id="swap-preview"><h2>Swap preview</h2>' + wallet_controls()
     for t in tokens:
         if t["comparable"]:
@@ -494,7 +581,7 @@ def asset_page(d, rwa):
     return page(rwa["name"], body, d, "../", wallet=True)
 
 
-def method_page(d):
+def method_page(d, fills=None):
     age = d["headline"].get("median_reference_age_min")
     reference_age = ("The perp index comes from CoinGecko's derivatives data, which is about "
                      f"{age:.0f} minutes old when this site fetches it (median across the venues used; the exact value is on each page). "
@@ -518,12 +605,20 @@ def method_page(d):
         ("Data boundary", "Pages and history contain derived results and current-snapshot display values only. Raw API responses and credentials stay outside the published site. No page uses a live API key. The independent recheck replays reference, conversion, gap, scope and headline arithmetic from the private snapshot without importing the production model or reference module."),
         ("Holdings and swaps", "On request, the browser sends an address to Jupiter Ultra holdings and sums each mint's uiAmount across accounts. This amount already includes Token-2022 scaling. Holdings values use the snapshot reference; sell costs use the nearest dollar-size snapshot rung, including failed routes. Other issuers are shown when their gap or $10k buy cost is lower. Live swap previews use Jupiter with 50 basis points slippage and costs relative to the snapshot reference, treating USDC as $1. Signing requires an explicit second click, a connected Wallet Standard account and a quote younger than 30 seconds; a simulation error prevents signing. The wallet signs and sends the transaction. The browser never calls Solana RPC. No address or quote is stored by this site."),
     ]
+    if _graded_fills(fills):
+        sections.append((
+            "Real swaps",
+            "Each swap made through the page is read from Solana by its signature. "
+            "Shares use the mint multiplier in force at the block time. "
+            "The fill is compared with the perp-index reference fetched right after the swap (its index time is shown) "
+            "and with the token/USDC pool's last 1-second candle before the fill, priced in USDC.",
+        ))
     body = '<section><h1>Method</h1></section><div class="method">' + "".join(
         f'<section><h2>{esc(title)}</h2><p>{esc(text)}</p></section>' for title, text in sections) + '</div>'
     return page("Method", body, d)
 
 
-def render(derived, out, history=None):
+def render(derived, out, history=None, fills=None):
     out = Path(out)
     (out / "asset").mkdir(parents=True, exist_ok=True)
     (out / "assets").mkdir(exist_ok=True)
@@ -535,11 +630,11 @@ def render(derived, out, history=None):
             old.unlink()
     (out / "assets" / "tokens.js").write_text(
         "document.getElementById(\"tokens-data\").textContent=JSON.stringify(" + token_json(derived) + ");", encoding="utf-8")
-    (out / "index.html").write_text(index_page(derived, history, "assets/tokens.js"), encoding="utf-8")
-    (out / "method.html").write_text(method_page(derived), encoding="utf-8")
+    (out / "index.html").write_text(index_page(derived, history, "assets/tokens.js", fills), encoding="utf-8")
+    (out / "method.html").write_text(method_page(derived, fills), encoding="utf-8")
     for rwa in derived["rwas"]:
         if rwa["id"] in ids:
-            (out / "asset" / (slug(rwa["id"]) + ".html")).write_text(asset_page(derived, rwa), encoding="utf-8")
+            (out / "asset" / (slug(rwa["id"]) + ".html")).write_text(asset_page(derived, rwa, fills), encoding="utf-8")
     (out / "assets" / "style.css").write_text(CSS, encoding="utf-8")
     (out / "assets" / "theme.js").write_text(THEME_JS, encoding="utf-8")
     for path in ASSETS.glob("*.svg"):
@@ -551,9 +646,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--derived", required=True)
     parser.add_argument("--history")
+    parser.add_argument("--fills")
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
-    result = render(read_json(args.derived), args.out, read_json(args.history) if args.history else None)
+    fills = read_json(args.fills)["fills"] if args.fills else None
+    result = render(read_json(args.derived), args.out, read_json(args.history) if args.history else None, fills)
     print(f"Render: {result}")
 
 

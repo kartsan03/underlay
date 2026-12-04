@@ -242,7 +242,7 @@ class AtomicRunTests(OfflineTest):
             self.assertFalse((directory / 'site.old').exists())
 
     def test_render_exception_after_partial_writes_leaves_old_site_unchanged(self):
-        def broken_render(derived, out, rows):
+        def broken_render(derived, out, rows, fills=None):
             out = Path(out)
             out.mkdir(parents=True, exist_ok=True)
             (out / 'index.html').write_text('partial new index')
