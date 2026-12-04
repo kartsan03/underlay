@@ -176,6 +176,11 @@ def headlines(tokens, rwas, fetched_at):
             "median_round_trip_10k_pct": med([t["round_trip_10k_pct"] for t in scope]),
             "median_reference_age_min": med([r["reference"]["age_minutes"] for r in rwas if r["id"] in assets]),
             "median_depth_down_usd": med([t["depth"]["down_usd"] for t in scope]),
+            "depth_known_n": sum(t["depth"]["down_usd"] is not None for t in scope),
+            "depth_10k_n": sum(t["depth"]["down_usd"] is not None and t["depth"]["down_usd"] >= 10000 for t in scope),
+            "depth_10k_confirmed_n": sum(
+                t["depth"]["down_usd"] is not None and t["depth"]["down_usd"] >= 10000
+                and t["sell_10k_cost_pct"] is not None and t["sell_10k_cost_pct"] <= .02 + 1e-12 for t in scope),
             "last_trade_holds_1k_n": sum(
                 t["gap_pct"] > .01 + 1e-12 and t["exec_sell_1k_pct"] is not None and t["exec_sell_1k_pct"] > .01 + 1e-12
                 or t["gap_pct"] < -.01 - 1e-12 and t["exec_buy_1k_pct"] is not None and t["exec_buy_1k_pct"] < -.01 - 1e-12

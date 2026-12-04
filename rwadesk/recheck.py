@@ -270,6 +270,11 @@ def recheck(snapshot, universe, derived):
                 "median_round_trip_10k_pct": middle([t["round_trip_10k_pct"] for t in scope]),
                 "median_reference_age_min": middle(reference_ages),
                 "median_depth_down_usd": middle([t["depth"]["down_usd"] for t in scope]),
+                "depth_known_n": len([t for t in scope if t["depth"]["down_usd"] is not None]),
+                "depth_10k_n": len([t for t in scope if (t["depth"]["down_usd"] or 0) >= 10000]),
+                "depth_10k_confirmed_n": len([t for t in scope if (t["depth"]["down_usd"] or 0) >= 10000
+                                              and t["sell_10k_cost_pct"] is not None
+                                              and t["sell_10k_cost_pct"] <= .02 + 1e-12]),
                 "last_trade_holds_1k_n": sum(
                     t["gap_pct"] > .01 + 1e-12 and t["exec_sell_1k_pct"] is not None and t["exec_sell_1k_pct"] > .01 + 1e-12
                     or t["gap_pct"] < -.01 - 1e-12 and t["exec_buy_1k_pct"] is not None and t["exec_buy_1k_pct"] < -.01 - 1e-12

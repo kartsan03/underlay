@@ -9,7 +9,8 @@ from .common import read_json, timestamp, write_json
 def summarize(derived, out):
     h = derived["headline"]
     row = {k: h[k] for k in ("fetched_at", "session", "scope_n", "over_1pct_n", "median_abs_gap", "p90_abs_gap")}
-    row.update({k: h[k] for k in ("sell_10k_over_1pct_n", "median_sell_10k_pct", "median_reference_age_min") if k in h})
+    row.update({k: h[k] for k in ("sell_10k_over_1pct_n", "median_sell_10k_pct", "median_reference_age_min",
+                                     "depth_known_n", "depth_10k_n", "depth_10k_confirmed_n") if k in h})
     name = timestamp(row["fetched_at"]).strftime("%Y%m%dT%H%M%SZ") + ".json"
     write_json(Path(out) / name, row)
     return row
