@@ -128,7 +128,7 @@ class RoundEightLayoutTests(OfflineTest):
         self.assertIn("Last 24 h: 0–1 of 2 (2 runs)", kpi)
         sec_block = re.search(r'<div class="secondaries">(.*?)</div></div>', kpi, re.S)[1]
         self.assertEqual(sec_block.count('class="metric"'), 3)
-        self.assertIn("Median sell $10k cost", sec_block)
+        self.assertIn("tokenized stocks, ETFs and gold on Solana cost more than 1% to sell $10k", sec_block)
         self.assertNotIn("Median buy $10k cost", sec_block)
         self.assertNotIn("Median round trip $10k", sec_block)
         self.assertNotIn("Headline count by snapshot", idx)

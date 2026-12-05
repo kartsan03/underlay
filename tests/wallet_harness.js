@@ -72,7 +72,7 @@ function createBrowser(options = {}) {
     calls.push({url, opts});
     if (options.fetch) return options.fetch(url, opts);
     let data;
-    if (url.includes('/holdings/')) data = options.holdings || {tokens: {}};
+    if (url.includes('/holdings/')) data = {uiAmount: 0.1, ...(options.holdings || {tokens: {}})};
     else if (url.includes('/quote?')) {
       const p = new URL(url).searchParams;
       data = {inputMint: p.get('inputMint'), outputMint: p.get('outputMint'), inAmount: p.get('amount'),

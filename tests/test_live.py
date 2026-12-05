@@ -231,7 +231,7 @@ class LiveRenderTests(OfflineTest):
         asset = (self.out / 'asset/acme.html').read_text()
         self.assertIn('<script src="../assets/live.js" defer></script>', asset)
         self.assertIn('id="live-now" data-rwa="acme" data-prefix="../" hidden', asset)
-        self.assertLess(asset.index('Perp index median'), asset.index('id="live-now"'))
+        self.assertLess(asset.index('closed-session perp index'), asset.index('id="live-now"'))
         self.assertLess(asset.index('id="live-now"'), asset.index('Issuer comparison'))
         for t in self.d['tokens']:
             if t['rwa_id'] == 'acme':

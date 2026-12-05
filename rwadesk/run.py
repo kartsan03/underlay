@@ -33,7 +33,7 @@ def load_fills(path=None):
         return None
 
 
-def run(out, client=None):
+def run(out, client=None, alt_scope=False):
     out = Path(out)
     universe_path = out / "universe.json"
     universe = None
@@ -78,7 +78,7 @@ def run(out, client=None):
     if new.exists():
         shutil.rmtree(new)
     try:
-        render(derived, new, history, fills)
+        render(derived, new, history, fills, alt_scope=alt_scope)
         if old.exists():
             shutil.rmtree(old)
         if site.exists():
@@ -101,10 +101,11 @@ def run(out, client=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--alt-scope", action="store_true")
     parser.add_argument("--cg-call-cap", type=int, default=1500)
     args = parser.parse_args(argv)
     try:
-        return run(args.out, RateLimitedHttpClient(cg_call_cap=args.cg_call_cap))
+        return run(args.out, RateLimitedHttpClient(cg_call_cap=args.cg_call_cap), alt_scope=args.alt_scope)
     except RuntimeError as error:
         # Client messages are fixed text and never contain request headers/URLs.
         print(f"Stopped: {error}")

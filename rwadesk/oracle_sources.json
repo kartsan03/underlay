@@ -1,0 +1,57 @@
+{
+  "reserves": [
+    {
+      "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+      "symbol": "AAPLx",
+      "account": "CKJbqakbPGyhziowm19LPYz636UszuezfkitmpRtcLSH"
+    },
+    {
+      "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+      "symbol": "CRCLx",
+      "account": "57qagnQFuWw1seEqi6Z5JBvkm5xH5svdmq9dtqxG1rYy"
+    },
+    {
+      "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+      "symbol": "GOOGLx",
+      "account": "4wg6rEkGgHaEuxMduP46C1xFZ24Lnp5YgdNkZAHxFzsN"
+    },
+    {
+      "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+      "symbol": "HOODx",
+      "account": "4UBJu5Xp1aziV9frBQBhc1RnKrgXHAWHYejQytkYr8gq"
+    },
+    {
+      "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+      "symbol": "MSTRx",
+      "account": "Cwy2WJoswCMyfPtWTrmiaDLXC3phz3qwr1TaT4kaSAyD"
+    },
+    {
+      "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "symbol": "NVDAx",
+      "account": "7B66Az3tJhAo4bLkX8PzTixQ9ZGyHkkjxfVLhF26sP5q"
+    },
+    {
+      "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+      "symbol": "QQQx",
+      "account": "2jerdAXR8r2B6z3P7P6VgSiePQX7wqcpbEqdDbm8mgeB"
+    },
+    {
+      "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+      "symbol": "SPYx",
+      "account": "UvXjBuC7YZYaGB9Rn1PpBD1GySmjzunXgE8Zev9ua8d"
+    },
+    {
+      "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
+      "symbol": "STRCx",
+      "account": "3gJZGXg9h4HgG14q91sFwgNCPbWPWLu7dshd6iHDdaPr"
+    },
+    {
+      "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+      "symbol": "TSLAx",
+      "account": "5iTiczqgUegqA3PpoNpotizMbY9n1sRWr3oL6igKvWuf"
+    }
+  ],
+  "gold": {
+    "account": "2uPQGpm8X4ZkxMHxrAW1QuhXcse1AHEgPih6Xp9NuEWW"
+  }
+}

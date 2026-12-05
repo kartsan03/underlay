@@ -212,6 +212,46 @@ def replay_token(rwa, token, snapshot, ref):
             "session": session_at(snapshot["fetched_at"], rwa.get("asset_type"))}
 
 
+def replay_alternative(rwa, snapshot, reference):
+    recorded = snapshot.get("oracles", {})
+    source, multiplier = None, None
+    gold = rwa.get("asset_type") in ("commodity", "gold")
+    if gold:
+        source, multiplier = recorded.get("gold"), 1
+        if source and reference and abs(31.1035 * reference / source["raw_price"] - 1) <= .05 + 1e-12:
+            return None
+    else:
+        for t in rwa.get("solana_tokens", []):
+            candidate = recorded.get("tokens", {}).get(t["mint"])
+            controls = snapshot.get("mint_controls", {}).get(t["mint"], {})
+            scale = controls.get("scaled_ui_amount") or {}
+            selected = scale.get("multiplier", 1 if not scale else None)
+            effective = scale.get("new_multiplier_effective_timestamp")
+            now = datetime.fromisoformat(snapshot["fetched_at"].replace("Z", "+00:00")).timestamp()
+            if type(effective) is int and effective <= now and scale.get("new_multiplier") is not None:
+                selected = scale["new_multiplier"]
+            selected = numeric(selected)
+            if candidate and controls.get("status") == "ok" and selected and selected > 0:
+                source, multiplier = candidate, selected
+                break
+    if not source or not multiplier:
+        return None
+    from datetime import timezone
+    try:
+        when = datetime.fromtimestamp(source["unix_timestamp"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (ValueError, OverflowError, OSError):
+        return None
+    now = datetime.fromisoformat(snapshot["fetched_at"].replace("Z", "+00:00")).timestamp()
+    age = (now - source["unix_timestamp"]) / 60
+    stale = not -5 <= age <= 1560
+    price = source["raw_price"] / multiplier
+    return {"source": "Pyth XAU/USD (onchain)" if gold else "Kamino Scope oracle (onchain)",
+            "account": source["account"], "symbol": source["symbol"], "price_per_share": price,
+            "raw_price": source["raw_price"], "multiplier": multiplier,
+            "unit": "per_troy_ounce" if gold else "per_raw_unit_assumed", "published_at": when,
+            "age_minutes": age, "stale": stale, "gap_pct": None if stale or not reference else price / reference - 1}
+
+
 def recheck(snapshot, universe, derived):
     mismatches, checks = [], 0
     def compare(path, expected, actual):
@@ -253,9 +293,12 @@ def recheck(snapshot, universe, derived):
         actual = actual_rwas.get(rwa["id"], {})
         compare(f"rwa.{rwa['id']}.reference", ref, actual.get("reference"))
         compare(f"rwa.{rwa['id']}.hedge", ref["hedge"], actual.get("hedge"))
+        alt = replay_alternative(rwa, snapshot, ref["price"])
+        compare(f"rwa.{rwa['id']}.alt_reference", alt, actual.get("alt_reference"))
         these = []
         for token in rwa.get("solana_tokens", []):
             calculated = replay_token(rwa, token, snapshot, ref)
+            calculated["alt_reference"] = alt
             compare(f"token.{token['mint']}", calculated, actual_tokens.get(token["mint"]))
             these.append(dict(calculated, issuer=token.get("issuer") or "Unknown issuer"))
             tokens.append(calculated)

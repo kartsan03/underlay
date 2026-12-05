@@ -8,6 +8,7 @@ import math
 from .calendar import session_at
 from .common import med, number, percentile, read_json, timestamp, write_json
 from .reference import build_reference
+from .oracles import published_at
 
 
 def multiplier_in_force(scaled, at_epoch):
@@ -199,6 +200,41 @@ def headlines(tokens, rwas, fetched_at):
             "fetched_at": fetched_at, "session": session_at(fetched_at)}
 
 
+def alternative_reference(rwa, snapshot, reference):
+    oracles = snapshot.get("oracles") or {}
+    source, multiplier = None, None
+    gold = rwa.get("asset_type") in ("commodity", "gold")
+    if gold:
+        source = oracles.get("gold")
+        multiplier = 1
+        # The existing gold rule flags grams against an ounce reference. Do not mix units.
+        if source and reference and abs(reference / source["raw_price"] * 31.1035 - 1) <= .05 + 1e-12:
+            return None
+    else:
+        for token in rwa.get("solana_tokens", []):
+            candidate = oracles.get("tokens", {}).get(token["mint"])
+            if candidate:
+                controls = snapshot.get("mint_controls", {}).get(token["mint"], {})
+                conversion = share_conversion(None, None, controls, timestamp(snapshot["fetched_at"]).timestamp())
+                if conversion["multiplier_known"]:
+                    source, multiplier = candidate, conversion["share_multiplier"]
+                    break
+    if not source or not multiplier:
+        return None
+    when = published_at(source["unix_timestamp"])
+    if not when:
+        return None
+    age = (timestamp(snapshot["fetched_at"]).timestamp() - source["unix_timestamp"]) / 60
+    stale = age > 26 * 60 or age < -5  # a few minutes of clock skew is not stale
+    price = source["raw_price"] / multiplier
+    return {"source": "Pyth XAU/USD (onchain)" if gold else "Kamino Scope oracle (onchain)",
+            "account": source["account"], "symbol": source["symbol"], "price_per_share": price,
+            "raw_price": source["raw_price"], "multiplier": multiplier,
+            "unit": "per_troy_ounce" if gold else "per_raw_unit_assumed", "published_at": when,
+            "age_minutes": age, "stale": stale,
+            "gap_pct": price / reference - 1 if reference and not stale else None}
+
+
 def build(snapshot, universe):
     fetched_at = snapshot["fetched_at"]
     quote_window = ({"start": snapshot["quotes_started_at"], "end": snapshot["finished_at"]}
@@ -246,7 +282,7 @@ def build(snapshot, universe):
             result = {"mint": mint, "coin_id": token.get("coin_id"), "symbol": token.get("symbol") or "—",
                       "issuer": token.get("issuer") or "Unknown issuer", "rwa_id": rwa["id"],
                       "asset": rwa.get("name") or rwa["id"], "asset_type": rwa.get("asset_type"), "decimals": decimals,
-                      "price_usd": price, "reserve_usd": reserve, "volume_24h_usd": volume, **conversion,
+                      "price_usd": price, "last_trade_raw_price": price, "reserve_usd": reserve, "volume_24h_usd": volume, **conversion,
                       "raw_ratio": price / reference["price"] if price is not None and reference["price"] else None,
                       "ratio": ratio, "comparable": comparable, "not_comparable_reason": reason,
                       "tradeable": tradeable, "in_scope": bool(scope),
@@ -269,8 +305,11 @@ def build(snapshot, universe):
                       "session": session_at(fetched_at, rwa.get("asset_type"))}
             these.append(result)
             tokens.append(result)
+        alt = alternative_reference(rwa, snapshot, reference["price"])
+        for token_result in these:
+            token_result["alt_reference"] = alt
         rwas.append({"id": rwa["id"], "name": rwa.get("name") or rwa["id"], "symbol": rwa.get("symbol"),
-                     "asset_type": rwa.get("asset_type"), "reference": reference, "hedge": reference["hedge"],
+                     "asset_type": rwa.get("asset_type"), "reference": reference, "alt_reference": alt, "hedge": reference["hedge"],
                      "comparison": comparison(these), "mints": [t["mint"] for t in these],
                      "session": session_at(fetched_at, rwa.get("asset_type"))})
     return {"schema_version": 1, "fetched_at": fetched_at, "quote_window": quote_window,

@@ -135,7 +135,7 @@ class RenderTests(OfflineTest):
         with tempfile.TemporaryDirectory() as tmp:
             render(self.d, tmp)
             files = list(Path(tmp).rglob("*.html"))
-            self.assertEqual(len(files), 5)
+            self.assertEqual(len(files), 6)
             for path in files:
                 html = path.read_text()
                 with self.subTest(page=path.name):
@@ -152,11 +152,15 @@ class RenderTests(OfflineTest):
                     self.assertNotRegex(html, r'<script[^>]+src="https?://')
                     parser = Links()
                     parser.feed(html)
-                    self.assertNotIn("Issuer A", " ".join(parser.outside))
+                    if path.name == "index.html":
+                        decision = re.search(r'<section id="decision">(.*?)</section>', html, re.S)[1]
+                        self.assertIn("Issuer A", decision)
+                    elif path.name != "audit.html":
+                        self.assertNotIn("Issuer A", " ".join(parser.outside))
 
     def test_primary_equals_derived_and_per_share_value(self):
         html = index_page(self.d)
-        self.assertIn('<div class="primary" id="primary">1 of 2</div>', html)
+        self.assertIn('<span class="sec" id="primary">1 of 2</span>', html)
         self.assertIn("+2.00%", html)
         self.assertIn("$102.00", asset_page(self.d, self.d["rwas"][0]))
         self.assertIn("perp index median, not the exchange quote", html)

@@ -113,19 +113,19 @@ class WalletTests(OfflineTest):
         assert.equal(calls[0].opts.credentials,'omit'); assert.equal(calls[0].opts.referrerPolicy,'no-referrer');
         const view=app.quoteView(p); assert.equal(view.sent,.5); assert.equal(view.received,49.5);
         assert.ok(Math.abs(view.cost-.01)<1e-12); assert.equal(view.route,'Whirlpool + Raydium CLMM');
-        const sig=await app.signSwap(p,{wallet:w,account:w.accounts[0],balances:new Map([[token.mint,2]])},fetcher,()=>2000);
+        const sig=await app.signSwap(p,{wallet:w,account:w.accounts[0],solBalance:.1,balances:new Map([[token.mint,2]])},fetcher,()=>2000);
         assert.equal(calls[1].opts.method,'POST'); assert.equal(calls[1].url,'https://lite-api.jup.ag/swap/v1/swap');
         assert.equal(calls[1].opts.headers['Content-Type'],'application/json');
         assert.deepEqual(JSON.parse(calls[1].opts.body),{quoteResponse:quote,userPublicKey:address,dynamicComputeUnitLimit:true,prioritizationFeeLamports:'auto'});
         assert.equal(w.signed.length,1); assert.equal(w.signed[0].chain,CHAIN); assert.equal(w.signed[0].account,w.accounts[0]);
         assert.deepEqual(Array.from(w.signed[0].transaction),[0,1,2,253,254,255]);
         assert.equal(sig,'1GMkH3brNXiNNs1tiFZHu4yZSRrzJwxi5wB9bHFtMinfCXNnR1adh8Vo8NTheK4evneedH4qmvjeqcBBNAefgS');
-        await assert.rejects(app.signSwap(p,{wallet:w,account:w.accounts[0],balances:new Map([[token.mint,2]])},fetcher,()=>2000),/Preview/);
+        await assert.rejects(app.signSwap(p,{wallet:w,account:w.accounts[0],solBalance:.1,balances:new Map([[token.mint,2]])},fetcher,()=>2000),/Preview/);
         """)
 
     def test_signing_refuses_stale_quote_simulation_error_and_overholding(self):
         self.node("""
-        const w=fakeWallet(), token=input.tokens[0], session={wallet:w,account:w.accounts[0],balances:new Map([[token.mint,1]])};
+        const w=fakeWallet(), token=input.tokens[0], session={wallet:w,account:w.accounts[0],solBalance:.1,balances:new Map([[token.mint,1]])};
         let calls=0;
         const fetcher=async()=>{calls++;return {status:200,json:async()=>({swapTransaction:'AAEC',simulationError:{code:'frozen'}})};};
         const p={request:{input:token,output:app.USDC,shares:.5,maxShares:1,owner:address},createdAt:1000};
@@ -141,7 +141,7 @@ class WalletTests(OfflineTest):
 
     def test_signing_rechecks_age_after_build_and_wallet_permission(self):
         self.node("""
-        const w=fakeWallet(), token=input.tokens[0], session={wallet:w,account:w.accounts[0],balances:new Map([[token.mint,1]])};
+        const w=fakeWallet(), token=input.tokens[0], session={wallet:w,account:w.accounts[0],solBalance:.1,balances:new Map([[token.mint,1]])};
         const p={request:{input:token,output:app.USDC,shares:.5,maxShares:1,owner:address},createdAt:1000};
         let now=2000;
         const fetcher=async()=>{now=31000;return {status:200,json:async()=>({swapTransaction:'AAEC',simulationError:null})};};
@@ -284,12 +284,14 @@ class WalletTests(OfflineTest):
           const w=fakeWallet(), b=createBrowser({Date:Clock,wallets:[w],simulationError:stale?null:{code:'frozen'},holdings:{tokens:{MintA:[{uiAmount:2}]}}});
           await b.elements['wallet-connect'].click(); await b.elements['holdings-body'].children[0].children[8].children[0].click();
           const panel=b.elements['holdings-body'].children[1].children[0].children[0], controls=panel.children[0];
-          await controls.children[2].click(); assert.equal(controls.children[3].hidden,false);
+          await controls.children[2].click();
+          assert.equal(controls.children[3].hidden,!stale);
           if(stale) now=31000;
-          b.win.timers[0](); assert.match(panel.textContent,stale?/Quote age 30 s/:/Quote age 0 s/);
-          await controls.children[3].click(); assert.equal(w.signed.length,0); assert.equal(controls.children[3].hidden,true);
+          b.win.timers[0](); assert.match(panel.textContent,stale?/Quote age 30 s/:/Simulation error/);
+          assert.equal(controls.children[3].disabled,true);
+          await controls.children[3].click(); assert.equal(w.signed.length,0);
           assert.match(panel.textContent,stale?/Quote is stale; refresh Preview/:/Simulation error/);
-          assert.equal(b.calls.length,stale?2:3);
+          assert.equal(b.calls.length,3);
         }
         """)
 

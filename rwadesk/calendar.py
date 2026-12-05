@@ -33,3 +33,15 @@ def session_at(fetched_at, asset_type="stock"):
     state = "closed" if reason else "open"
     return {"state": state, "reason": reason,
             "label": f"US regular session {state}" + (f" ({reason})" if reason else "")}
+
+
+def market_session(fetched_at, asset_type='stock'):
+    """Gold trading hours, or the supplied equity calendar; no holiday claim for gold."""
+    if asset_type not in ('commodity', 'gold'):
+        return session_at(fetched_at, asset_type)
+    local = timestamp(fetched_at).astimezone(ZoneInfo('America/New_York'))
+    weekday, clock = local.weekday(), local.time()
+    closed = (weekday == 5 or weekday == 4 and clock >= time(17)
+              or weekday == 6 and clock < time(18) or time(17) <= clock < time(18))
+    return {'state': 'closed' if closed else 'open', 'reason': 'gold trading hours',
+            'label': 'Gold market ' + ('closed' if closed else 'open')}

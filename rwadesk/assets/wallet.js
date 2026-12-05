@@ -3,6 +3,7 @@
   'use strict';
   const API = 'https://lite-api.jup.ag';
   const CHAIN = 'solana:mainnet';
+  const FEE_RESERVE_SOL = 0.01;
   const SIGN = 'solana:signAndSendTransaction';
   const USDC = {mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
     symbol: 'USDC', decimals: 6, share_multiplier: 1, reference_price: 1};
@@ -35,7 +36,9 @@
         frozen: accounts.some(account => account.isFrozen === true)});
     }
     rows.sort((a, b) => (b.value || 0) - (a.value || 0));
-    return {rows, other, balances};
+    const native = data.uiAmount ?? data.uiAmountString;
+    const solBalance = finite(native) ? Number(native) : /^\d+$/.test(String(data.amount)) ? Number(data.amount) / 1e9 : null;
+    return {rows, other, balances, solBalance};
   }
 
   function nearestRung(ladder, value) {
@@ -117,6 +120,30 @@
     return '1'.repeat(zeros) + out;
   }
 
+  function sessionLabel(token) {
+    const state = token.session?.state || 'unknown';
+    const gap = token.alt_reference?.stale ? null : token.alt_reference?.gap_pct;
+    if (state === 'closed') return 'US market closed: reference is a closed-session index (gap to last oracle price ' +
+      (finite(gap) ? percent(gap) : 'unavailable') + ')';
+    return 'US market ' + state;
+  }
+
+  function feeProblem(session) {
+    if (!finite(session?.solBalance)) return 'SOL balance unavailable; refresh holdings before signing';
+    return Number(session.solBalance) < FEE_RESERVE_SOL ? 'Too little SOL for fees: reserve 0.01 SOL' : '';
+  }
+
+  async function prepareSwap(result, owner, fetcher = fetch) {
+    const swap = await jsonRequest('/swap/v1/swap', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({quoteResponse: result.quote, userPublicKey: owner,
+        dynamicComputeUnitLimit: true, prioritizationFeeLamports: 'auto'})}, fetcher);
+    if (swap.simulationError !== null && swap.simulationError !== undefined)
+      throw Error('Simulation error: ' + JSON.stringify(swap.simulationError));
+    if (typeof swap.swapTransaction !== 'string' || !swap.swapTransaction.length) throw Error('Missing swap transaction');
+    result.swap = swap;
+    return swap;
+  }
+
   async function signSwap(result, session, fetcher = fetch, now = Date.now) {
     function guard() {
       session.assertCurrent?.();
@@ -128,17 +155,15 @@
       const available = session.balances.get(result.request.input.mint) || 0;
       checkAmount(result.request, available);
       if (result.used) throw Error('Refresh Preview before signing again');
+      const fees = feeProblem(session); if (fees) throw Error(fees);
     }
     if (result.signing) throw Error('Signing already in progress');
     guard();
     result.signing = true;
     try {
-      const swap = await jsonRequest('/swap/v1/swap', {method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({quoteResponse: result.quote, userPublicKey: session.account.address,
-          dynamicComputeUnitLimit: true, prioritizationFeeLamports: 'auto'})}, fetcher);
+      const swap = result.swap || await prepareSwap(result, session.account.address, fetcher);
       if (swap.simulationError !== null && swap.simulationError !== undefined)
         throw Error('Simulation error: ' + JSON.stringify(swap.simulationError));
-      if (typeof swap.swapTransaction !== 'string' || !swap.swapTransaction.length) throw Error('Missing swap transaction');
       guard();
       const transaction = Uint8Array.from(atob(swap.swapTransaction), char => char.charCodeAt(0));
       result.used = true;
@@ -221,7 +246,12 @@
         if (max !== undefined) amount.max = String(max); else amount.removeAttribute('max');
         label.firstChild.textContent = input.mint === USDC.mint ? 'USDC' : 'Shares';
       }
-      function showAge() { age.textContent = result ? 'Quote age ' + Math.max(0, Math.floor((Date.now() - result.createdAt) / 1000)) + ' s · valid under 30 s' : ''; }
+      function showAge() {
+        const elapsed = result ? Date.now() - result.createdAt : 0;
+        age.textContent = result ? 'Quote age ' + Math.max(0, Math.floor(elapsed / 1000)) + ' s · valid under 30 s' : '';
+        signButton.disabled = !result || elapsed < 0 || elapsed >= 30000 || !!feeProblem(session) || !result.swap || !!result.used;
+        if (result && (elapsed < 0 || elapsed >= 30000)) message(feedback, 'Quote is stale; refresh Preview', true);
+      }
       amount.addEventListener('input', invalidate); target.addEventListener('change', defaults);
       previewButton.addEventListener('click', async () => {
         invalidate(); const revision = version, text = amount.value, selected = target.value;
@@ -235,8 +265,21 @@
           message(feedback, 'You send ' + fmt(view.sent) + ' ' + symbol(current.input) + ' · You receive ' + fmt(view.received) + ' ' + symbol(current.output) + ' · ');
           feedback.append(node('span', 'Cost vs snapshot reference ' + percent(view.cost), view.cost > .01 ? 'bad' : ''),
             node('span', ' · Reference ' + token.fetched_at + ' · Price impact ' + fmt(view.impact) + '% (Jupiter) · Route ' + (view.route || 'Unknown')));
-          showAge(); signButton.hidden = !canSign();
-        } catch (error) { message(feedback, errorText(error), true); }
+          const state = {state: host.getAttribute('data-session') || token.session?.state || 'unknown'};
+          const oracleGap = host.getAttribute('data-oracle-gap');
+          const alt = finite(oracleGap) && oracleGap !== '' ? {...token.alt_reference, gap_pct: Number(oracleGap)} : token.alt_reference;
+          feedback.append(node('span', ' · ' + sessionLabel({...token, session: state, alt_reference: alt})));
+          signButton.hidden = !canSign(); signButton.disabled = true;
+          if (canSign()) {
+            const fees = feeProblem(session);
+            if (fees) feedback.append(node('span', ' · ' + fees, 'bad'));
+            else {
+              await prepareSwap(quoted, session.account.address);
+              if (revision !== version || result !== quoted || !canSign()) return;
+            }
+          }
+          showAge();
+        } catch (error) { signButton.hidden = true; message(feedback, errorText(error), true); }
         finally { previewButton.disabled = false; }
       });
       signButton.addEventListener('click', async () => {
@@ -324,7 +367,7 @@
         });
         const parsed = await lookup(account.address, tokens);
         if (revision !== version || request !== lookupVersion || !wallets.includes(wallet)) return;
-        session = {wallet, account, balances: parsed.balances};
+        session = {wallet, account, balances: parsed.balances, solBalance: parsed.solBalance};
         if (address) address.value = account.address;
         panels.forEach(panel => panel.invalidate()); draw(parsed, account.address);
         message(status, wallet.name + ' · ' + account.address);
@@ -366,7 +409,7 @@
   }
 
   // Exposed for the offline Node harness; production starts only with embedded data.
-  const app = {validAddress, parseHoldings, nearestRung, rawAmount, lookup, preview, quoteView, signSwap, base58, discoverWallets, mount, USDC};
+  const app = {validAddress, parseHoldings, nearestRung, rawAmount, lookup, preview, quoteView, signSwap, base58, discoverWallets, mount, USDC, sessionLabel, feeProblem, prepareSwap};
   if (typeof module !== 'undefined') module.exports = app;
   if (typeof document !== 'undefined') {
     const data = document.getElementById('tokens-data');

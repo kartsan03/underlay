@@ -80,6 +80,10 @@ class FakeClient:
             accounts.append({"owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", "data": {"parsed": {"type": "mint", "info": info}}})
         return 200, {"result": {"value": accounts}}
 
+    def rpc_call(self, method, params):
+        self.calls["rpc"] += 1
+        return 200, {"result": {"value": [None for _ in params[0]]}}
+
     def jup_quote(self, incoming, outgoing, amount):
         from rwadesk.http import USDC
         self.calls["jup"] += 1

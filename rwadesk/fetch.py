@@ -2,12 +2,50 @@
 
 import argparse
 import math
+from pathlib import Path
 import time
 
 from .common import PERP_FIELDS, number, read_json, utc_now, write_json
 from .http import CallCapReached, RateLimitedHttpClient, USDC
 from .mint import parse_mint_controls
 from .model import build, quote_cost
+from .oracles import decode_reserve, decode_scope_chain, decode_pyth, published_at
+
+
+def fetch_oracles(client, config=None):
+    """Two batched RPC reads at most; persist decoded values only, including failure reasons."""
+    config = config if config is not None else read_json(Path(__file__).with_name("oracle_sources.json"))
+    reserves = config["reserves"]
+    addresses = [r["account"] for r in reserves] + [config["gold"]["account"]]
+    result = {"tokens": {}, "gold": None, "errors": []}
+    def accounts(keys):
+        status, response = client.rpc_call("getMultipleAccounts", [keys, {"encoding": "base64"}])
+        rows = ((response or {}).get("result") or {}).get("value") or [] if status == 200 else []
+        return {key: rows[i] if i < len(rows) else None for i, key in enumerate(keys)}
+    first = accounts(addresses)
+    decoded = []
+    for row in reserves:
+        reserve = decode_reserve(first.get(row["account"]), row["mint"])
+        if isinstance(reserve, str):
+            result["errors"].append({"account": row["account"], "reason": reserve})
+        else:
+            decoded.append((row, reserve))
+    feeds = accounts(sorted({r["price_feed"] for _, r in decoded})) if decoded else {}
+    for row, reserve in decoded:
+        price = decode_scope_chain(feeds.get(reserve["price_feed"]), reserve["price_chain"])
+        if isinstance(price, str) or not published_at(price["unix_timestamp"]):
+            result["errors"].append({"account": row["account"], "reason": price if isinstance(price, str) else "invalid timestamp"})
+            continue
+        result["tokens"][row["mint"]] = dict(price, symbol=row["symbol"], account=reserve["price_feed"],
+                                                 reserve_account=row["account"], reserve=reserve)
+    gold = decode_pyth(first.get(config["gold"]["account"]))
+    if isinstance(gold, str) or not published_at(gold["unix_timestamp"]):
+        result["errors"].append({"account": config["gold"]["account"], "reason": gold if isinstance(gold, str) else "invalid timestamp"})
+    elif gold["verification"] != "Full":
+        result["errors"].append({"account": config["gold"]["account"], "reason": "partial verification"})
+    else:
+        result["gold"] = dict(gold, account=config["gold"]["account"], symbol="XAU/USD")
+    return result
 
 
 def quote(client, mint, price, decimals, side, size):
@@ -159,6 +197,9 @@ def fetch_snapshot(universe, client, *, no_jupiter=False, no_depth=False, no_rpc
                 if len(data) < 250:
                     break
         snapshot["fetched_at"] = fetched_at or utc_now()
+        if not no_rpc:
+            snapshot["oracles"] = fetch_oracles(client)
+            snapshot["fetched_at"] = fetched_at or utc_now()
         if not no_jupiter:
             preliminary = build(snapshot, universe)
             resized = False

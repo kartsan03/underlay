@@ -189,7 +189,7 @@ class RenderAgeAndRangeTests(OfflineTest):
         rows[4]['fetched_at'] = (timestamp(rows[4]['fetched_at']) + timedelta(hours=1)).isoformat().replace('+00:00', '+01:00')
         before = copy.deepcopy(rows)
         html = render.index_page(self.d, list(reversed(rows)))
-        self.assertRegex(html, r'<div class="scope">[^<]*</div><p class="meta">Last 24 h: 3–8 of 4–10 \(3 runs\)</p>')
+        self.assertRegex(html, r'<span class="meta">[^<]*</span><p class="meta">Last 24 h: 3–8 of 4–10 \(3 runs\)</p>')
         self.assertEqual(rows, before)
 
     def test_range_collapses_equal_bounds_independently_and_includes_zero(self):
@@ -242,7 +242,7 @@ class AtomicRunTests(OfflineTest):
             self.assertFalse((directory / 'site.old').exists())
 
     def test_render_exception_after_partial_writes_leaves_old_site_unchanged(self):
-        def broken_render(derived, out, rows, fills=None):
+        def broken_render(derived, out, rows, fills=None, **kwargs):
             out = Path(out)
             out.mkdir(parents=True, exist_ok=True)
             (out / 'index.html').write_text('partial new index')
@@ -318,5 +318,5 @@ class MethodNotesTests(OfflineTest):
         self.assertEqual(self.section('Session'),
             'Stocks and ETFs use America/New_York, 09:30–16:00 weekdays, with the supplied holidays and 13:00 early closes. '
             'The calendar covers November 2026 through January 2027 only. Outside that window the session is unknown. '
-            'Gold is n/a. A snapshot measures a gap at one time; it does not establish that gaps widen during closed sessions. '
+            'Gold trading hours exclude Friday 17:00 through Sunday 18:00 and the daily 17:00–18:00 break in New York; its US-equity session field is n/a. A snapshot measures a gap at one time; it does not establish that gaps widen during closed sessions. '
             'History bands mark observed closed-session samples using midpoint boundaries, not exact session transitions.')
