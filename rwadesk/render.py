@@ -10,7 +10,7 @@ import re
 import shutil
 
 from . import PRODUCT_NAME
-from .common import number, read_json, timestamp
+from .common import number, read_json, timestamp, write_json
 
 ASSETS = Path(__file__).parent / "assets"
 GOOGLE_FONTS_LINK = (
@@ -220,7 +220,7 @@ def header_wallet_controls():
             '<button id="holdings-lookup" type="button">Look up</button></div>')
 
 
-def page(title, body, derived, prefix="", wallet=False, sources=(), extra_sources=None):
+def page(title, body, derived, prefix="", wallet=False, sources=(), extra_sources=None, live=False):
     h = derived["headline"]
     stamp = esc(derived["fetched_at"].replace("T", " ").replace("Z", " UTC"))
     drawer = method_drawer(derived, sources, prefix, extra_sources)
@@ -239,6 +239,7 @@ def page(title, body, derived, prefix="", wallet=False, sources=(), extra_source
             f'</div></header><main class="wrap">{body}</main>{drawer}{footer(prefix, derived["fetched_at"])}'
             f'<script src="{prefix}assets/theme.js" defer></script>'
             f'<script src="{prefix}assets/desk.js" defer></script>'
+            + (f'<script src="{prefix}assets/live.js" defer></script>' if live else '')
             + ('<script id="wallet-script">' + WALLET_JS + '</script>' if wallet else '') + '</body></html>')
 
 
@@ -805,6 +806,22 @@ def multiplier_label(t, fetched_at):
     return label
 
 
+def live_view(rwa_id, tokens):
+    rows = []
+    for t in tokens:
+        if t.get("in_scope"):
+            rows.append(f'<tr data-mint="{esc(t["mint"])}" data-decimals="{esc(t["decimals"])}" '
+                        f'data-share-multiplier="{esc(t["share_multiplier"])}">'
+                        f'<td>{symbol(t["symbol"])}<small>{esc(t["issuer"])}</small></td>'
+                        '<td data-size="1000">—</td><td data-size="10000">—</td></tr>')
+    return (f'<section id="live-now" data-rwa="{esc(rwa_id)}" data-prefix="../" hidden>'
+            '<div class="table-bar"><p id="live-meta" class="meta" aria-live="polite"></p>'
+            '<button id="live-refresh" type="button">Refresh</button></div>'
+            '<div class="scroll" tabindex="0" role="region" aria-label="Sell now quotes"><table>'
+            '<thead><tr><th scope="col">Token / issuer</th><th scope="col">Sell $1k now</th>'
+            '<th scope="col">Sell $10k now</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div></section>')
+
+
 def asset_page(d, rwa, fills=None):
     tokens = [t for t in d["tokens"] if t["rwa_id"] == rwa["id"] and t["tradeable"]]
     ref, comp, hedge = rwa["reference"], rwa["comparison"], rwa["hedge"]
@@ -812,6 +829,7 @@ def asset_page(d, rwa, fills=None):
     age_label = f" · {age:.0f} min old" if age is not None else ""
     body = f'<section><h1>{esc(rwa["name"])}</h1><p class="meta">{esc(rwa["session"]["label"])}</p>'
     body += f'<div class="primary">{money(ref["price"])}</div><p class="scope">Perp index median · {ref["venue_count"]} venues{age_label} · {esc(ref["quality"])} · interquartile spread {pct(ref.get("venue_iqr"), False)} · full range {pct(ref["venue_spread"], False)}</p></section>'
+    body += live_view(rwa["id"], tokens)
     rows = [[symbol(t["symbol"]), esc(t["issuer"]), money(t["per_share_price"]), badge(t["gap_pct"]),
              fill_label(t, "buy"), fill_label(t, "sell"), esc(t["not_comparable_reason"]) if not t["comparable"] else "comparable"] for t in tokens]
     body += '<section><h2>Issuer comparison</h2>' + table(["Token", "Issuer", "Per-share price", "Last trade vs reference", "Buy $10k cost", "Sell $10k cost", "Units"], rows)
@@ -862,7 +880,9 @@ def asset_page(d, rwa, fills=None):
     if _graded_fills(fills, rwa["id"]):
         asset_sources += ["real_fill", "real_index", "real_pool"]
     return page(rwa["name"], body, d, "../", wallet=True, sources=asset_sources,
-                extra_sources=[("US session", "Supplied calendar")])
+                extra_sources=[("US session", "Supplied calendar"),
+                               ("Perp index now", "CoinGecko /derivatives?rwa_ids= through this site's route (60 s cache)"),
+                               ("Sell now", "Jupiter quote API from your browser")], live=True)
 
 
 def method_page(d, fills=None, history=None):
@@ -916,6 +936,19 @@ def render(derived, out, history=None, fills=None):
     out = Path(out)
     (out / "asset").mkdir(parents=True, exist_ok=True)
     (out / "assets").mkdir(exist_ok=True)
+    api = out / "api"
+    package = api / "_rwadesk"
+    package.mkdir(parents=True, exist_ok=True)
+    (package / "__init__.py").write_text('', encoding="utf-8")
+    for name in ("common.py", "reference.py", "live.py"):
+        shutil.copyfile(Path(__file__).with_name(name), package / name)
+    shutil.copyfile(Path(__file__).with_name("vercel_api.py"), api / "live.py")
+    scoped = {t["rwa_id"] for t in derived["tokens"] if t.get("in_scope")}
+    write_json(api / "_live_assets.json", {
+        r["id"]: {"symbol": r["symbol"], "solana_tokens": [
+            {"symbol": t["symbol"]} for t in derived["tokens"] if t["rwa_id"] == r["id"]]}
+        for r in derived["rwas"] if r["id"] in scoped})
+    write_json(out / "vercel.json", {"functions": {"api/live.py": {"maxDuration": 10}}})
     # Only tradeable assets have public drill-downs. Both index tables link here.
     ids = {t["rwa_id"] for t in derived["tokens"] if t["tradeable"]}
     wanted = {slug(r["id"]) + ".html" for r in derived["rwas"] if r["id"] in ids}
@@ -932,6 +965,7 @@ def render(derived, out, history=None, fills=None):
     (out / "assets" / "style.css").write_text(CSS, encoding="utf-8")
     (out / "assets" / "theme.js").write_text(THEME_JS, encoding="utf-8")
     (out / "assets" / "desk.js").write_text(DESK_JS, encoding="utf-8")
+    shutil.copyfile(ASSETS / "live.js", out / "assets" / "live.js")
     for path in ASSETS.glob("*.svg"):
         shutil.copyfile(path, out / "assets" / path.name)
     return out.resolve()

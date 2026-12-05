@@ -49,7 +49,8 @@ buy or sell now or wait, which issuer's token to hold, how much to trade at once
   stocks with two or more issuers, and the tokens whose raw price is far off until divided by their multiplier. One
   "Method & sources" panel names the endpoint behind every column.
 - **Asset pages:** every issuer's token for one stock side by side, the perp venues behind the reference, funding,
-  basis and open interest for a hedge, the multiplier in force and any scheduled change.
+  basis and open interest for a hedge, the multiplier in force and any scheduled change. A "Now" view adds the perp
+  index right now and live $1k and $10k sell quotes for each issuer's token.
 - **Your holdings:** paste an address or connect a wallet. Each tokenized holding shows its value at the reference,
   what selling it would cost at the nearest measured size, whether an account is frozen, the issuer's powers, and a
   cheaper issuer of the same stock when there is one.
@@ -68,6 +69,7 @@ buy or sell now or wait, which issuer's token to hold, how much to trade at once
 | `/onchain/networks/solana/tokens/multi` | Last-trade price, DEX reserve and 24 h volume per mint: scope and last trade vs reference |
 | `/derivatives?rwa_ids=` | Perp index per venue: the reference (median of fresh venues); funding, basis and open interest for the hedge view |
 | `/coins/{id}/tickers?depth=true` | Cost to move each pool 2% down: depth per token |
+| `/derivatives?rwa_ids=<id>`, live | The asset page's "Now" view, through the site's one server route `/api/live?rwa=<id>`: the reference right now, built by the same code as each run. The key stays on the server; answers are cached for 60 s, and each server instance makes at most 30 CoinGecko calls a minute |
 
 No RWA endpoint carries the exchange price of the underlying, so the reference is the median index of fresh
 perpetual contracts: one contract per venue, traded in the last two hours, outliers beyond 5% dropped. Perps on the
@@ -82,13 +84,13 @@ splits are flagged instead of shown. Each page names the endpoint behind each co
   default account state, transfer fee.
 - **Jupiter quotes.** A sell and buy ladder per token ($1k to $1M by liquidity), plus up to five extra quotes to find
   the largest sale within 1% of the reference. Costs are measured per share, using the multiplier in force.
-- **In your browser, no server.** Holdings come from Jupiter's keyless holdings endpoint; a wallet connects through
+- **In your browser.** Holdings come from Jupiter's keyless holdings endpoint; a wallet connects through
   Wallet Standard; the swap is built by Jupiter, simulated, and signed and sent by your wallet
-  (`solana:signAndSendTransaction`). The page never holds funds or keys, never calls Solana RPC, and stores nothing.
+  (`solana:signAndSendTransaction`). The page never holds funds or keys, never calls Solana RPC, and stores nothing. The "Now" view's sell quotes also come from Jupiter in your browser.
 
 ## Checks
 
-- 226 offline tests.
+- 256 offline tests.
 - On every run, `rwadesk.recheck` recomputes the reference, unit conversion, every cost, the scope and the headline
   from the raw snapshot with separately written code; a mismatch stops the run before anything is rendered. This
   checks that the published numbers follow from the data as described (latest run: every value matched); it does not
@@ -104,7 +106,8 @@ python3 -m rwadesk.render --derived docs/sample/derived.json --out site/
 ```
 
 Python 3.11, standard library only. Open `site/index.html`. The sample is a derived snapshot (no raw API responses);
-holdings and swap previews still need the browser to reach Jupiter.
+holdings and swap previews still need the browser to reach Jupiter, and the "Now" view stays hidden without the
+hosted route.
 
 ## Run it live
 

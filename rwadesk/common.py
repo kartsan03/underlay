@@ -7,6 +7,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from statistics import median
 
+PERP_FIELDS = ("market", "symbol", "price", "index", "basis", "spread", "funding_rate", "open_interest",
+               "volume_24h", "contract_type", "last_traded_at", "expired_at")
+
 
 def number(value, default=None):
     try:

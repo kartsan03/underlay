@@ -4,13 +4,10 @@ import argparse
 import math
 import time
 
-from .common import number, read_json, utc_now, write_json
+from .common import PERP_FIELDS, number, read_json, utc_now, write_json
 from .http import CallCapReached, RateLimitedHttpClient, USDC
 from .mint import parse_mint_controls
 from .model import build, quote_cost
-
-PERP_FIELDS = ("market", "symbol", "price", "index", "basis", "spread", "funding_rate", "open_interest",
-               "volume_24h", "contract_type", "last_traded_at", "expired_at")
 
 
 def quote(client, mint, price, decimals, side, size):
