@@ -43,7 +43,8 @@ class DepthHeadlineTests(OfflineTest):
         h = self.d['headline']
         h.update(depth_known_n=80, depth_10k_n=26, depth_10k_confirmed_n=25, median_depth_down_usd=3967.2)
         html = render.index_page(self.d)
-        self.assertIn("against CoinGecko&#x27;s perp index", html)
+        self.assertIn("against the real asset&#x27;s perp index on CoinGecko", html)
+        self.assertNotIn("with no $10k route", html)
         self.assertIn('<span class="sec">26 of 80</span><span class="meta">CoinGecko depth ≥ $10k within 2% · Jupiter confirms 25</span>', html)
         self.assertIn('Median CoinGecko depth −2% $3,967', html)
         self.assertNotIn('Median depth −2% · CoinGecko', html)

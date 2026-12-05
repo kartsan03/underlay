@@ -174,7 +174,7 @@ class RenderRoundThreeTests(OfflineTest):
         d = model.build(self.snapshot, self.universe)
         html = render.index_page(d)
         self.assertIn('id="primary">2 of 2', html)
-        for label in ("cost more than 1% to sell $10k against CoinGecko&#x27;s perp index",
+        for label in ("cost more than 1% to sell $10k against the real asset&#x27;s perp index on CoinGecko",
                       'incl. 1 with no $10k route', 'Median sell $10k cost', 'Median buy $10k cost',
                       'Median round trip $10k', 'CoinGecko depth ≥ $10k within 2% · Jupiter confirms',
                       'Median CoinGecko depth −2% ' + render.money(d['headline']['median_depth_down_usd']),

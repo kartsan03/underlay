@@ -718,9 +718,9 @@ def index_page(d, history=None, tokens_src=None, fills=None):
     h = d["headline"]
     metric = f'{h["sell_10k_over_1pct_n"]} of {h["scope_n"]}'
     time_label = d["fetched_at"].replace("T", " ").replace("Z", " UTC")
-    scope = (f"tokenized stocks, ETFs and gold on Solana cost more than 1% to sell $10k against CoinGecko's perp index "
-             f'· {time_label} · US market {h["session"]["state"]} '
-             f'· incl. {h["sell_10k_no_route_n"]} with no $10k route')
+    scope = ("tokenized stocks, ETFs and gold on Solana cost more than 1% to sell $10k against the real asset's perp index "
+             f'on CoinGecko · {time_label} · US market {h["session"]["state"]}'
+             + (f' · incl. {h["sell_10k_no_route_n"]} with no $10k route' if h["sell_10k_no_route_n"] else ''))
     metrics = [
         (pct(h["median_sell_10k_pct"], False), "Median sell $10k cost"),
         ((f'{h["depth_10k_n"]} of {h["depth_known_n"]}', f'CoinGecko depth ≥ $10k within 2% · Jupiter confirms {h["depth_10k_confirmed_n"]}')
