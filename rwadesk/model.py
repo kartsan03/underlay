@@ -200,6 +200,10 @@ def headlines(tokens, rwas, fetched_at):
             "fetched_at": fetched_at, "session": session_at(fetched_at)}
 
 
+MAX_QUOTE_INDEX_SKEW_MIN = 30
+MAX_REFERENCE_AGE_MIN = 60
+
+
 def alternative_reference(rwa, snapshot, reference):
     oracles = snapshot.get("oracles") or {}
     source, multiplier = None, None
@@ -227,7 +231,7 @@ def alternative_reference(rwa, snapshot, reference):
     age = (timestamp(snapshot["fetched_at"]).timestamp() - source["unix_timestamp"]) / 60
     stale = age > 26 * 60 or age < -5  # a few minutes of clock skew is not stale
     price = source["raw_price"] / multiplier
-    return {"source": "Pyth XAU/USD (onchain)" if gold else "Kamino Scope oracle (onchain)",
+    return {"source": "Pyth XAU/USD (onchain)" if gold else "Kamino onchain stock price",
             "account": source["account"], "symbol": source["symbol"], "price_per_share": price,
             "raw_price": source["raw_price"], "multiplier": multiplier,
             "unit": "per_troy_ounce" if gold else "per_raw_unit_assumed", "published_at": when,
@@ -278,6 +282,10 @@ def build(snapshot, universe):
             skews = [abs(timestamp(q["at"]).timestamp() - index_time) / 60 for q in source.get("quotes", [])
                      if index_time is not None and q.get("at") and q.get("status") in (200, "ok")
                      and (number(q.get("in_amount")) or 0) > 0 and (number(q.get("out_amount")) or 0) > 0]
+            # Freshness: a quote ladder far from the index time, or an old index, stays out of the headline.
+            if scope and ((skews and med(skews) > MAX_QUOTE_INDEX_SKEW_MIN)
+                          or (reference.get("age_minutes") or 0) > MAX_REFERENCE_AGE_MIN):
+                scope = False
             sell_10k, buy_10k = cost("sell"), cost("buy")
             result = {"mint": mint, "coin_id": token.get("coin_id"), "symbol": token.get("symbol") or "—",
                       "issuer": token.get("issuer") or "Unknown issuer", "rwa_id": rwa["id"],
@@ -287,7 +295,7 @@ def build(snapshot, universe):
                       "ratio": ratio, "comparable": comparable, "not_comparable_reason": reason,
                       "tradeable": tradeable, "in_scope": bool(scope),
                       "gap_pct": ratio - 1 if comparable else None,
-                      "reference_price": reference["price"], "reference_quality": reference["quality"],
+                      "reference_price": reference["price"], "reference_quality": reference["quality"], "reference_age_min": reference.get("age_minutes"),
                       "reference_venue_count": reference["venue_count"],
                       "depth": token_depth(mint, snapshot.get("depth", {}).get(token.get("coin_id"))),
                       "ladder": ladder, "sale_capacity": capacity,

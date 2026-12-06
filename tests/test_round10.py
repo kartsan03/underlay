@@ -284,17 +284,18 @@ class DecisionTests(OfflineTest):
         add_oracle(self.snapshot)
         self.d = model.build(self.snapshot, self.universe)
         best = self.d['tokens'][1]
-        self.assertEqual(render.decision_market(best,'sell',self.d['fetched_at']), ('Market closed · Acme token -0.10% vs the onchain oracle', False))
+        self.assertEqual(render.decision_market(best,'sell',self.d['fetched_at']), ("Market closed · Acme token 0.10% below Kamino's onchain stock price (held at the last close)", False))
         best['alt_reference'] = dict(best['alt_reference'], price_per_share=103)
         self.assertTrue(render.decision_market(best,'sell',self.d['fetched_at'])[1])
         opened = '2026-12-03T15:00:00Z'
-        self.assertIn('vs the onchain oracle',render.decision_market(best,'sell',opened)[0])
+        self.assertIn("below Kamino's onchain stock price",render.decision_market(best,'sell',opened)[0])
+        self.assertNotIn('held at the last close',render.decision_market(best,'sell',opened)[0])
         best['alt_reference']['price_per_share'] = 100
         self.assertEqual(render.decision_market(best,'sell',opened), ('Market open', False))
         best['ladder'][0]['cost_pct'] = None
         self.assertIn('last trade',render.decision_market(best,'sell',self.d['fetched_at'])[0])
         best['alt_reference'] = None
-        self.assertEqual(render.decision_market(best,'sell',self.d['fetched_at']), ('Market closed · no onchain oracle for this stock',False))
+        self.assertEqual(render.decision_market(best,'sell',self.d['fetched_at']), ('Market closed · no onchain stock price for this asset',False))
 
     def test_gold_market_hours_new_york(self):
         for at, expected in [('2026-12-04T21:59:59Z','open'),('2026-12-04T22:00:00Z','closed'),
@@ -366,7 +367,7 @@ class DecisionTests(OfflineTest):
         sizes[0].fire('click');assert.equal(ids['decision-primary'].textContent,'not quoted');
         sides[0].fire('click');assert.equal(ids['decision-primary'].textContent,'0.10%');
         ids['decision-size'].value='5500';ids['decision-size'].fire('input');
-        assert.equal(ids['decision-quote-label'].textContent,'between quoted sizes');
+        assert.equal(ids['decision-quote-label'].textContent,'Sell $5,500: cost vs the perp index · estimate between quoted sizes, not a quote');
         ids['decision-asset'].value='Other';ids['decision-asset'].fire('input');
         assert.equal(ids['decision-primary'].textContent,'5.00%');
         assert.equal(ids['decision-rows'].children.length,2);
@@ -410,17 +411,19 @@ class AuditAndAssetTests(OfflineTest):
             rwa['alt_reference']['gap_pct']=gap
             line=render.independent_line(rwa)
             self.assertEqual('class="bad"' in line,bad)
-            self.assertIn('Kamino Scope oracle (onchain) $103.00 per share',line)
-            self.assertIn('vs last oracle price' if state=='closed' else 'gap',line)
+            self.assertIn('Kamino&#x27;s onchain stock price $103.00 per share',line)
+            self.assertIn('held at the last close while the market is shut' if state=='closed' else 'Kamino&#x27;s price is',line)
+            self.assertIn('below the perp index' if gap < 0 else 'above the perp index',line)
+            self.assertNotIn('ndependent',line)
         rwa['session']['state']='closed'
         self.assertIn('closed-session perp index',render.asset_page(self.d,rwa))
         rwa['alt_reference'].update(stale=True,gap_pct=None)
-        self.assertIn('stale',render.independent_line(rwa))
+        self.assertIn('over 26 h old',render.independent_line(rwa))
         self.assertNotIn('class="bad"',render.independent_line(rwa))
 
     def test_method_unit_rule_and_equity_exclusion(self):
         html=render.method_page(self.d)
-        for text in ('Independent onchain check','per_raw_unit_assumed','August–September 2026','26 hours','last close'):
+        for text in ('Kamino&#x27;s onchain stock price','Chainlink','multiplier in force','August–September 2026','26 hours','last close'):
             self.assertIn(text,html)
         self.assertIn('data-session="closed"',render.asset_page(self.d,self.d['rwas'][0]))
         self.assertIn('data-oracle-gap=',render.asset_page(self.d,self.d['rwas'][0]))

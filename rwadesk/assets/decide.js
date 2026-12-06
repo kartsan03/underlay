@@ -18,14 +18,22 @@
     }
     return {cost:null,label:'not quoted'};
   }
+  const hhmm = iso => typeof iso === 'string' && iso.length >= 16 ? iso.slice(11,16)+' UTC' : '—';
+  const direction = (gap, against) => !known(gap) ? '—' : gap === 0 ? 'equal to '+against : percent(Math.abs(gap))+(gap>0?' above ':' below ')+against;
+  function quoteLabel(token, side, size, q) {
+    const what = side.charAt(0).toUpperCase()+side.slice(1)+' $'+size.toLocaleString('en-US',{maximumFractionDigits:0})+': cost vs the perp index';
+    if (q.label === 'between quoted sizes') return what+' · estimate between quoted sizes, not a quote';
+    const rung = token.ladder.find(r => r.side === side && r.size_usd === size && !r.refine);
+    return what+' · quoted '+hhmm(rung && rung.at)+' · index '+hhmm(token.index_time);
+  }
   function view(asset, side, size) {
     const rows=asset.tokens.map(t=>({token:t,...quote(t,side,size)})).sort((a,b)=>(a.cost===null)-(b.cost===null)||(a.cost??0)-(b.cost??0)||a.token.symbol.localeCompare(b.token.symbol));
     const first=rows[0], t=first.token, [gap,last]=t.gaps[side];
     let market='Market '+t.state;
-    if (known(gap) && (t.state==='closed' || Math.abs(gap)>.01+1e-12)) market+=' · '+t.asset+' '+(last?'last trade':'token')+' '+(gap>=0?'+':'')+percent(gap)+' vs the onchain oracle';
-    else if (t.state==='closed' && !known(gap)) market+=t.stale?' · onchain oracle stale':' · no onchain oracle for this stock';
+    if (known(gap) && (t.state==='closed' || Math.abs(gap)>.01+1e-12)) market+=' · '+t.asset+' '+(last?'last trade':'token')+' '+direction(gap,t.oracle_name)+(t.state==='closed'&&t.oracle==='Kamino'?' (held at the last close)':'');
+    else if (t.state==='closed' && !known(gap)) market+=t.stale?' · onchain price over 26 h old':' · no onchain stock price for this asset';
     return {rows,primary:known(first.cost)?percent(first.cost):first.label,winner:'· '+t.symbol+' · '+t.issuer,
-      problem:first.label==='no route'||known(first.cost)&&first.cost>.01+1e-12,label:first.label,
+      problem:first.label==='no route'||known(first.cost)&&first.cost>.01+1e-12,label:quoteLabel(t,side,size,first),
       market,marketProblem:known(gap)&&Math.abs(gap)>.01+1e-12};
   }
   function mount(doc, data) {
@@ -36,14 +44,14 @@
     function draw() {
       const v=view(asset,side,size);
       el('primary').textContent=v.primary; el('primary').className='primary'+(v.problem?' bad':'');
-      el('winner').textContent=v.winner; el('quote-label').textContent=v.label==='between quoted sizes'?v.label:'';
+      el('winner').textContent=v.winner; el('quote-label').textContent=v.label;
       el('market').textContent=v.market;el('market').className=v.marketProblem?'bad':'';
       el('rows').replaceChildren();
       for(const row of v.rows) {
         const t=row.token,[gap,last]=t.gaps[side],r=doc.createElement('div');r.className='decision-row';
-        r.append(node(t.symbol+' · '+t.issuer),node(known(row.cost)?percent(row.cost):row.label,row.label==='no route'||known(row.cost)&&row.cost>.01+1e-12),
+        r.append(node(t.symbol+' · '+t.issuer),node(known(row.cost)?percent(row.cost)+(row.label==='between quoted sizes'?' estimate':''):row.label,row.label==='no route'||known(row.cost)&&row.cost>.01+1e-12),
           node(money(known(row.cost)?row.cost*size:null)+' lost'),node('Sale within 1% '+t.capacity),node(t.controls),node(t.multiplier),
-          node((known(gap)?(gap>=0?'+':'')+percent(gap):'—')+' vs oracle'+(last&&known(gap)?' · last trade':''),known(gap)&&Math.abs(gap)>.01+1e-12));
+          node(direction(gap,t.oracle)+(last&&known(gap)?' · last trade':''),known(gap)&&Math.abs(gap)>.01+1e-12));
         el('rows').append(r);
       }
       for(const button of doc.querySelectorAll('[data-side]')) button.setAttribute('aria-pressed',String(button.getAttribute('data-side')===side));

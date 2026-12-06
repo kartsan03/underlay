@@ -100,6 +100,13 @@ class HttpTests(OfflineTest):
 
 
 class FetchTests(OfflineTest):
+
+    def setUp(self):
+        super().setUp()
+        # Quotes are stamped with the fixture's own time, as in a real run where fetched_at is "now".
+        clock = patch('rwadesk.fetch.utc_now', return_value=self.snapshot['fetched_at'])
+        clock.start()
+        self.addCleanup(clock.stop)
     def test_fetch_recorder_shape_depth_controls_and_quotes(self):
         client = FakeClient()
         result = fetch_snapshot(self.universe, client, fetched_at=self.snapshot["fetched_at"])

@@ -1,11 +1,11 @@
 # RWA desk
 
 What does it cost to get in or out of a tokenized stock, ETF or gold token on Solana right now, compared with the
-real thing? And what can the token's issuer do to your balance? RWA desk answers both for every such token with at
+underlying asset's perp index? And what can the token's issuer do to your balance? RWA desk answers both for every such token with at
 least $25k of DEX liquidity, several times a day. It is built on CoinGecko's RWA data: the RWA endpoints map 782
 real-world assets to 1,099 Solana mints, and CoinGecko's derivatives data lists perpetual contracts for 496 of those
 assets, whose median index becomes the reference price. Executable Jupiter quotes are measured against that price,
-each token's mint account is read on Solana, Kamino's onchain price gives an independent check for 11 assets, and
+each token's mint account is read on Solana, Kamino's onchain stock price (Pyth's for gold) is a second price for 11 assets, and
 you can look up your own holdings and preview or sign a swap from your wallet. The first screen asks what you are
 selling and how much, and answers with the cheapest issuer's cost at that size.
 
@@ -37,15 +37,16 @@ Live site: *(link added when published)* · Demo video: *(link added when publis
   December, only 3 of them with the US market open. In those, the median token's $10k sale cost 1.04% open and 1.10%
   closed, and 30 of 67 tokens cost more while closed. A full weekend is being recorded to test it properly. The reference kept moving overnight (median 2.45%), and no venue's index moved toward the Solana token
   prices when the market closed, so the gap is not measured against the tokens themselves.
-- **An independent onchain price shows where the weekend gap sits.** On Saturday 5 December (23:21 UTC, US market
-  closed), Kamino's price for each xStocks token, read from Solana and independent of CoinGecko, sat 0.3% above the
-  perp index for SPY, 0.4% for QQQ and 0.6% for Tesla, but 3.1% for Robinhood, 3.6% for NVIDIA and 6.2% for Circle.
-  Kamino's price did not move during Saturday (NVIDIA's was $138.74 per share at 15:22 and at 23:21 UTC) while the
-  perp index kept trading, so a weekend sale can cost little against the index and still be several percent below
-  Kamino's price. Gold's onchain Pyth price
-  matched the gold perp index within 0.01%. One assumption is still open: that Kamino prices one raw token unit (it
-  is divided by the token's multiplier, as everywhere else). Monday's open will confirm it and show which price the
-  tokens follow.
+- **On a weekend the tokens follow the perp index, not Friday's close.** For the 10 xStocks tokens Kamino lends
+  against, Kamino's onchain price is Chainlink's price for the underlying stock, read from Solana. On Saturday 5
+  December it matched Friday's closing prices within 0.1% (NVIDIA $138.74 per share against a $138.81 close, SPY
+  $728.22 against $728.08, Circle $44.66 against $44.70) and barely moved all day. The perp index kept trading: at
+  23:21 UTC Kamino's price was 0.3% above it for SPY and 0.6% for Tesla, but 3.6% for NVIDIA, 6.2% for Circle and
+  13% for Strategy (MSTR). The tokens traded next to the index (NVIDIA's $10k sale cost 0.25% against it), so selling on
+  the weekend got about 3.8% less than Friday's close for NVIDIA. Gold's onchain Pyth price matched the gold perp
+  index within 0.01%. The per-share rule (divide by the token's multiplier) matched Friday's close for SPY, whose
+  multiplier is 1.0075; an open-market check follows on Monday 7 December.
+
 
 ## Who it is for
 
@@ -54,16 +55,18 @@ buy or sell now or wait, which issuer's token to hold, how much to trade at once
 
 - **Index page:** first the question "What are you selling, and how much?": pick a stock, sell or buy, and $1k to
   $100k (sizes between quoted rungs are interpolated and labelled). The big number is the cheapest issuer's cost at
-  that size; under it, whether the stock's market is open and, when it is closed, the token's gap to Kamino's onchain
-  price. One row per issuer follows. Then the headline and every token grouped by stock with its issuers side by side (largest DEX
+  that size; under it, whether the stock's market is open and, when it is closed, how far the token is from Kamino's
+  onchain stock price, held at the last close. Each cost names its side, size and reference with the quote time and
+  the index time; sizes between quoted rungs are marked as estimates, not quotes. One row per issuer follows. On a
+  phone the token table keeps token, sell and buy $10k and the sale within 1%. Then the headline and every token grouped by stock with its issuers side by side (largest DEX
   reserve first; filter and sort in the browser). Each token row shows sell $1k and $10k, buy $10k, the round trip,
   the largest sale that stays within 1%, CoinGecko depth, last trade vs reference, the issuer's powers and the
   multiplier; each stock's row shows the reference and its venue count. Below: the $10k sale cost by issuer for
   stocks with two or more issuers, and the tokens whose raw price is far off until divided by their multiplier. One
   "Method & sources" panel names the endpoint behind every column.
 - **Asset pages:** every issuer's token for one stock side by side, the perp venues behind the reference, funding,
-  basis and open interest for a hedge, the multiplier in force and any scheduled change, and an independent check against Kamino's onchain price (Pyth's
-  for gold) with its time; a perp index measured while the market is closed is labelled as such. A "Now" view adds the perp
+  basis and open interest for a hedge, the multiplier in force and any scheduled change, and Kamino's onchain stock price (Pyth's gold price
+  for gold) with its time and, in words, how far it is above or below the perp index; a perp index measured while the market is closed is labelled as such. A "Now" view adds the perp
   index right now and live $1k and $10k sell quotes for each issuer's token.
 - **Your holdings:** paste an address or connect a wallet. Each tokenized holding shows its value at the reference,
   what selling it would cost at the nearest measured size, whether an account is frozen, the issuer's powers, and a
@@ -94,7 +97,8 @@ buy or sell now or wait, which issuer's token to hold, how much to trade at once
 No RWA endpoint carries the exchange price of the underlying, so the reference is the median index of fresh
 perpetual contracts: one contract per venue, traded in the last two hours, outliers beyond 5% dropped. Perps on the
 tokenized version itself are excluded. Quality is "ok" when at least two venues agree within 1% across their middle
-half. Units are checked before any comparison: per-gram gold against a per-ounce index, pre-IPO tokens and possible
+half. A token whose quotes are more than 30 minutes from the index time, or whose index is more than an hour old,
+stays out of the headline. Units are checked before any comparison: per-gram gold against a per-ounce index, pre-IPO tokens and possible
 splits are flagged instead of shown. SpaceX is in scope because it trades as a listed US stock (SPCX), not as a
 pre-IPO share. Each page names the endpoint behind each column.
 
@@ -103,9 +107,11 @@ pre-IPO share. Each page names the endpoint behind each column.
 - **Mint accounts (RPC `getMultipleAccounts`).** Token-2022 extensions decoded at every run: the scaled-amount
   multiplier and any scheduled new one, permanent delegate, pausable, freeze and mint authorities, transfer hook,
   default account state, transfer fee.
-- **Independent price (RPC `getMultipleAccounts`, two reads per run).** Kamino lending reserves name each xStocks
-  mint's Scope price feed and chain; the Scope price account and Pyth's XAU/USD account are decoded at every run
-  (program owner, mint and feed id checked; prices over 26 hours old count as stale). No CoinGecko call is involved.
+- **Kamino's onchain stock price (RPC `getMultipleAccounts`, two reads per run).** Kamino lending reserves name each
+  xStocks mint's Scope price chain. For all 10 tokens the chain takes Chainlink's stock price (report schema v10)
+  times the token's multiplier and clamps to it; Pyth Lazer's price for the token is a second source that cannot
+  move it outside the clamp. The Scope account and Pyth's XAU/USD account are decoded at every run (program owner,
+  mint and feed id checked; prices over 26 hours old count as stale). No CoinGecko call is involved.
 - **Jupiter quotes.** A sell and buy ladder per token ($1k to $1M by liquidity), plus up to five extra quotes to find
   the largest sale within 1% of the reference. Costs are measured per share, using the multiplier in force.
 - **In your browser.** Holdings come from Jupiter's keyless holdings endpoint; a wallet connects through
@@ -114,8 +120,8 @@ pre-IPO share. Each page names the endpoint behind each column.
 
 ## Checks
 
-- 288 offline tests.
-- On every run, `rwadesk.recheck` recomputes the reference, unit conversion, every cost, the onchain check, the scope and the headline
+- 294 offline tests.
+- On every run, `rwadesk.recheck` recomputes the reference, unit conversion, every cost, the onchain stock price gaps, the freshness limits, the scope and the headline
   from the raw snapshot with separately written code; a mismatch stops the run before anything is rendered. This
   checks that the published numbers follow from the data as described (latest run, 5 December 23:21 UTC: 153,548 values, all matched); it does not
   check the market data itself. The external checks are the cross-checks above: CoinGecko depth against Jupiter, and
@@ -158,9 +164,9 @@ through the page myself. Simplified:
 - Quotes are routes at one moment, not executed trades. USDC counts as $1. Fees outside a quote are not counted.
 - The holdings view uses the latest snapshot's costs, not fresh quotes; the swap preview is fresh.
 - The US session calendar covers November 2026 to January 2027.
-- The onchain check covers the 10 xStocks stocks and ETFs Kamino lends against, plus gold. It assumes Kamino's price is per raw
-  token unit and divides by the token's multiplier; this is checked against open-market prices before any headline
-  rests on it. On Saturday, Kamino's prices did not move while the perp index did.
+- Kamino's onchain stock price covers the 10 xStocks stocks and ETFs Kamino lends against, plus Pyth's gold price.
+  While the market is shut it is the last close, so on weekends it shows how far the market has moved since, not a
+  live stock price. The per-share rule matched Friday's closes; the open-market check is on Monday 7 December.
 
 Data provided by [CoinGecko](https://www.coingecko.com/en/api); on-chain data provided by
 [GeckoTerminal](https://www.geckoterminal.com).

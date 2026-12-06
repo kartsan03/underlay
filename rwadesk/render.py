@@ -55,6 +55,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;margin-top:48px}.attribut
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 @media(max-width:700px){.wrap{padding:0 16px}.header-line{padding-top:8px;padding-bottom:8px;gap:6px 10px;align-items:center}.header-line>*{max-width:100%}.header-line nav{order:1}.header-line #drawer-open{order:2}.header-line #theme-toggle{order:3}.hdr-wallet{order:4;width:100%}.hdr-wallet input{flex:1 1 90px;width:auto}.hdr-stamp{order:5}.hdr-logos{order:6}.kpi{flex-direction:column;align-items:stretch;gap:12px;margin:14px 0}.secondaries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.secondaries .metric{max-width:none}.secondaries .metric:last-child{grid-column:1/-1}.primary{font-size:var(--t-primary);white-space:normal;overflow-wrap:break-word;margin-bottom:6px}.table-bar{flex-direction:column;align-items:stretch}.table-bar input{width:100%}.strip-wrap{min-width:0}.attribution{align-items:flex-start;flex-direction:column}td{padding:8px}}
 @media(max-width:599px){.strip.desktop-strip{display:none}.strip.phone-strip{display:block}}
+@media(max-width:599px){#desk-table th:nth-child(2),#desk-table td:nth-child(2),#desk-table th:nth-child(5),#desk-table td:nth-child(5),#desk-table th:nth-child(7),#desk-table td:nth-child(7),#desk-table th:nth-child(8),#desk-table td:nth-child(8),#desk-table th:nth-child(9),#desk-table td:nth-child(9),#desk-table th:nth-child(10),#desk-table td:nth-child(10){display:none}#desk-table th,#desk-table td{padding:7px 6px}#desk-table .sort-btn{white-space:normal}#desk-table .group-asset,#desk-table .group-ref{display:block}#desk-table .group-ref small{display:block;white-space:normal}#desk-table{table-layout:fixed;width:100%}#desk-table th:nth-child(1){width:34%}#desk-table th:nth-child(3),#desk-table th:nth-child(4){width:19%}#desk-table th:nth-child(6){width:28%}}
 """
 
 CSS += """
@@ -495,7 +496,9 @@ def outside_reason(t):
     return " · ".join(label for condition, label in (
         (t["reserve_usd"] < 25000 if "reserve_usd" in t else t.get("reserve_band") == "$5k-$25k", "reserve under $25k"),
         (t["volume_24h_usd"] <= 0 if "volume_24h_usd" in t else t.get("traded_24h") is False, "no trades in 24 h"),
-        (t["reference_quality"] not in ("ok", "single venue"), "reference weak")) if condition)
+        (t["reference_quality"] not in ("ok", "single venue"), "reference weak"),
+        ((t.get("quote_index_skew_min") or 0) > 30, "quotes over 30 min from the index time"),
+        ((t.get("reference_age_min") or 0) > 60, "index over 60 min old")) if condition)
 
 
 def headline_range(history, fetched_at):
@@ -724,6 +727,41 @@ def multiplier_callout(tokens):
             + '</section>')
 
 
+def alt_names(alt):
+    """(long name, short name) of the onchain price behind an alt reference."""
+    if alt and alt.get('unit') == 'per_troy_ounce':
+        return "Pyth's onchain gold price", 'Pyth'
+    return "Kamino's onchain stock price", 'Kamino'
+
+
+def direction(gap, against):
+    """Read gap = a / b - 1 as words: '3.63% above the perp index'."""
+    if number(gap) is None:
+        return '—'
+    if gap == 0:
+        return 'equal to ' + against
+    return f"{pct(abs(gap), False)} {'above' if gap > 0 else 'below'} {against}"
+
+
+def hhmm(iso):
+    return f'{iso[11:16]} UTC' if isinstance(iso, str) and len(iso) >= 16 else '—'
+
+
+def index_time(t, fetched_at):
+    age = number(t.get('reference_age_min'))
+    if age is None:
+        return None
+    return datetime.fromtimestamp(timestamp(fetched_at).timestamp() - age * 60, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def quote_label(token, side, size, quote, fetched_at):
+    what = f"{side.capitalize()} ${size:,.0f}: cost vs the perp index"
+    if quote['label'] == 'between quoted sizes':
+        return what + ' · estimate between quoted sizes, not a quote'
+    at = next((q.get('at') for q in token['ladder'] if q['side'] == side and q['size_usd'] == size and not q.get('refine')), None)
+    return what + f" · quoted {hhmm(at)} · index {hhmm(index_time(token, fetched_at))}"
+
+
 def decision_cost(token, side, size):
     rows = sorted([q for q in token['ladder'] if q['side'] == side and q.get('size_usd')],
                   key=lambda q: q['size_usd'])
@@ -738,7 +776,7 @@ def decision_cost(token, side, size):
             if lo['cost_pct'] is None or hi['cost_pct'] is None:
                 return {'cost': None, 'label': 'no route'}
             cost = lo['cost_pct'] + (hi['cost_pct'] - lo['cost_pct']) * (size - lo['size_usd']) / (hi['size_usd'] - lo['size_usd'])
-            return {'cost': cost, 'label': 'between quoted sizes'}
+            return {'cost': cost, 'label': 'between quoted sizes'}  # an estimate, never shown as a quote
     return {'cost': None, 'label': 'not quoted'}
 
 
@@ -756,11 +794,13 @@ def decision_market(t, side, fetched_at):
     state = market_session(fetched_at, t.get('asset_type'))['state']
     gap, last = oracle_token_gap(t, side)
     label = 'Market ' + state
+    alt = t.get('alt_reference')
+    name, short = alt_names(alt)
     if gap is not None and (state == 'closed' or abs(gap) > .01 + 1e-12):
-        label += f" · {t['asset']} {'last trade' if last else 'token'} {pct(gap)} vs the onchain oracle"
+        held = ' (held at the last close)' if state == 'closed' and short == 'Kamino' else ''
+        label += f" · {t['asset']} {'last trade' if last else 'token'} {direction(gap, name)}{held}"
     elif state == 'closed' and gap is None:
-        alt = t.get('alt_reference')
-        label += ' · onchain oracle stale' if alt and alt.get('stale') else ' · no onchain oracle for this stock'
+        label += ' · onchain price over 26 h old' if alt and alt.get('stale') else ' · no onchain stock price for this asset'
     return label, gap is not None and abs(gap) > .01 + 1e-12
 
 
@@ -813,13 +853,15 @@ def decision_panel(d, fills=None):
         rows.append(f'<div class="decision-row"><span>{symbol(t["symbol"])} · {esc(t["issuer"])}</span><span>{cost}</span>'
                     f'<span>{money(q["cost"] * 10000 if q["cost"] is not None else None)} lost</span>'
                     f'<span>Sale within 1% {capacity}</span><span>{esc(short_controls(t))}</span>'
-                    f'<span>{esc(short_multiplier(t))}</span><span>{badge(gap)} vs oracle{" · last trade" if last and gap is not None else ""}</span></div>')
+                    f'<span>{esc(short_multiplier(t))}</span><span class="{("bad" if gap is not None and abs(gap) > .01 + 1e-12 else "")}">{esc(direction(gap, alt_names(t.get("alt_reference"))[1]))}{" · last trade" if last and gap is not None else ""}</span></div>')
     data = []
     for key, ts in groups:
         data.append({'id': key, 'name': ts[0]['asset'], 'tokens': [{
             'symbol': str(t['symbol']).upper(), 'issuer': t['issuer'], 'asset': t['asset'],
             'state': market_session(d['fetched_at'], t.get('asset_type'))['state'],
-            'ladder': [{k: q[k] for k in ('side', 'size_usd', 'cost_pct', 'status')} for q in t['ladder']],
+            'ladder': [{**{k: q[k] for k in ('side', 'size_usd', 'cost_pct', 'status')}, 'at': q.get('at'), 'refine': bool(q.get('refine'))} for q in t['ladder']],
+            'index_time': index_time(t, d['fetched_at']), 'oracle': alt_names(t.get('alt_reference'))[1],
+            'oracle_name': alt_names(t.get('alt_reference'))[0],
             'controls': short_controls(t), 'capacity': unescape(re.sub('<[^>]+>', ' ', capacity_label(t))),
             'multiplier': short_multiplier(t), 'gaps': {side: oracle_token_gap(t, side) for side in ('sell', 'buy')},
             'stale': bool((t.get('alt_reference') or {}).get('stale')),
@@ -827,7 +869,7 @@ def decision_panel(d, fills=None):
     blob = json.dumps({'assets': data, 'default': rid}, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     return ('<section id="decision">' + controls
             + f'<div class="decision-result"><div class="primary{(" bad" if bad else "")}" id="decision-primary">{primary}</div>'
-            + f'<span id="decision-winner">· {symbol(best["symbol"])} · {esc(best["issuer"])}</span><span id="decision-quote-label" class="meta"></span></div>'
+            + f'<span id="decision-winner">· {symbol(best["symbol"])} · {esc(best["issuer"])}</span><span id="decision-quote-label" class="meta">{esc(quote_label(best, "sell", 10000, quote, d["fetched_at"]))}</span></div>'
             + f'<p id="decision-market" class="{("bad" if problem else "")}">{esc(market)}</p>'
             + '<div id="decision-rows">' + ''.join(rows) + '</div><a class="meta" href="#tokens">All stocks</a>'
             + f'<script type="application/json" id="decision-data">{blob}</script></section>')
@@ -1009,12 +1051,14 @@ def independent_line(rwa, fetched_at=None):
     closed = state != 'open'
     gap = alt.get('gap_pct')
     problem = gap is not None and abs(gap) > (.03 if closed else .01) + 1e-12
-    label = 'vs last oracle price' if closed else 'gap'
-    stamp = alt['published_at'][11:16] + ' UTC'
-    return (f'<p class="meta independent-check">Independent check · {esc(alt["source"])} '
-            f'{money(alt["price_per_share"])} per share · '
-            + (f'<span class="bad">{label} {pct(gap)}</span>' if problem else f'{label} {pct(gap)}')
-            + f' · {stamp}' + (' · stale' if alt.get('stale') else '') + '</p>')
+    name, short = alt_names(alt)
+    unit = 'per ounce' if short == 'Pyth' else 'per share'
+    held = ' · held at the last close while the market is shut' if closed and short == 'Kamino' else ''
+    words = (f"{short}'s price is {direction(gap, 'the perp index')}" if gap is not None
+             else 'no gap: price over 26 h old')
+    return (f'<p class="meta onchain-check">{esc(name)} {money(alt["price_per_share"])} {unit}{held} · '
+            + (f'<span class="bad">{esc(words)}</span>' if problem else esc(words))
+            + f' · published {hhmm(alt["published_at"])}</p>')
 
 
 def fill_page(d, fill):
@@ -1120,7 +1164,7 @@ def method_page(d, fills=None, history=None):
     sections = [
         ("Last trade vs reference and executable prices", "A last trade can be a buy or a sell; the cost to sell or buy now comes from executable quotes. Last trade vs reference is the per-share last-trade price divided by the reference, minus one. The executable mid is the mean of the $1k sell and buy effective per-share prices, divided by the reference, minus one; both quotes are required. Round trip $10k adds the buy and sell $10k costs; both quotes are required."),
         ("Reference", "The reference is the median of perpetual-contract indexes from CoinGecko /derivatives, rather than the exchange quote. An index is distinct from a perp's traded price. It provides a cross-venue reference when no exchange price is supplied by the RWA endpoints; it does not prove that the index follows the listed share while its market is closed."),
-        ("Independent onchain check", "Kamino Scope supplies a separate onchain price for the xStocks tokens Kamino lists. The reserve identifies its mint, Scope feed and price chain; a chain multiplies its entries and uses the oldest timestamp. We assume Scope values one raw token unit: divide by the Token-2022 multiplier in force to get a per-share price. Both numbers are retained with unit per_raw_unit_assumed; this unit rule needs confirmation during an open market. Gold uses Pyth XAU/USD per troy ounce, with full verification and the gold feed id checked. Pyth equity push accounts stopped updating in August–September 2026 and are not used. Prices older than 26 hours are stale and excluded from gaps. Coverage is limited to listed Kamino tokens and gold; weekend prices may hold the last close. A gap against a closed-session perp index is labelled vs last oracle price."),
+        ("Kamino's onchain stock price", "For the 10 xStocks tokens Kamino lends against, its Scope oracle on Solana takes Chainlink's price for the underlying stock (report schema v10), multiplies it by the token's current multiplier and clamps the result to that Chainlink value; Pyth Lazer's price for the token itself is a second source but cannot move the result outside the clamp. Dividing by the Token-2022 multiplier in force therefore gives the stock price per share. While the market is shut, the price is held at the last close: on Saturday 5 December 2026 the per-share values matched Friday's closing prices within 0.1% for NVIDIA, SPY, Circle, Tesla, Apple, Robinhood and Strategy (MSTR), including SPY, whose multiplier is 1.0075. The Kamino reserve names the mint, the Scope feed and the price chain; a chain multiplies its entries and uses the oldest timestamp. Gold uses Pyth XAU/USD per troy ounce, with full verification and the gold feed id checked; Pyth equity push accounts stopped updating in August–September 2026 and are not used. Prices older than 26 hours are stale and give no gap. A gap reads as this price against the perp index, in words (above or below). The unit rule is checked again against open-market prices on Monday 7 December."),
         ("Reference age", reference_age),
         ("Filters and quality", "Keep perpetuals with no expiry, a positive index and a trade in the preceding two hours. Exclude symbols containing a token symbol of the asset (upper case, letters and digits only, trailing token-symbol digits stripped, at least four characters, different from the asset symbol). Use one contract per named venue: freshest trade, then highest open interest. Drop indexes more than 5% from the first median, then recompute. Quality is ok with at least two venues whose middle half (interquartile range) spans at most 1% of the reference; a single venue needs at least $1 million open interest. Other references are weak. Hedge totals include kept venues only."),
         ("Shares and comparability", "Solana RPC getMultipleAccounts reads the mint's ScaledUiAmount multiplier. Divide the raw-token price from CoinGecko onchain tokens/multi by that multiplier. Raw token amounts in fills become shares using the same effective multiplier. If dividing leaves a gap beyond 10% while the original price is within 10%, retain the original price (the price source is already per share) and flag it; fills still convert raw amounts with the mint multiplier, and the quote ladder for such a token is re-sized with the per-raw-unit price. An unavailable or malformed multiplier is unknown. Pre-IPO tokens have no exchange price. Gold ratios near 1 / 31.1035 indicate grams rather than troy ounces. Remaining gaps beyond ±10% are not comparable; near-integer ratios are labelled as possible splits or ratios, without claiming the cause."),

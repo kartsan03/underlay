@@ -183,6 +183,10 @@ def replay_token(rwa, token, snapshot, ref):
              for side in ("buy", "sell")}
     sell_1k = next((q["cost"] for q in ladder if q["side"] == "sell" and q["size"] == 1000), None)
     buy_1k = next((q["cost"] for q in ladder if q["side"] == "buy" and q["size"] == 1000), None)
+    # Written separately from the model: quotes over 30 min from the index time, or an index over 60 min old,
+    # keep a token out of the headline.
+    if scope and ((skew_minutes and middle(skew_minutes) > 30) or (ref.get("age_minutes") or 0) > 60):
+        scope = False
     entry = snapshot.get("depth", {}).get(token.get("coin_id")) or {}
     depths = []
     if not entry.get("mint") or entry["mint"].upper() == mint.upper():
@@ -200,7 +204,7 @@ def replay_token(rwa, token, snapshot, ref):
             "raw_ratio": price / reference if price is not None and reference else None,
             "ratio": ratio, "gap_pct": ratio - 1 if comparable else None,
             "comparable": comparable, "not_comparable_reason": reason, "tradeable": tradeable, "in_scope": scope,
-            "reference_price": reference, "reference_venue_count": ref["venue_count"], "reference_quality": ref["quality"],
+            "reference_price": reference, "reference_venue_count": ref["venue_count"], "reference_quality": ref["quality"], "reference_age_min": ref.get("age_minutes"),
             "largest_sale_within_1pct_usd": capacity, "sale_capacity": {"status": capacity_status},
             "buy_10k_cost_pct": costs["buy"], "sell_10k_cost_pct": costs["sell"],
             "exec_sell_1k_pct": -sell_1k if sell_1k is not None else None,
@@ -245,7 +249,7 @@ def replay_alternative(rwa, snapshot, reference):
     age = (now - source["unix_timestamp"]) / 60
     stale = not -5 <= age <= 1560
     price = source["raw_price"] / multiplier
-    return {"source": "Pyth XAU/USD (onchain)" if gold else "Kamino Scope oracle (onchain)",
+    return {"source": "Pyth XAU/USD (onchain)" if gold else "Kamino onchain stock price",
             "account": source["account"], "symbol": source["symbol"], "price_per_share": price,
             "raw_price": source["raw_price"], "multiplier": multiplier,
             "unit": "per_troy_ounce" if gold else "per_raw_unit_assumed", "published_at": when,

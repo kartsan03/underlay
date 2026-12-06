@@ -68,6 +68,13 @@ class FlaggedRecheckTests(OfflineTest):
 
 
 class FlaggedFetchTests(OfflineTest):
+
+    def setUp(self):
+        super().setUp()
+        # Quotes are stamped with the fixture's own time, as in a real run where fetched_at is "now".
+        clock = patch('rwadesk.fetch.utc_now', return_value=self.snapshot['fetched_at'])
+        clock.start()
+        self.addCleanup(clock.stop)
     def capture(self):
         flagged(self.snapshot)
         self.snapshot['tokens']['MintPre']['price_usd'] = '100'
