@@ -230,6 +230,10 @@ def header_wallet_controls():
             '<button id="holdings-lookup" type="button">Look up</button></div>')
 
 
+def _page_title(title):
+    return PRODUCT_NAME if title in ("", "Snapshot", PRODUCT_NAME) else f"{title} · {PRODUCT_NAME}"
+
+
 def page(title, body, derived, prefix="", wallet=False, sources=(), extra_sources=None, live=False):
     h = derived["headline"]
     stamp = esc(derived["fetched_at"].replace("T", " ").replace("Z", " UTC"))
@@ -237,7 +241,8 @@ def page(title, body, derived, prefix="", wallet=False, sources=(), extra_source
     noscript = ('<noscript><style>#method-drawer{display:block;position:static;width:100%;height:auto;'
                 'max-height:none;border-left:0;border-top:1px solid var(--line);margin-top:24px}</style></noscript>')
     return (f'<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · {PRODUCT_NAME}</title>'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(_page_title(title))}</title>'
+            f'<link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg">'
             f'{GOOGLE_FONTS_LINK}<link rel="stylesheet" href="{prefix}assets/style.css">{noscript}</head><body>'
             '<header class="topbar"><div class="wrap header-line meta"><nav>'
             f'<a href="{prefix}index.html">{PRODUCT_NAME}</a><a href="{prefix}method.html">Method</a></nav>'
@@ -1256,6 +1261,8 @@ def render(derived, out, history=None, fills=_LOAD_FILLS, alt_scope=False):
         shutil.copyfile(ASSETS / name, out / "assets" / name)
     for path in ASSETS.glob("*.svg"):
         shutil.copyfile(path, out / "assets" / path.name)
+    if (ASSETS / "favicon.svg").is_file():
+        shutil.copyfile(ASSETS / "favicon.svg", out / "favicon.svg")
     return out.resolve()
 
 
