@@ -1,0 +1,62 @@
+[
+ {
+  "block_time": "2026-12-15T20:32:14Z",
+  "multiplier_known": true,
+  "paid": {
+   "amount": 6.003006,
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "received": {
+   "amount": 0.008666605,
+   "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+  },
+  "signature": "2WtgF6HVGcBQ7QgKyT52FAgr6S9ocN3XopqoMaL7Ps3GcdBJdFd9sNCAjs3AR1XewHmfxCBqPZNJEYqjgyr1DFzc",
+  "tagged": false,
+  "wallet": "rrwdiYFM2o616WWLPVsWa9nvJh6U9ANpHhsTXKQfkXo"
+ },
+ {
+  "block_time": "2026-12-15T17:51:10Z",
+  "multiplier_known": true,
+  "paid": {
+   "amount": 0.007216426,
+   "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+  },
+  "received": {
+   "amount": 4.999656,
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "signature": "3bBbgdDEY6VamMM7NR9H7NuR5CQSQbpGsfwNn1HLcpPbMPfgnfupYBae2YKw5FLnCnmdNHpo4CkK9CGa5P93ZrxE",
+  "tagged": false,
+  "wallet": "Ac6VHW3LejQ79LvXgj4rhNdnZCAXnnjwsTt4vBNVucyo"
+ },
+ {
+  "block_time": "2026-12-15T17:50:49Z",
+  "multiplier_known": true,
+  "paid": {
+   "amount": 0.007207,
+   "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi"
+  },
+  "received": {
+   "amount": 0.007216426,
+   "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+  },
+  "signature": "41M9ZsbpuqtzGYK1h1DP8LDut5ZExzG2ag4qVizxUR47A7SbScpPcC66jfxdmR1vLMCThdyEjCfBNjStjyLJLrn7",
+  "tagged": false,
+  "wallet": "Ac6VHW3LejQ79LvXgj4rhNdnZCAXnnjwsTt4vBNVucyo"
+ },
+ {
+  "block_time": "2026-12-15T17:50:26Z",
+  "multiplier_known": true,
+  "paid": {
+   "amount": 5.001747,
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "received": {
+   "amount": 0.007207,
+   "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi"
+  },
+  "signature": "4UahJPUtP3VLKBuTrRfpcsiwRcwBPvLLiz3cBmyP8Kk3EQDn5t9TeRvbY8Vrq7JpAwtMJtuWMSxAfcx42chfuQqp",
+  "tagged": false,
+  "wallet": "Ac6VHW3LejQ79LvXgj4rhNdnZCAXnnjwsTt4vBNVucyo"
+ }
+]

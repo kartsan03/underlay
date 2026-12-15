@@ -207,8 +207,9 @@ class LiveRenderTests(OfflineTest):
 
     def test_exact_package_and_allowlisted_minimal_records(self):
         package = self.out / 'api/_rwadesk'
-        self.assertEqual({p.name for p in package.iterdir()}, {'__init__.py', 'common.py', 'reference.py', 'live.py'})
+        self.assertEqual({p.name for p in package.iterdir()}, {'__init__.py', 'common.py', 'reference.py', 'live.py', 'mint.py', 'feed.py'})
         self.assertTrue((self.out / 'api/live.py').is_file())
+        self.assertTrue((self.out / 'api/swaps.py').is_file())
         assets = json.loads((self.out / 'api/_live_assets.json').read_text())
         self.assertEqual(set(assets), {t['rwa_id'] for t in self.d['tokens'] if t.get('in_scope')})
         for rwa_id, record in assets.items():
@@ -218,7 +219,7 @@ class LiveRenderTests(OfflineTest):
             self.assertEqual(build_reference(record, self.snapshot['perps'][rwa_id], self.d['fetched_at']),
                              build_reference(universe, self.snapshot['perps'][rwa_id], self.d['fetched_at']))
         self.assertEqual(json.loads((self.out / 'vercel.json').read_text()),
-                         {'functions': {'api/live.py': {'maxDuration': 10}}})
+                         {'functions': {'api/live.py': {'maxDuration': 10}, 'api/swaps.py': {'maxDuration': 15}}})
 
     def test_slim_render_preserves_all_token_symbols(self):
         render(slim(self.d), self.out)

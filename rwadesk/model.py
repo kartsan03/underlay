@@ -9,15 +9,7 @@ from .calendar import session_at
 from .common import med, number, percentile, read_json, timestamp, write_json
 from .reference import build_reference
 from .oracles import published_at
-
-
-def multiplier_in_force(scaled, at_epoch):
-    """The scheduled newMultiplier once its effective time has passed, else the current one."""
-    effective = scaled.get("new_multiplier_effective_timestamp")
-    if scaled.get("new_multiplier") is not None and isinstance(effective, int) and at_epoch is not None \
-            and effective <= at_epoch:
-        return scaled.get("new_multiplier")
-    return scaled.get("multiplier")
+from .mint import multiplier_in_force  # noqa: F401  (lives in mint.py so the API package needs no model.py)
 
 
 def share_conversion(price, reference, controls, at_epoch=None):

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { build, checks, FEE_RESERVE_SOL, preview, quoteMatches, SLIPPAGE_BPS, SOL_MINT, toRaw, USDC_MINT } from './jupiter'
+import { build, checks, FEE_RESERVE_SOL, preview, quoteMatches, SLIPPAGE_BPS, SOL_MINT, toRaw, TRACKING_ACCOUNT, USDC_MINT } from './jupiter'
 import type { Leg, Preview } from './jupiter'
 
 const SPY = 'SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi'
@@ -43,6 +43,7 @@ describe('build', () => {
     const body = JSON.parse(String(seen.init?.body))
     expect(body.quoteResponse.outputMint).toBe(SPY)
     expect(body.userPublicKey).toBe('Owner1111111111111111111111111111111111111')
+    expect(body.trackingAccount).toBe(TRACKING_ACCOUNT)
   })
   it('refuses a transaction whose simulation failed', async () => {
     await expect(build(pv(), 'o', fetcherFor({ swapTransaction: 'AQID', simulationError: { err: 'x' } }))).rejects.toThrow('Simulation failed')

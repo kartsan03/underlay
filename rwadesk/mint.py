@@ -288,3 +288,12 @@ def parse_mint_controls(account: dict | None) -> dict[str, Any]:
         }
     except Exception:
         return unknown_mint_controls()
+
+
+def multiplier_in_force(scaled, at_epoch):
+    """The scheduled newMultiplier once its effective time has passed, else the current one."""
+    effective = scaled.get("new_multiplier_effective_timestamp")
+    if scaled.get("new_multiplier") is not None and isinstance(effective, int) and at_epoch is not None \
+            and effective <= at_epoch:
+        return scaled.get("new_multiplier")
+    return scaled.get("multiplier")

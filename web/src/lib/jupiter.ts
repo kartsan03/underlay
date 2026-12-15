@@ -5,6 +5,9 @@ export const USDC_MINT = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
 export const FEE_RESERVE_SOL = 0.01
 export const QUOTE_TTL_MS = 30_000
 export const SLIPPAGE_BPS = 50
+// Read-only marker in every swap this card builds (Jupiter trackingAccount): /api/swaps lists them from Solana.
+// A bare public address: no key exists for it and it never signs.
+export const TRACKING_ACCOUNT = 'CR7DcTZLhVXxv7Xjw6qRPrLFfRUv9e8QxTukzPT76u8K'
 
 export type Leg = { mint: string; symbol: string; decimals: number; multiplier: number; usd: number | null }
 export type Quote = { inputMint: string; outputMint: string; inAmount: string; outAmount: string; slippageBps: number
@@ -61,7 +64,7 @@ export type Built = { swapTransaction: string; simulationError?: unknown; lastVa
 export async function build(p: Preview, owner: string, f: Fetcher = fetch): Promise<Built> {
   const swap = await jget<Built>('/swap/v1/swap', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ quoteResponse: p.quote, userPublicKey: owner, dynamicComputeUnitLimit: true, prioritizationFeeLamports: 'auto' }),
+    body: JSON.stringify({ quoteResponse: p.quote, userPublicKey: owner, dynamicComputeUnitLimit: true, prioritizationFeeLamports: 'auto', trackingAccount: TRACKING_ACCOUNT }),
   }, f)
   if (swap.simulationError !== null && swap.simulationError !== undefined) throw new Error('Simulation failed: ' + JSON.stringify(swap.simulationError))
   if (typeof swap.swapTransaction !== 'string' || !swap.swapTransaction.length) throw new Error('Missing swap transaction')

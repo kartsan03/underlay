@@ -489,5 +489,170 @@
     "status": "graded",
     "symbol": "spyx",
     "usdc": 4.999656
+  },
+  {
+    "actual_minus_quoted_proceeds": null,
+    "actual_proceeds": 0.008666604754497969,
+    "alt_reference": {
+      "account": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+      "age_minutes": 0.35,
+      "gap_pct": -0.0019247959860433372,
+      "multiplier": 1.007474126658766,
+      "price_per_share": 692.2450000000001,
+      "published_at": "2026-12-15T20:34:36Z",
+      "raw_price": 697.4189268088975,
+      "source": "Kamino onchain stock price",
+      "stale": false,
+      "symbol": "SPYx",
+      "unit": "per_raw_unit_assumed"
+    },
+    "balances": {
+      "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+        "after_raw": "69997673",
+        "after_shares": 69.997673,
+        "before_raw": "76000679",
+        "before_shares": 76.000679,
+        "decimals": 6
+      },
+      "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W": {
+        "after_raw": "860231",
+        "after_shares": 0.008666604754497969,
+        "before_raw": "0",
+        "before_shares": 0.0,
+        "decimals": 8
+      }
+    },
+    "block_time": "2026-12-15T20:32:14Z",
+    "cost_vs_alt_pct": 0.0005987571181698126,
+    "cost_vs_index_pct": -0.0013271913531711643,
+    "cost_vs_pool_before_pct": 0.0010179231616647133,
+    "index_minutes_from_fill": -1.4666666666666666,
+    "issuer": "xStocks",
+    "markouts": [
+      {
+        "alt_price_per_share": 692.2450000000001,
+        "alt_reference": {
+          "account": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+          "age_minutes": 0.38333333333333336,
+          "gap_pct": -0.0019247959860433372,
+          "multiplier": 1.007474126658766,
+          "price_per_share": 692.2450000000001,
+          "published_at": "2026-12-15T20:34:36Z",
+          "raw_price": 697.4189268088975,
+          "source": "Kamino onchain stock price",
+          "stale": false,
+          "symbol": "SPYx",
+          "unit": "per_raw_unit_assumed"
+        },
+        "cost_vs_alt_pct": 0.0005987571181698126,
+        "cost_vs_reference_pct": -0.0013271913531711643,
+        "delay_seconds": 104.0,
+        "minutes": 1,
+        "observed_at": "2026-12-15T20:34:58Z",
+        "reference_age_minutes": 4.2,
+        "reference_price": 693.58,
+        "reference_quality": "ok",
+        "status": "observed",
+        "target_at": "2026-12-15T20:33:14Z"
+      },
+      {
+        "alt_price_per_share": 692.36,
+        "alt_reference": {
+          "account": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+          "age_minutes": 0.5666666666666667,
+          "gap_pct": -0.0017589895902420105,
+          "multiplier": 1.007474126658766,
+          "price_per_share": 692.36,
+          "published_at": "2026-12-15T20:36:43Z",
+          "raw_price": 697.5347863334632,
+          "source": "Kamino onchain stock price",
+          "stale": false,
+          "symbol": "SPYx",
+          "unit": "per_raw_unit_assumed"
+        },
+        "cost_vs_alt_pct": 0.00043255910403194875,
+        "cost_vs_reference_pct": -0.0013271913531711643,
+        "delay_seconds": 1.0,
+        "minutes": 5,
+        "observed_at": "2026-12-15T20:37:15Z",
+        "reference_age_minutes": 6.483333333333333,
+        "reference_price": 693.58,
+        "reference_quality": "ok",
+        "status": "observed",
+        "target_at": "2026-12-15T20:37:14Z"
+      },
+      {
+        "alt_price_per_share": 688.6,
+        "alt_reference": {
+          "account": "3t4JZcueEzTbVP6kLxXrL3VpWx45jDer4eqysweBchNH",
+          "age_minutes": 0.25,
+          "gap_pct": -0.003170283298831733,
+          "multiplier": 1.007474126658766,
+          "price_per_share": 688.6,
+          "published_at": "2026-12-15T21:02:02Z",
+          "raw_price": 693.7466836172263,
+          "source": "Kamino onchain stock price",
+          "stale": false,
+          "symbol": "SPYx",
+          "unit": "per_raw_unit_assumed"
+        },
+        "cost_vs_alt_pct": 0.005895275372157283,
+        "cost_vs_reference_pct": 0.0027063023802713637,
+        "delay_seconds": 1.0,
+        "minutes": 30,
+        "observed_at": "2026-12-15T21:02:15Z",
+        "reference_age_minutes": 6.466666666666667,
+        "reference_price": 690.79,
+        "reference_quality": "ok",
+        "status": "observed",
+        "target_at": "2026-12-15T21:02:14Z"
+      }
+    ],
+    "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+    "multiplier": 1.007474126658766,
+    "output_decimals": 8,
+    "output_multiplier": 1.007474126658766,
+    "pool": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+    "pool_after_price": null,
+    "pool_after_seconds": null,
+    "pool_before_price": 691.9551294681493,
+    "pool_before_seconds": 146,
+    "price_per_share": 692.6594866212675,
+    "proceeds_unit": "shares",
+    "quote_age_at_signing_seconds": null,
+    "quoted_proceeds": null,
+    "reference_price": 693.58,
+    "reference_quality": "ok",
+    "reference_venue_count": 53,
+    "replay": [
+      {
+        "details": {
+          "proceeds": null,
+          "quoted_at": null,
+          "unit": "shares"
+        },
+        "stage": "Quote"
+      },
+      {
+        "details": "not recorded",
+        "stage": "Simulation"
+      },
+      {
+        "details": {
+          "block_time": "2026-12-15T20:32:14Z",
+          "signature": "2WtgF6HVGcBQ7QgKyT52FAgr6S9ocN3XopqoMaL7Ps3GcdBJdFd9sNCAjs3AR1XewHmfxCBqPZNJEYqjgyr1DFzc",
+          "status": "graded"
+        },
+        "stage": "Signature"
+      }
+    ],
+    "rwa_id": "spdr-s-p-500-etf-trust",
+    "shares": 0.008666604754497969,
+    "side": "buy",
+    "signature": "2WtgF6HVGcBQ7QgKyT52FAgr6S9ocN3XopqoMaL7Ps3GcdBJdFd9sNCAjs3AR1XewHmfxCBqPZNJEYqjgyr1DFzc",
+    "signer": "Signed by hand in Phantom, through the site",
+    "status": "graded",
+    "symbol": "spyx",
+    "usdc": 6.003006
   }
 ]

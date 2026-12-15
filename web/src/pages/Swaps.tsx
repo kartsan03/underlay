@@ -1,8 +1,10 @@
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { PageHead } from '../components/AppShell'
 import { Card, IssuerChip, Kpi, Loading } from '../components/ui'
 import { useData } from '../lib/data'
-import type { Fill } from '../lib/data'
+import type { Fill, Token } from '../lib/data'
+import { SOL_MINT, TRACKING_ACCOUNT } from '../lib/jupiter'
 import { pct, price, shortAddr, usd, utc } from '../lib/format'
 import { FooterLine } from './Overview'
 
@@ -63,6 +65,72 @@ function Receipt({ f }: { f: Fill }) {
   )
 }
 
+type FeedLeg = { mint: string; amount: number }
+type FeedRow = { signature: string; block_time: string; wallet: string; tagged: boolean; paid: FeedLeg; received: FeedLeg; multiplier_known: boolean }
+type Feed = { marker: string; swaps: FeedRow[]; next: string | null; fetched_at: string; degraded?: boolean }
+const btn = 'rounded-lg border border-app-line bg-white px-3 py-1.5 text-[13px] hover:bg-app-bg disabled:opacity-40'
+
+// Every swap the swap card builds, read back from Solana by /api/swaps: 25 per page, newest first.
+function LiveFeed({ graded }: { graded: Set<string> }) {
+  const { data: tok } = useData<{ tokens: Token[] }>('tokens.json')
+  const sym = useMemo(() => {
+    const m: Record<string, string> = { [USDC]: 'USDC', [SOL_MINT]: 'SOL' }
+    for (const t of tok?.tokens || []) m[t.mint] = t.symbol
+    return m
+  }, [tok])
+  const [stack, setStack] = useState<(string | null)[]>([])
+  const [cur, setCur] = useState<string | null>(null)
+  const [feed, setFeed] = useState<Feed | null>(null)
+  const [err, setErr] = useState('')
+  useEffect(() => {
+    let live = true
+    const load = () => fetch('/api/swaps' + (cur ? `?before=${encodeURIComponent(cur)}` : ''))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: Feed) => { if (live) { setFeed(d); setErr('') } })
+      .catch(() => cur ? Promise.reject(new Error('page')) : fetch('/data/feed_seed.json')  // API down: page 1 still lists the shipped seed swaps
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((rows: FeedRow[]) => { if (live) setFeed((prev) => prev ?? { marker: TRACKING_ACCOUNT, swaps: rows, next: null, fetched_at: '', degraded: true }) }))
+      .catch(() => { if (live) setErr('Solana did not answer. Try again in a minute.') })
+    load()
+    const t = cur ? 0 : window.setInterval(load, 60_000)  // page 1 refreshes every minute
+    return () => { live = false; if (t) window.clearInterval(t) }
+  }, [cur])
+  const amt = (l: FeedLeg) => `${num(l.amount, l.mint === USDC ? 4 : l.mint === SOL_MINT ? 6 : 8)} ${sym[l.mint] || shortAddr(l.mint)}`
+  const per = (r: FeedRow) => r.paid.mint === USDC && r.received.amount ? `${price(r.paid.amount / r.received.amount)} / ${sym[r.received.mint] || 'token'}`
+    : r.received.mint === USDC && r.paid.amount ? `${price(r.received.amount / r.paid.amount)} / ${sym[r.paid.mint] || 'token'}` : '—'
+  const older = () => { if (feed?.next) { setStack([...stack, cur]); setCur(feed.next); setFeed(null) } }
+  const newer = () => { if (stack.length) { setCur(stack[stack.length - 1]); setStack(stack.slice(0, -1)); setFeed(null) } }
+  return (
+    <Card className="mt-6" title="Every Swap Through the Site" pad={false} actions={
+      <div className="flex items-center gap-2"><span className="mr-1 text-[13px] text-app-muted">Page {stack.length + 1}</span>
+        <button className={btn} onClick={newer} disabled={!stack.length}>Newer</button>
+        <button className={btn} onClick={older} disabled={!feed?.next}>Older</button></div>}>
+      {feed?.degraded && <p className="mx-6 mt-4 rounded-lg bg-app-bg px-4 py-3 text-[13px] text-app-muted">Solana did not answer just now, so this shows the swaps made before the marker. Newer swaps appear when it answers.</p>}
+      {!feed ? <p className="px-6 py-12 text-center text-app-muted">{err || 'Reading Solana…'}</p>
+        : feed.swaps.length === 0 ? <p className="px-6 py-12 text-center text-app-muted">No swaps on this page.</p> : (
+        <div className="overflow-x-auto"><table className="tbl mt-3 w-full min-w-[860px]">
+          <thead><tr><th>Time (UTC)</th><th>Swap</th><th className="num">Price per token</th><th>Wallet</th><th>Transaction</th></tr></thead>
+          <tbody>{feed.swaps.map((r) => (
+            <tr key={r.signature}>
+              <td>{utc(r.block_time)}</td>
+              <td className="tabular">{graded.has(r.signature) ? <Link to={`/app/swaps/${r.signature}`} className="text-brand hover:underline">{amt(r.paid)} → {amt(r.received)}</Link> : <>{amt(r.paid)} → {amt(r.received)}</>}
+                {!r.multiplier_known && <span className="ml-1 text-app-muted" title="Issuer multiplier unknown: raw token units">*</span>}</td>
+              <td className="num tabular">{per(r)}</td>
+              <td><a href={`https://solscan.io/account/${r.wallet}`} target="_blank" rel="noreferrer" className="font-mono text-[13px] text-brand hover:underline">{shortAddr(r.wallet)}</a></td>
+              <td><a href={sol(r.signature)} target="_blank" rel="noreferrer" className="font-mono text-[13px] text-brand hover:underline">{shortAddr(r.signature)} ↗</a>
+                {!r.tagged && <span className="ml-2 text-[12px] text-app-muted">listed by signature</span>}</td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      )}
+      <p className="px-6 pb-5 pt-4 text-[13px] leading-relaxed text-app-muted">
+        Every swap the swap card builds carries the read-only marker <a href={`https://solscan.io/account/${TRACKING_ACCOUNT}`} target="_blank" rel="noreferrer" className="font-mono text-brand hover:underline">{shortAddr(TRACKING_ACCOUNT)}</a>, so this list is read straight from Solana: newest first, 25 per page, and page 1 refreshes every minute.
+        Swaps marked “listed by signature” were made before the marker existed. Amounts are as a wallet shows them.{feed?.fetched_at ? ` Read ${utc(feed.fetched_at)}.` : ''}
+      </p>
+    </Card>
+  )
+}
+
 export default function Swaps() {
   const { sig } = useParams()
   const { data, error } = useData<Fill[]>('swaps.json')
@@ -74,7 +142,7 @@ export default function Swaps() {
   return (
     <div>
       <PageHead title="Real Swaps" sub="Swaps made through Underlay’s own swap card on Solana mainnet, each graded against the stock price. Open one to replay it: the quote, the checks before signing, the signature, and the price after." />
-      <Card className="mt-8" title="Swaps" pad={false}>
+      <Card className="mt-8" title="Graded Swaps" pad={false}>
         {data.length === 0 ? <p className="px-6 py-12 text-center text-app-muted">The first mainnet swaps are being made through the site today. Receipts appear here once graded.</p> : (
           <div className="overflow-x-auto"><table className="tbl mt-3 w-full min-w-[860px]">
             <thead><tr><th>Time (UTC)</th><th>Swap</th><th>Issuer</th><th>Signed by</th><th className="num">Size</th><th className="num">Cost vs stock price</th><th>Transaction</th></tr></thead>
@@ -92,6 +160,7 @@ export default function Swaps() {
           </table></div>
         )}
       </Card>
+      <LiveFeed graded={new Set(data.map((f) => f.signature))} />
       <FooterLine />
     </div>
   )

@@ -1217,15 +1217,16 @@ def render(derived, out, history=None, fills=_LOAD_FILLS, alt_scope=False):
     package = api / "_rwadesk"
     package.mkdir(parents=True, exist_ok=True)
     (package / "__init__.py").write_text('', encoding="utf-8")
-    for name in ("common.py", "reference.py", "live.py"):
+    for name in ("common.py", "reference.py", "live.py", "mint.py", "feed.py"):
         shutil.copyfile(Path(__file__).with_name(name), package / name)
     shutil.copyfile(Path(__file__).with_name("vercel_api.py"), api / "live.py")
+    shutil.copyfile(Path(__file__).with_name("vercel_feed.py"), api / "swaps.py")
     scoped = {t["rwa_id"] for t in derived["tokens"] if t.get("in_scope")}
     write_json(api / "_live_assets.json", {
         r["id"]: {"symbol": r["symbol"], "solana_tokens": [
             {"symbol": t["symbol"]} for t in derived["tokens"] if t["rwa_id"] == r["id"]]}
         for r in derived["rwas"] if r["id"] in scoped})
-    write_json(out / "vercel.json", {"functions": {"api/live.py": {"maxDuration": 10}}})
+    write_json(out / "vercel.json", {"functions": {"api/live.py": {"maxDuration": 10}, "api/swaps.py": {"maxDuration": 15}}})
     # Only tradeable assets have public drill-downs. Both index tables link here.
     ids = {t["rwa_id"] for t in derived["tokens"] if t["tradeable"]}
     wanted = {slug(r["id"]) + ".html" for r in derived["rwas"] if r["id"] in ids}

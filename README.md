@@ -2,7 +2,7 @@
 
 Which token of the same stock can you actually sell, how much, and what can its issuer do to your balance: measured for every tokenized stock on Solana, with a one-click switch to the cheaper mint.
 
-[Live app](https://underlay.cryptobebra.xyz) · Demo video (1:12): link added at launch · [Real swaps](https://underlay.cryptobebra.xyz/app/swaps) · [Method](https://underlay.cryptobebra.xyz/app/method)
+[Live app](https://underlay.cryptobebra.xyz) · [Demo video (1:06)](https://youtu.be/BAIve9Wh428) · [Real swaps](https://underlay.cryptobebra.xyz/app/swaps) · [Method](https://underlay.cryptobebra.xyz/app/method)
 
 ![Underlay home page](docs/screenshots/home-1440.png)
 
@@ -22,15 +22,18 @@ Which token of the same stock can you actually sell, how much, and what can its 
 
 ## Real swaps on Solana mainnet
 
-Three $5 swaps made through the site's own swap card on 15 December, graded by `rwadesk.fills` from the confirmed transactions.
+Four swaps made through the site's own swap card on 15 December: three $5 swaps by a scripted test wallet and one $6 buy signed by hand in Phantom, graded by `rwadesk.fills` from the confirmed transactions.
 
 | What | Signed by | Quoted → received | Cost vs stock price | Transaction |
 |---|---|---|---|---|
 | Buy SPY (Backpack) with 5.00 USDC | Scripted test wallet, through the site | 0.007207 → 0.007207 SPY | 0.09% | [Solscan](https://solscan.io/tx/4UahJPUtP3VLKBuTrRfpcsiwRcwBPvLLiz3cBmyP8Kk3EQDn5t9TeRvbY8Vrq7JpAwtMJtuWMSxAfcx42chfuQqp) |
 | Switch SPY → SPYx (xStocks) | Scripted test wallet, through the site | 0.0072164 → 0.0072164 SPYx | −0.13% | [Solscan](https://solscan.io/tx/41M9ZsbpuqtzGYK1h1DP8LDut5ZExzG2ag4qVizxUR47A7SbScpPcC66jfxdmR1vLMCThdyEjCfBNjStjyLJLrn7) |
 | Sell SPYx for USDC | Scripted test wallet, through the site | 4.999331 → 4.999656 USDC | 0.08% | [Solscan](https://solscan.io/tx/3bBbgdDEY6VamMM7NR9H7NuR5CQSQbpGsfwNn1HLcpPbMPfgnfupYBae2YKw5FLnCnmdNHpo4CkK9CGa5P93ZrxE) |
+| Buy SPYx (xStocks) with 6.00 USDC | By hand in Phantom, through the site | not recorded → 0.0086666 SPYx | −0.13% | [Solscan](https://solscan.io/tx/2WtgF6HVGcBQ7QgKyT52FAgr6S9ocN3XopqoMaL7Ps3GcdBJdFd9sNCAjs3AR1XewHmfxCBqPZNJEYqjgyr1DFzc) |
 
 The cost is measured against CoinGecko's perp index for the S&P 500 ETF (53 venues), per share, with each token's Token-2022 multiplier applied. A negative cost means the fill beat the index. Each receipt lives at `/app/swaps/<signature>` and opens without a wallet.
+
+**Live list.** Every swap the swap card builds carries one read-only marker account, [`CR7DcTZLhVXxv7Xjw6qRPrLFfRUv9e8QxTukzPT76u8K`](https://solscan.io/account/CR7DcTZLhVXxv7Xjw6qRPrLFfRUv9e8QxTukzPT76u8K) (Jupiter's `trackingAccount`; it is a bare address that never signs). `/api/swaps` (`rwadesk/feed.py`) reads the newest successful transactions with that marker from Solana RPC, 25 per page, and the Real Swaps page lists them under "Every Swap Through the Site", with amounts as a wallet shows them. The four swaps above predate the marker and are listed from their signatures. Their rows ship with the site (`web/public/data/feed_seed.json`, written by `python3 -m rwadesk.feed --seed-out`), so the list still shows them when the public RPC does not answer.
 
 ![Receipt of the switch swap](docs/screenshots/receipt-switch-1440.png)
 
@@ -50,6 +53,7 @@ No RWA endpoint carries the exchange price of the underlying, so the reference i
 - **Mint accounts.** Token-2022 extensions are decoded at every run: the scaled-amount multiplier and any scheduled change, permanent delegate, pausable, freeze and mint authorities, transfer hook, default account state and transfer fee. These are the "issuer powers" on each asset page.
 - **Kamino's onchain stock price.** For the xStocks tokens Kamino lends against, the Scope price account (Chainlink's stock price times the token's multiplier) is read at every run, along with Pyth's gold price, as a second price next to the perp index.
 - **Jupiter quotes.** A sell and buy ladder per token from $1k up, plus extra quotes to find the largest sale within 1% of the reference. Costs are per share, using the multiplier in force.
+- **Swap list.** `getSignaturesForAddress` on the marker account, then `getTransaction` and the mint accounts' multipliers for each swap (see Real swaps).
 - **Swaps in your browser.** The wallet connects through Wallet Standard. Jupiter builds the transaction, the page refuses it if Jupiter's simulation fails or the quote is older than 30 seconds, and your wallet signs and sends it (`solana:signAndSendTransaction`).
 
 ## Checks
@@ -87,7 +91,8 @@ Python 3.11, standard library only. One run takes about 20 minutes and writes a 
 - The reference is a perp index, not the exchange quote. CoinGecko's derivatives rows were a median 5.1 minutes old when fetched.
 - Sizes between quoted rungs are interpolated and labelled as estimates. Quotes are routes at one moment, not trades; USDC counts as $1.
 - A Jupiter error counts as "no route". In the 12-day study that happened 4 times in 77,876 quotes (three HTTP 500s and one 403).
-- The three swaps are $5 each, signed by a scripted test wallet through the site, not by hand.
+- Three graded swaps are $5 each, signed by a scripted test wallet through the site; one $6 buy was signed by hand in Phantom.
+- The live list trusts the marker: anyone can add that account to their own transaction, so a listed swap is a real Solana swap but not proof that this site built it. It reads public RPC endpoints, which rate-limit.
 - The US market calendar covers November 2026 to January 2027.
 - Not investment advice. Tokenized stocks carry issuer terms and may be restricted where you live.
 
