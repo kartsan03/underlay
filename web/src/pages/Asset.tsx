@@ -117,8 +117,8 @@ export default function Asset() {
           </div>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-6 pb-6 md:grid-cols-5">
-          <Kpi label="Stock Price" help="Median of the perpetual-futures index prices CoinGecko reports for this stock, across venues." value={price(a.reference.price)} sub={<span className="text-[14px] text-app-muted">{a.reference.venues} perp venues · {a.reference.age_min} min old</span>} />
-          <Kpi label="Cheapest $10k Exit" help="Cost to sell $10,000 of the token against the stock price, from a live Jupiter quote." value={best ? pct(best.sell_10k) : '—'} sub={<span className="text-[14px] text-app-muted">{best ? `${best.symbol} · ${best.issuer}` : 'no route'}</span>} />
+          <Kpi label="Stock Price" help={`Median of the perpetual-futures index prices CoinGecko reports for this stock, across venues, from the latest run. The index was ${a.reference.age_min} min old when the run quoted the tokens.`} value={price(a.reference.price)} sub={<span className="text-[14px] text-app-muted">{a.reference.venues} perp venues</span>} />
+          <Kpi label="Cheapest $10k Exit" help="Cost to sell $10,000 of the token against the stock price, from the latest run's Jupiter quote." value={best ? pct(best.sell_10k) : '—'} sub={<span className="text-[14px] text-app-muted">{best ? `${best.symbol} · ${best.issuer}` : 'no route'}</span>} />
           <Kpi label="Largest Sale in 1%" help="The largest sale that costs at most 1%, found by bisecting Jupiter quotes." value={capLabel(bigCap?.cap_1pct, bigCap?.cap_status)} sub={<span className="text-[14px] text-app-muted">{bigCap?.symbol}</span>} />
           <Kpi label="Onchain Stock Price" help="Stock price published onchain by the oracle that lending markets use. It freezes when the US market closes." value={a.onchain ? price(a.onchain.price) : '—'} sub={<span className="text-[14px] text-app-muted">{a.onchain ? `${pct(a.onchain.gap)} vs stock price` : 'no oracle account'}</span>} />
           <Kpi label="US Market" value={a.session?.state === 'open' ? 'Open' : 'Closed'} sub={<span className="text-[14px] text-app-muted">at {utc(a.as_of)}</span>} />

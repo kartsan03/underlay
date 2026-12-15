@@ -42,7 +42,6 @@ The cost is measured against CoinGecko's perp index for the S&P 500 ETF (53 venu
 | `/onchain/networks/solana/tokens/multi` | Last-trade price, DEX reserve and 24 h volume per mint: scope, and last trade vs the reference |
 | `/derivatives?rwa_ids=` | Perp index per venue: the reference price (median of fresh venues), plus funding, basis and open interest |
 | `/coins/{id}/tickers?depth=true` | Cost to move each pool 2% down: the depth check against Jupiter |
-| `/derivatives?rwa_ids=<id>`, live | The asset page's live reference, through the site's one server route `/api/live?rwa=<id>`. The key stays on the server; answers are cached for 60 s |
 
 No RWA endpoint carries the exchange price of the underlying, so the reference is the median index of fresh perpetual contracts: one contract per venue, traded in the last two hours, outliers beyond 5% dropped, and perps on the tokenized version itself excluded. A token whose quotes are more than 30 minutes from the index time, or whose index is more than an hour old, stays out of the headline.
 
@@ -87,6 +86,7 @@ Python 3.11, standard library only. One run takes about 20 minutes and writes a 
 
 - The reference is a perp index, not the exchange quote. CoinGecko's derivatives rows were a median 5.1 minutes old when fetched.
 - Sizes between quoted rungs are interpolated and labelled as estimates. Quotes are routes at one moment, not trades; USDC counts as $1.
+- A Jupiter error counts as "no route". In the 12-day study that happened 4 times in 77,876 quotes (three HTTP 500s and one 403).
 - The three swaps are $5 each, signed by a scripted test wallet through the site, not by hand.
 - The US market calendar covers November 2026 to January 2027.
 - Not investment advice. Tokenized stocks carry issuer terms and may be restricted where you live.

@@ -193,6 +193,6 @@ class RoundTwoTests(OfflineTest):
 
     def test_readme_keyless_render_command_and_no_obsolete_wallet_claim(self):
         readme = (Path(__file__).parents[1] / 'README.md').read_text()
-        self.assertIn('## Try it without a key', readme)
-        self.assertIn('python3 -m rwadesk.render --derived docs/sample/derived.json --out site/', readme)
+        self.assertIn('## Run it yourself', readme)
+        self.assertIn('cd web && npm ci && npm run build', readme)  # keyless: the site builds from committed data
         self.assertNotIn('No wallet access, swaps or deployment', readme)

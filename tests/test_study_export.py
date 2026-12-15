@@ -43,6 +43,35 @@ class ExportGuard(unittest.TestCase):
                 export.main(["--derived", "x", "--study", "x", "--panel", "x", "--recheck", bad, "--out", d])
             self.assertIn("mismatches", str(cm.exception))
 
+    def test_refuses_when_named_recheck_file_is_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(SystemExit) as cm:
+                export.main(["--derived", "x", "--study", "x", "--panel", "x", "--recheck", os.path.join(d, "none.json"), "--out", d])
+            self.assertIn("not found", str(cm.exception))
+
+    def test_refuses_recheck_without_checks(self):
+        with tempfile.TemporaryDirectory() as d:
+            empty = os.path.join(d, "recheck.json")
+            with open(empty, "w") as fh:
+                json.dump({"checks": 0, "mismatches": 0}, fh)
+            with self.assertRaises(SystemExit):
+                export.main(["--derived", "x", "--study", "x", "--panel", "x", "--recheck", empty, "--out", d])
+
+    def test_only_graded_swaps_are_published(self):
+        rows = [{"signature": "a", "status": "graded"}, {"signature": "b", "status": "transaction not found"},
+                {"signature": "c", "status": "not a single swap between USDC and a covered token"}, "junk"]
+        self.assertEqual([r["signature"] for r in export.published_fills(rows)], ["a"])
+
+
+
+class StudyGate(unittest.TestCase):
+    def test_partial_or_failed_snapshots_are_not_used(self):
+        from rwadesk.study import usable
+        self.assertTrue(usable({"errors": []}))
+        self.assertTrue(usable({"errors": [{"stage": "coins", "error": "depth unknown"}]}))
+        self.assertFalse(usable({"stopped_reason": "CoinGecko call cap reached"}))
+        self.assertFalse(usable({"errors": [{"stage": "perps", "error": "HTTP 500"}]}))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { AssetMint } from '../lib/data'
 import { capLabel, pct, usd } from '../lib/format'
 import { build, Built, checks, Leg, preview, Preview, SOL_MINT, toRaw, USDC_MINT, usdPrices } from '../lib/jupiter'
@@ -14,7 +14,7 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
   const ranked = useMemo(() => [...mints].filter((m) => m.decimals !== null).sort((a, b) => (b.cap_1pct ?? -1) - (a.cap_1pct ?? -1) || (a.sell_10k ?? 9) - (b.sell_10k ?? 9)), [mints])
   const cheapest = ranked[0]
   const [mode, setMode] = useState<Mode>(defaultMode)
-  const [pay, setPay] = useState<'SOL' | 'USDC'>('SOL')
+  const [pay, setPay] = useState<'SOL' | 'USDC'>('USDC')
   const [amt, setAmt] = useState('5')
   const [target, setTarget] = useState(cheapest?.mint || '')
   const [from, setFrom] = useState('')
@@ -26,7 +26,9 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
   const [sig, setSig] = useState('')
   const [, tick] = useState(0)
   useEffect(() => { const t = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(t) }, [])
-  useEffect(() => { setP(null); setBuilt(null); setErr('') }, [mode, pay, amt, target, from, share, w.account?.address])
+  // every input change starts a new generation; a review still running for older inputs is dropped
+  const gen = useRef(0)
+  useEffect(() => { gen.current += 1; setP(null); setBuilt(null); setErr(''); setBusy('') }, [mode, pay, amt, target, from, share, w.account?.address])
 
   const held = ranked.filter((m) => w.holdings?.tokens[m.mint])
   const fromMint = mints.find((m) => m.mint === (from || held[0]?.mint))
@@ -34,6 +36,8 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
   if (!cheapest) return null
 
   async function review() {
+    const my = ++gen.current
+    const live = () => gen.current === my
     setErr(''); setSig(''); setP(null); setBuilt(null)
     try {
       if (!w.account) { w.openPicker(); return }
@@ -62,11 +66,14 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
         else output = { mint: USDC_MINT, symbol: 'USDC', decimals: 6, multiplier: 1, usd: 1 }
       }
       const pv = await preview(input, output, raw)
+      if (!live()) return
       setP(pv)
       setBusy('Simulating the transaction…')
-      setBuilt(await build(pv, w.account.address))
+      const tx = await build(pv, w.account.address)
+      if (!live()) return
+      setBuilt(tx)
       await w.refresh().catch(() => null)
-    } catch (e: any) { setErr(e?.message || String(e)) } finally { setBusy('') }
+    } catch (e: any) { if (live()) setErr(e?.message || String(e)) } finally { if (live()) setBusy('') }
   }
 
   async function sign() {

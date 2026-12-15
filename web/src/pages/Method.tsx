@@ -40,7 +40,7 @@ export default function Method() {
       <Card className="mt-8" title="How CoinGecko API Is Used" pad={false}>
         <div className="overflow-x-auto"><table className="tbl mt-3 w-full min-w-[520px]"><thead><tr><th>Endpoint</th><th>What it gives Underlay</th></tr></thead>
           <tbody>{ENDPOINTS.map(([e, w]) => <tr key={e}><td className="font-mono text-[13px]">{e}</td><td className="!whitespace-normal">{w}</td></tr>)}</tbody></table></div>
-        <p className="px-5 py-4 text-[13px] text-app-muted md:px-6">The live stock price on asset pages comes from a server route that keeps the API key and caches for 60 seconds. The key never reaches your browser.</p>
+        <p className="px-5 py-4 text-[13px] text-app-muted md:px-6">Every number on these pages comes from the latest run; each page shows when that run was. The CoinGecko API key stays with the pipeline and never reaches your browser.</p>
       </Card>
 
       <Card className="mt-6" title="Rules">

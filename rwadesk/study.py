@@ -11,6 +11,7 @@ import gzip
 import json
 
 from .common import med, percentile, read_json, write_json
+from .fetch import fatal_errors
 from .model import build
 
 SIZES = (1000, 10000, 50000, 100000, 250000)
@@ -31,11 +32,18 @@ def compact(derived):
     return {"at": derived["fetched_at"], "session": session, "headline": derived["headline"], "tokens": tokens}
 
 
+def usable(snap):
+    """The same gate the live run uses: a stopped or partially fetched snapshot is never published."""
+    return not snap.get("stopped_reason") and not fatal_errors(snap)
+
+
 def panel(paths, universe):
     out = []
     for path in paths:
         with gzip.open(path, "rt") as fh:
             snap = json.load(fh)
+        if not usable(snap):
+            continue
         d = build(snap, universe)
         if not any(t.get("ladder") for t in d["tokens"]):
             continue  # odd hours carry no Jupiter ladder
@@ -133,7 +141,10 @@ def weekend_chart(paths, universe, weekends):
             if not (friday <= day <= monday):
                 continue
             with gzip.open(path, "rt") as fh:
-                d = build(json.load(fh), universe)
+                snap = json.load(fh)
+            if not usable(snap):
+                continue
+            d = build(snap, universe)
             if not (lo <= d["fetched_at"] <= hi):
                 continue
             row = {"at": d["fetched_at"], "assets": {}}

@@ -20,6 +20,8 @@ const VERDICT: Record<string, string> = { 'index closer': "CoinGecko's perp inde
 export default function Weekends() {
   const { data: w, error } = useData<Weekend>('weekend.json')
   const { data: chart } = useData<Chart>('weekend-chart.json')
+  const { data: assetIdx } = useData<{ slug: string }[]>('assets.json')
+  const hasPage = useMemo(() => new Set((assetIdx || []).map((x) => x.slug)), [assetIdx])
   const [asset, setAsset] = useState('spdr-s-p-500-etf-trust')
   const [wi, setWi] = useState<'0' | '1'>('1')
   const [all, setAll] = useState(false)
@@ -101,7 +103,7 @@ export default function Weekends() {
               <div className="overflow-x-auto"><table className="tbl w-full min-w-[520px]">
                 <thead><tr><th>#</th><th>Token</th><th>Issuer</th><th className="num">Token miss</th><th className="num">Index miss</th></tr></thead>
                 <tbody>{k.rows.slice(0, all ? 999 : 8).map((r, j) => (
-                  <tr key={r.mint}><td>{j + 1}</td><td><Link className="text-brand hover:underline" to={`/app/asset/${r.rwa_id}`}>{r.asset}</Link></td><td className="text-app-muted">{r.issuer.replace(' Securities', '').replace(' Finance', '')}</td>
+                  <tr key={r.mint}><td>{j + 1}</td><td>{hasPage.has(r.rwa_id) ? <Link className="text-brand hover:underline" to={`/app/asset/${r.rwa_id}`}>{r.asset}</Link> : r.asset}</td><td className="text-app-muted">{r.issuer.replace(' Securities', '').replace(' Finance', '')}</td>
                     <td className={`num tabular ${r.e_tok > 0.01 ? 'text-down' : ''}`}>{pct(r.e_tok)}</td><td className="num tabular">{pct(r.e_idx)}</td></tr>
                 ))}</tbody>
               </table></div>

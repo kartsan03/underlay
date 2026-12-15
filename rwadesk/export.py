@@ -74,6 +74,11 @@ def token_row(t, history):
     }
 
 
+def published_fills(rows):
+    """Only graded swaps are published; failed, missing or unclassified transactions stay out."""
+    return [f for f in rows if isinstance(f, dict) and f.get("status") == "graded"]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--derived", required=True)
@@ -85,9 +90,11 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
-    recheck = read_json(a.recheck) if a.recheck and os.path.exists(a.recheck) else None
-    if recheck is not None and recheck.get("mismatches"):
-        raise SystemExit("recheck reported mismatches; refusing to export")
+    if a.recheck and not os.path.exists(a.recheck):
+        raise SystemExit(f"recheck file {a.recheck} not found; refusing to export")
+    recheck = read_json(a.recheck) if a.recheck else None
+    if recheck is not None and (recheck.get("mismatches") or not recheck.get("checks")):
+        raise SystemExit("recheck reported mismatches or no checks; refusing to export")
     d = read_json(a.derived)
     panel = read_json(a.panel)
     study = {n: read_json(os.path.join(a.study, f"{n}.json")) for n in
@@ -190,7 +197,7 @@ def main(argv=None):
                {"pooled": wk["pooled"], "weekends": [{"friday": w["friday"], "monday": w["monday"], "headline": w["headline"]}
                                                      for w in wk["weekends"]]})
     fills = read_json(a.fills) if a.fills and os.path.exists(a.fills) else []
-    write_json(os.path.join(a.out, "swaps.json"), fills)
+    write_json(os.path.join(a.out, "swaps.json"), published_fills(fills))
     print(f"exported {len(tokens)} tokens, {len(asset_index)} assets, {len(times)} runs -> {a.out}")
 
 

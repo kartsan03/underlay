@@ -49,7 +49,7 @@ export default function Overview() {
     const by: Record<string, number | null> = {}
     for (const [k, v] of Object.entries(r.by_issuer)) by[ISSUER_FULL[k] || k] = v
     const v = metric === 'sell' ? (scope === 'all' ? r.median_sell_10k_pct : by[scope] ?? null)
-      : metric === 'over' ? r.sell_10k_over_1pct_n : metric === 'cap' ? r.median_cap_usd : r.scope_n
+      : metric === 'over' ? r.sell_10k_over_1pct_n + (r.no_route_10k_n ?? 0) : metric === 'cap' ? r.median_cap_usd : r.scope_n
     return { at: r.at, session: r.session, v, xStocks: by.xStocks ?? null, Backpack: by.Backpack ?? null }
   }), [series, metric, scope])
 
@@ -86,7 +86,7 @@ export default function Overview() {
         <Kpi label="Median Cost to Sell $10k" help="Half of all tokens cost more than this to sell $10,000, measured against the stock’s reference price." value={pct(meta.median_sell_10k)}
           sub={<Delta value={wk ? meta.median_sell_10k - wk.median_sell_10k_pct : null} fmt={(v) => pct(v)} />} />
         <Kpi label="Cost Over 1% to Sell $10k" help="Tokens where selling $10,000 loses more than 1% against the stock’s price, or has no route." value={meta.sell_10k_over_1pct_n}
-          sub={<Delta value={wk ? meta.sell_10k_over_1pct_n - wk.sell_10k_over_1pct_n : null} fmt={(v) => String(v)} />} />
+          sub={<Delta value={wk ? meta.sell_10k_over_1pct_n - (wk.sell_10k_over_1pct_n + (wk.no_route_10k_n ?? 0)) : null} fmt={(v) => String(v)} />} />
         <Kpi label="Median Largest Sale in 1%" help="The largest sale that costs at most 1%, found by bisecting Jupiter quotes. Half of tokens take less." value={usd(meta.median_cap, { compact: true })}
           sub={<Delta value={wk ? meta.median_cap - wk.median_cap_usd : null} goodWhenDown={false} fmt={(v) => usd(v, { compact: true })} />} />
       </div>
