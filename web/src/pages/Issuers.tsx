@@ -32,7 +32,7 @@ export default function Issuers() {
   const bp = st.issuers.find((i) => i.issuer.startsWith('Backpack')), xs = st.issuers.find((i) => i.issuer === 'xStocks')
   return (
     <div>
-      <PageHead title="Issuers" sub="Who issues the stock tokens on Solana, what it costs to leave each one, and what each issuer can do to your balance. Exit costs are medians over every hourly run from 3 to 14 December." />
+      <PageHead title="Issuers" sub="Who issues the stock tokens on Solana, what it costs to leave each one, and what each issuer can do to your balance. Exit costs are medians over every quote run (about every 2 hours) from 3 to 14 December." />
       <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
         <Kpi label="Issuers" value={meta.issuers.length} sub={<span className="text-[15px] text-app-muted">with a token in scope</span>} />
         <Kpi label="Backpack Median Sell $10k" help="Median over all Backpack token-hours from 3 to 14 December." value={pct(bp?.sell_10k_pct.median)} sub={<span className="text-[15px] text-app-muted">{bp?.tokens} tokens · {pct(bp?.share_over_1pct, 0)} over 1%</span>} />
@@ -41,7 +41,7 @@ export default function Issuers() {
       </div>
       <p className="mt-6 max-w-[860px] rounded-xl border border-brand-100 bg-brand-50/70 px-4 py-3 text-[15px] text-app-text">Backpack lists many smaller stocks with thin pools, which raises its median. For the same stock, the gap shows up at size: see the <Link to="/app/asset/spdr-s-p-500-etf-trust" className="text-brand hover:underline">S&P 500 ETF</Link> exit ladder.</p>
 
-      <Card className="mt-6" title="Median Sell $10k by Issuer" actions={<span className="text-[13px] text-app-muted">{series.meta.runs} hourly runs</span>}>
+      <Card className="mt-6" title="Median Sell $10k by Issuer" actions={<span className="text-[13px] text-app-muted">{series.meta.runs} runs, about 2 h apart</span>}>
         <div className="grid gap-6 lg:grid-cols-[1fr_200px]">
           <TimeChart rows={rows} series={[{ key: 'xStocks', label: 'xStocks', color: issuerColor('xStocks') }, { key: 'Backpack', label: 'Backpack', color: issuerColor('Backpack') }]} fmt={(v) => pct(v, 1)} height={300} />
           <Legend items={[{ label: 'xStocks', color: issuerColor('xStocks') }, { label: 'Backpack', color: issuerColor('Backpack') }]} />

@@ -32,7 +32,7 @@ export default function Method() {
       <PageHead title="Method & Audit" sub="Where every number on Underlay comes from, and how you can check it yourself. The engine is open source, uses only the Python standard library and needs one CoinGecko API key." />
       <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
         <Kpi label="Values Rechecked" help="python3 -m rwadesk.recheck recomputes every published value from the raw snapshot with separate code." value={meta.recheck ? int(meta.recheck.checks) : '—'} sub={<span className="text-[15px] text-app-muted">{meta.recheck ? `${meta.recheck.mismatches} mismatches` : 'run it from GitHub'}</span>} />
-        <Kpi label="Hourly Runs" value={meta.runs} sub={<span className="text-[15px] text-app-muted">3 to 14 December</span>} />
+        <Kpi label="Quote Runs" value={meta.runs} sub={<span className="text-[15px] text-app-muted">About every 2 hours, 3 to 14 December</span>} />
         <Kpi label="Latest Run" value={<span className="text-[24px]">{utc(meta.as_of)}</span>} sub={<span className="text-[15px] text-app-muted">US market {meta.session.state}</span>} />
         <Kpi label="Median Stock Price Age" value={`${meta.median_ref_age_min} min`} sub={<span className="text-[15px] text-app-muted">across {meta.scope_n} tokens</span>} />
       </div>

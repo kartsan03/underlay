@@ -117,7 +117,7 @@ export default function Overview() {
           <div className="lg:pt-2">
             <Legend items={grouped ? ser.map((s) => ({ label: s.label, color: s.color })) : [{ label: ser[0].label, color: '#3b82f6' }]} />
             <div className="mt-4 flex items-center gap-2 text-[13px] text-app-muted"><span className="inline-block h-3 w-5 rounded-sm bg-[#e8f0fd]" />US market open</div>
-            <p className="mt-4 text-[13px] leading-snug text-app-muted">{series.meta.runs} hourly runs, 3–14 Dec. Weekends and nights included.</p>
+            <p className="mt-4 text-[13px] leading-snug text-app-muted">{series.meta.runs} runs about 2 hours apart, 3–14 Dec. Weekends and nights included.</p>
           </div>
         </div>
       </Card>

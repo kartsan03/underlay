@@ -140,7 +140,7 @@ function Picker({ twins }: { twins: ReturnType<typeof twinPairs> }) {
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-ink/50">
-        <span>Median of {t.p.runs} hourly Jupiter quotes, 3–14 Dec, against the stock's own market price.</span>
+        <span>Median of {t.p.runs} Jupiter quote runs, about every 2 hours, 3–14 Dec, against the stock's own market price.</span>
         <Link to={`/app/asset/${t.p.slug}`} className="text-[14px] text-ink hover:underline">Open {shortName(t.p.asset)} <Arrow /></Link>
       </div>
     </div>
@@ -276,7 +276,7 @@ export default function Landing() {
         <div className="grid grid-cols-2 border-y border-black/10 md:grid-cols-5">
           {[
             [meta ? String(meta.scope_n) : '—', 'Stock, ETF and gold tokens measured'],
-            [meta ? String(meta.runs) : '—', 'Hourly runs, 3 to 14 December'],
+            [meta ? String(meta.runs) : '—', 'Quote runs, about every 2 h, 3 to 14 December'],
             [meta ? String(meta.sell_10k_over_1pct_n) : '—', `Cost more than 1% to sell $10,000 (${meta ? utc(meta.as_of, false) : ''})`],
             [wk ? `${wk.pooled.N_over_1pct}` : '—', `Of ${wk?.pooled.M ?? '—'} weekend prices off Monday's open by over 1%`],
             [hero ? `${hero.ratio.toFixed(1)}×` : '—', 'Exit-cost gap between the two S&P 500 ETF tokens at $100k'],
