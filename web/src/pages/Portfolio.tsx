@@ -48,7 +48,7 @@ export default function Portfolio() {
         <div className="mt-8 flex flex-wrap items-center gap-3 rounded-xl border border-app-line bg-white p-4">
           <button onClick={w.openPicker} className="rounded-lg bg-[#131e2e] px-4 py-2.5 text-[14px] text-white hover:bg-black">Connect wallet</button>
           <span className="text-[14px] text-app-muted">or paste any address</span>
-          <input value={addr} onChange={(e) => setAddr(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && look()} placeholder="Solana address" className="min-w-0 flex-1 rounded-lg border border-app-line px-3 py-2.5 font-mono text-[13px] outline-none focus:border-brand" />
+          <input value={addr} onChange={(e) => setAddr(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && look()} placeholder="Paste a Solana wallet address" className="min-w-0 grow basis-full sm:basis-0 rounded-lg border border-app-line px-3 py-2.5 font-mono text-[13px] outline-none focus:border-brand" />
           <button onClick={look} disabled={busy || !addr.trim()} className="rounded-lg border border-[#131e2e]/70 px-4 py-2.5 text-[14px] disabled:opacity-40">{busy ? 'Loading…' : 'Look up'}</button>
           {err && <div className="w-full text-[13px] text-down">{err}</div>}
         </div>

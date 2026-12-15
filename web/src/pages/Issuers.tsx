@@ -50,7 +50,7 @@ export default function Issuers() {
 
       <Card className="mt-6" title="Issuer League Table" pad={false}>
         <div className="overflow-x-auto"><table className="tbl mt-3 w-full min-w-[760px]">
-          <thead><tr><th>#</th><th>Issuer</th><th className="num">Tokens</th><th className="num">12-day median sell $10k</th><th className="num">Middle half</th><th className="num">Hours over 1%</th><th className="num">Latest median</th></tr></thead>
+          <thead><tr><th>#</th><th>Issuer</th><th className="num">Tokens</th><th className="num">12-day median sell $10k</th><th className="num">Middle half</th><th className="num">Quotes over 1%</th><th className="num">Latest median</th></tr></thead>
           <tbody>{st.issuers.map((i, k) => {
             const now = meta.issuers.find((x) => x.issuer === sh(i.issuer))
             return (

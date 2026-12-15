@@ -112,8 +112,8 @@ export default function Asset() {
             </div>
           </div>
           <div className="w-full max-w-[260px] rounded-xl border border-app-line bg-white p-4 text-center">
-            <a href="#swap" className="block rounded-lg bg-[#131e2e] py-2.5 text-[14px] text-white hover:bg-black">Swap {bigCap ? bigCap.symbol : ''}</a>
-            <p className="mt-2 text-[12px] leading-snug text-app-muted">Buy the token with the deepest exit, or switch from another one, in your own wallet.</p>
+            <a href="#swap" className="block rounded-lg bg-[#131e2e] py-2.5 text-[14px] text-white hover:bg-black">Open swap card</a>
+            <p className="mt-2 text-[12px] leading-snug text-app-muted">{bigCap ? `${bigCap.symbol} takes the largest sale within 1%. ` : ''}Compare costs at your size below, then buy or switch in your own wallet.</p>
           </div>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-6 pb-6 md:grid-cols-5">

@@ -140,7 +140,7 @@ function Picker({ twins }: { twins: ReturnType<typeof twinPairs> }) {
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-ink/50">
-        <span>Median of {t.p.runs} Jupiter quote runs, about every 2 hours, 3–14 Dec, against the stock's own market price.</span>
+        <span>Median of {t.p.runs} Jupiter quote runs, about every 2 hours, 3–14 Dec, against CoinGecko's perp index for the stock.</span>
         <Link to={`/app/asset/${t.p.slug}`} className="text-[14px] text-ink hover:underline">Open {shortName(t.p.asset)} <Arrow /></Link>
       </div>
     </div>
@@ -223,7 +223,7 @@ export default function Landing() {
           </motion.div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { icon: 'M3 17l5-5 4 4 8-9M15 7h5v5', t: 'Exit cost at real sizes', p: 'Jupiter quotes from $1,000 to $1,000,000, priced against the stock’s own market, every hour for 12 days.', to: `/app/asset/${HERO_SLUG}`, l: 'See the S&P 500 ladder' },
+              { icon: 'M3 17l5-5 4 4 8-9M15 7h5v5', t: 'Exit cost at real sizes', p: 'Jupiter quotes from $1,000 to $1,000,000, priced against CoinGecko’s perp index for the stock, about every 2 hours from 3 to 14 December.', to: `/app/asset/${HERO_SLUG}`, l: 'See the S&P 500 ladder' },
               { icon: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z', t: 'What the issuer can do', p: moveN ? `${moveN} of ${toks?.tokens.length} tokens let the issuer move tokens out of your account. Read from each mint on Solana.` : 'Freeze, pause and move powers, read from each token’s mint account on Solana.', to: '/app/issuers', l: 'See issuer powers' },
               { icon: 'M4 6h16M4 12h10M4 18h7M17 15l3 3-3 3', t: 'Weekends', p: 'What tokens do while Wall Street is closed, tested against a plan written down before the data existed.', to: '/app/weekends', l: 'See both weekends' },
               { icon: 'M5 12l4 4 10-10', t: 'Check every number', p: meta?.recheck ? `${meta.recheck.checks.toLocaleString('en-US')} published values recomputed from the raw data, ${meta.recheck.mismatches} mismatches.` : 'Every published value is recomputed from the raw snapshot by an independent checker.', to: '/app/method', l: 'Read the method' },
@@ -263,7 +263,7 @@ export default function Landing() {
               <Link to="/app/swaps" className="group relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-[6px] bg-[#dcefe6] p-7">
                 <svg className="absolute -right-6 -top-6 opacity-70" width="260" height="200" viewBox="0 0 260 200" aria-hidden="true"><rect x="60" y="40" width="160" height="44" rx="10" fill="none" stroke="#b5dcc8" strokeWidth="2" /><rect x="40" y="100" width="160" height="44" rx="10" fill="#c6e6d5" /></svg>
                 <div className="text-[19px] text-ink">Switch to the cheaper token.</div>
-                <p className="mt-2 text-[15px] text-ink/60">Connect your own wallet, compare both tokens of a stock and swap through Jupiter. Swaps made through this site get a public receipt: quoted vs filled, cost vs the stock's price.</p>
+                <p className="mt-2 text-[15px] text-ink/60">Connect your own wallet, compare both tokens of a stock and swap through Jupiter. Swaps made through this site get a public receipt: the confirmed fill and its cost against the stock's price.</p>
                 <div className="mt-6 text-[14px] text-ink group-hover:underline">See real swaps <Arrow /></div>
               </Link>
             </motion.div>
@@ -277,7 +277,7 @@ export default function Landing() {
           {[
             [meta ? String(meta.scope_n) : '—', 'Stock, ETF and gold tokens measured'],
             [meta ? String(meta.runs) : '—', 'Quote runs, about every 2 h, 3 to 14 December'],
-            [meta ? String(meta.sell_10k_over_1pct_n) : '—', `Cost more than 1% to sell $10,000 (${meta ? utc(meta.as_of, false) : ''})`],
+            [meta ? String(meta.sell_10k_over_1pct_n) : '—', `Cost over 1% to sell $10,000, or no route (${meta ? utc(meta.as_of, false) : ''})`],
             [wk ? `${wk.pooled.N_over_1pct}` : '—', `Of ${wk?.pooled.M ?? '—'} weekend prices off Monday's open by over 1%`],
             [hero ? `${hero.ratio.toFixed(1)}×` : '—', 'Exit-cost gap between the two S&P 500 ETF tokens at $100k'],
           ].map(([v, l], i) => (
@@ -326,7 +326,7 @@ export default function Landing() {
           <a href={SITE.github} className="group flex min-h-[260px] flex-col rounded-[4px] border border-black/10 bg-paper p-7">
             <Eyebrow>For builders</Eyebrow>
             <div className="mt-3 text-[20px]">Rerun every number.</div>
-            <p className="mt-3 text-[15px] text-ink/60">Open source. Python standard library only, one CoinGecko key, and a checker that recomputes each published value from raw data.</p>
+            <p className="mt-3 text-[15px] text-ink/60">Open source. Python standard library only, one CoinGecko key, and a separate checker that recomputes each run’s published values from its raw snapshot.</p>
             <span className="mt-auto self-start rounded-full border border-ink/30 px-5 py-2 text-[14px] text-ink">View on GitHub <Arrow /></span>
           </a>
         </div>

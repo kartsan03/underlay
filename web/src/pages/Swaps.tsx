@@ -107,7 +107,7 @@ function LiveFeed({ graded }: { graded: Set<string> }) {
   const older = () => { if (feed?.next) { setStack([...stack, cur]); setCur(feed.next); setFeed(null) } }
   const newer = () => { if (stack.length) { setCur(stack[stack.length - 1]); setStack(stack.slice(0, -1)); setFeed(null) } }
   return (
-    <Card className="mt-6" title="Every Swap Through the Site" pad={false} actions={
+    <Card className="mt-6" title="Swaps Through the Site, Read from Solana" pad={false} actions={
       <div className="flex items-center gap-2"><span className="mr-1 text-[13px] text-app-muted">Page {stack.length + 1}</span>
         <button className={btn} onClick={newer} disabled={!stack.length}>Newer</button>
         <button className={btn} onClick={older} disabled={!feed?.next}>Older</button></div>}>
@@ -147,7 +147,7 @@ export default function Swaps() {
   }
   return (
     <div>
-      <PageHead title="Real Swaps" sub="Swaps made through Underlay’s own swap card on Solana mainnet, each graded against the stock price. Open one to replay it: the quote, the checks before signing, the signature, and the price after." />
+      <PageHead title="Real Swaps" sub="Swaps made through Underlay’s own swap card on Solana mainnet, each graded against the stock price. The three scripted swaps keep their recorded quote, pre-sign simulation and signature. The hand-signed Phantom buy ran its quote and simulation in the signer’s browser, so its receipt starts at the confirmed fill. Every receipt prices the fill and records later price checks aimed at 1, 5 and 30 minutes." />
       <Card className="mt-8" title="Graded Swaps" pad={false}>
         {data.length === 0 ? <p className="px-6 py-12 text-center text-app-muted">The first mainnet swaps are being made through the site today. Receipts appear here once graded.</p> : (
           <div className="overflow-x-auto"><table className="tbl mt-3 w-full min-w-[860px]">

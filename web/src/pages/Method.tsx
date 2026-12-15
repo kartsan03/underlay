@@ -31,7 +31,7 @@ export default function Method() {
     <div>
       <PageHead title="Method & Audit" sub="Where every number on Underlay comes from, and how you can check it yourself. The engine is open source, uses only the Python standard library and needs one CoinGecko API key." />
       <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
-        <Kpi label="Values Rechecked" help="python3 -m rwadesk.recheck recomputes every published value from the raw snapshot with separate code." value={meta.recheck ? int(meta.recheck.checks) : '—'} sub={<span className="text-[15px] text-app-muted">{meta.recheck ? `${meta.recheck.mismatches} mismatches` : 'run it from GitHub'}</span>} />
+        <Kpi label="Values Rechecked" help="A separately written checker, run by every collection, recomputes the latest run’s published values from its raw snapshot." value={meta.recheck ? int(meta.recheck.checks) : '—'} sub={<span className="text-[15px] text-app-muted">{meta.recheck ? `${meta.recheck.mismatches} mismatches` : 'run it from GitHub'}</span>} />
         <Kpi label="Quote Runs" value={meta.runs} sub={<span className="text-[15px] text-app-muted">About every 2 hours, 3 to 14 December</span>} />
         <Kpi label="Latest Run" value={<span className="text-[24px]">{utc(meta.as_of)}</span>} sub={<span className="text-[15px] text-app-muted">US market {meta.session.state}</span>} />
         <Kpi label="Median Stock Price Age" value={`${meta.median_ref_age_min} min`} sub={<span className="text-[15px] text-app-muted">across {meta.scope_n} tokens</span>} />
@@ -57,13 +57,14 @@ export default function Method() {
               {tok && <button onClick={() => csv(tok.tokens)} className="rounded-md border border-[#131e2e]/70 px-3 py-1.5 text-[13px] hover:bg-app-bg">↓ Tokens CSV</button>}
               {['meta', 'series', 'pairs', 'issuers', 'weekend'].map((f) => <a key={f} href={`/data/${f}.json`} download className="rounded-md border border-[#131e2e]/70 px-3 py-1.5 text-[13px] hover:bg-app-bg">↓ {f}.json</a>)}
             </div>
-            <p className="mt-3 text-[13px] text-app-muted">Derived values only. Costs are fractions: 0.0156 means 1.56%.</p>
+            <p className="mt-3 text-[13px] text-app-muted">Published results, not the raw snapshot. Costs are fractions: 0.0156 means 1.56%.</p>
           </div>
           <div className="min-w-0">
-            <div className="text-[15px]">Rerun</div>
+            <div className="text-[15px]">Collect and check a fresh snapshot</div>
             <pre className="mt-3 overflow-x-auto rounded-lg bg-[#0b1220] p-4 text-[13px] leading-relaxed text-[#dbe4f3]">{`git clone ${SITE.github}
-python3 -m rwadesk.run --out out/      # needs COINGECKO_API_KEY
-python3 -m rwadesk.recheck out/        # recompute every value`}</pre>
+cd underlay
+python3 -m rwadesk.run --out out/   # needs COINGECKO_API_KEY
+cat out/recheck.json                # the checker's result for this run`}</pre>
           </div>
         </div>
       </Card>
