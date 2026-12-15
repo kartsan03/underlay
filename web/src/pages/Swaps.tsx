@@ -10,9 +10,11 @@ const SIDE: Record<string, string> = { buy: 'Buy', sell: 'Sell', switch: 'Switch
 const sol = (s: string) => `https://solscan.io/tx/${s}`
 
 function what(f: Fill) {
-  if (f.side === 'switch') return `${f.symbol} → ${f.to_symbol}`
-  if (f.side === 'sell') return `${f.symbol} → USDC`
-  if (f.side === 'buy') return `USDC → ${f.symbol}`
+  const d = (x?: string, iss?: string) => (x ? (iss === 'xStocks' && /x$/i.test(x) ? x.slice(0, -1).toUpperCase() + 'x' : x.toUpperCase()) : '—')
+  const g = f as any
+  if (f.side === 'switch') return `${d(f.symbol, f.issuer)} → ${d(f.to_symbol, g.to_issuer)}`
+  if (f.side === 'sell') return `${d(f.symbol, f.issuer)} → USDC`
+  if (f.side === 'buy') return `USDC → ${d(f.symbol, f.issuer)}`
   return f.label || f.symbol || '—'
 }
 
@@ -46,7 +48,7 @@ function Receipt({ f }: { f: Fill }) {
           {!f.replay?.length && <p className="text-app-muted">No recorded quote for this swap.</p>}
         </Card>
         <Card title="After the Swap">
-          {marks.length ? marks.map((m) => <Row key={m.minutes} k={`+${m.minutes} min`} v={<span className="tabular">{pct(m.cost_vs_reference_pct)} vs stock price then</span>} />) : <p className="text-app-muted">Price checks at +1, +5 and +30 minutes appear here once taken.</p>}
+          {marks.length ? marks.map((m) => <Row key={m.minutes} k={`+${m.minutes} min`} v={<span className="tabular">{m.cost_vs_reference_pct != null ? `${pct(m.cost_vs_reference_pct)} vs stock price then` : `stock price ${price(m.reference_price)}`}<span className="ml-2 text-app-muted">checked {utc(m.observed_at)}</span></span>} />) : <p className="text-app-muted">Price checks at +1, +5 and +30 minutes appear here once taken.</p>}
           <div className="mt-4 text-[15px]">Balances</div>
           {Object.entries(f.balances || {}).map(([m, b]: [string, any]) => <Row key={m} k={shortAddr(m)} v={<span className="tabular">{b.before_ui ?? b.before_raw} → {b.after_ui ?? b.after_raw}</span>} />)}
         </Card>
