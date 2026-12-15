@@ -1,0 +1,4603 @@
+{
+  "prereg": "docs/weekend/prereg-2026-12-05.md",
+  "friday": "2026-12-04",
+  "monday": "2026-12-07",
+  "windows": {
+    "fri_close": [
+      "2026-12-04T20:30:00Z",
+      "2026-12-04T20:55:59Z"
+    ],
+    "pre_open": [
+      "2026-12-07T14:00:00Z",
+      "2026-12-07T14:25:59Z"
+    ],
+    "open": [
+      "2026-12-07T14:50:00Z",
+      "2026-12-07T15:20:59Z"
+    ],
+    "robust": [
+      "2026-12-07T15:21:00Z",
+      "2026-12-07T15:35:59Z"
+    ]
+  },
+  "samples": {
+    "fri_close": 6,
+    "pre_open": 6,
+    "open": 7,
+    "robust": 3
+  },
+  "headline": {
+    "M": 68,
+    "N_over_1pct": 33,
+    "e_tok": {
+      "median": 0.009590451884900819,
+      "p25": 0.005336197317882541,
+      "p75": 0.01937122976171418,
+      "n": 68
+    },
+    "e_idx_tokens": {
+      "median": 0.00863146369642026,
+      "p25": 0.003688517834839089,
+      "p75": 0.015862387476536066,
+      "n": 68
+    },
+    "e_idx_assets": {
+      "median": 0.008588701265779708,
+      "p25": 0.004418375918149142,
+      "p75": 0.016891274322058142,
+      "n": 70
+    },
+    "K_token_closer": 27,
+    "usd_off_on_10k_median": 95.90451884900818,
+    "last_trade": {
+      "M": 68,
+      "N_over_1pct": 32,
+      "e_last": {
+        "median": 0.009688739067732544,
+        "p25": 0.003006335824128681,
+        "p75": 0.02011203471664219,
+        "n": 68
+      },
+      "K_token_closer": 32
+    },
+    "weekend_move_abs": {
+      "median": 0.018201912515466656,
+      "p25": 0.007547892292620456,
+      "p75": 0.04808237467573595,
+      "n": 70
+    },
+    "offset_adjusted": {
+      "M": 67,
+      "N_over_1pct": 33,
+      "e_adj": {
+        "median": 0.009985762924803132,
+        "p25": 0.002577471165453704,
+        "p75": 0.017425099972951608,
+        "n": 67
+      },
+      "K_token_closer": 29
+    },
+    "verdict": "no difference",
+    "robustness_open_15_21_to_15_35": {
+      "M": 67,
+      "e_tok_median": 0.011980082087600152,
+      "e_idx_median": 0.008455902257160641,
+      "K_token_closer": 29,
+      "median_shift_of_open_price": -0.0005160778909845121
+    }
+  },
+  "rows": [
+    {
+      "mint": "BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp",
+      "symbol": "baba",
+      "issuer": "Backpack Securities",
+      "rwa_id": "alibaba",
+      "asset": "Alibaba - ADR",
+      "d_tok": -0.016169965980179946,
+      "d_idx": -0.013681849226361065,
+      "e_tok": 0.016169965980179946,
+      "e_idx": 0.013681849226361065,
+      "e_last": 0.020064827216045744,
+      "e_adj": 0.01289489686239842,
+      "open_offset": -0.0033178524833591405,
+      "weekend_move": 0.02440309719044431,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+      "symbol": "amzn",
+      "issuer": "Backpack Securities",
+      "rwa_id": "amazon",
+      "asset": "Amazon",
+      "d_tok": -0.0011366754762983655,
+      "d_idx": -0.00244248900488242,
+      "e_tok": 0.0011366754762983655,
+      "e_idx": 0.00244248900488242,
+      "e_last": 0.0005877800060125615,
+      "e_adj": 0.0025359296004743292,
+      "open_offset": -0.003663315167403869,
+      "weekend_move": 0.006850544519395152,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+      "symbol": "amznx",
+      "issuer": "xStocks",
+      "rwa_id": "amazon",
+      "asset": "Amazon",
+      "d_tok": -0.001843039601429397,
+      "d_idx": -0.00244248900488242,
+      "e_tok": 0.001843039601429397,
+      "e_idx": 0.00244248900488242,
+      "e_last": 0.0005395371817989991,
+      "e_adj": 0.0025354545545173135,
+      "open_offset": -0.004367420759091578,
+      "weekend_move": 0.006850544519395152,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc",
+      "symbol": "amc",
+      "issuer": "Backpack Securities",
+      "rwa_id": "amc-entertainment",
+      "asset": "AMC Entertainment",
+      "d_tok": -0.005395537887596613,
+      "d_idx": -0.0037185217330251152,
+      "e_tok": 0.005395537887596613,
+      "e_idx": 0.0037185217330251152,
+      "e_last": 0.0006479868736475325,
+      "e_adj": 0.0024437534507626424,
+      "open_offset": -0.0029590155412737573,
+      "weekend_move": 0.018328896110730408,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES",
+      "symbol": "amd",
+      "issuer": "Backpack Securities",
+      "rwa_id": "amd",
+      "asset": "Advanced Micro Devices",
+      "d_tok": 0.0027082507410971512,
+      "d_idx": 0.0014227420998149665,
+      "e_tok": 0.0027082507410971512,
+      "e_idx": 0.0014227420998149665,
+      "e_last": 0.0038239254840093384,
+      "e_adj": 0.008214477021866395,
+      "open_offset": -0.005461364031424942,
+      "weekend_move": -0.060619885093445625,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+      "symbol": "amdx",
+      "issuer": "xStocks",
+      "rwa_id": "amd",
+      "asset": "Advanced Micro Devices",
+      "d_tok": 0.0831137958094641,
+      "d_idx": 0.0014227420998149665,
+      "e_tok": 0.0831137958094641,
+      "e_idx": 0.0014227420998149665,
+      "e_last": 0.008506127649025697,
+      "e_adj": 0.009566279436315384,
+      "open_offset": 0.07285060710844432,
+      "weekend_move": -0.060619885093445625,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+      "symbol": "antx",
+      "issuer": "xStocks",
+      "rwa_id": "anthropic",
+      "asset": "Anthropic",
+      "d_tok": 0.0062276218175543185,
+      "d_idx": 0.005239821327897909,
+      "e_tok": 0.0062276218175543185,
+      "e_idx": 0.005239821327897909,
+      "e_last": 0.003982152062275146,
+      "e_adj": 0.002901689323252965,
+      "open_offset": 0.0033163095941594056,
+      "weekend_move": -0.02763682795047273,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+      "symbol": "aaplx",
+      "issuer": "xStocks",
+      "rwa_id": "apple",
+      "asset": "Apple",
+      "d_tok": -0.008717661624036421,
+      "d_idx": -0.0074798208836028834,
+      "e_tok": 0.008717661624036421,
+      "e_idx": 0.0074798208836028834,
+      "e_last": 0.008929591561140593,
+      "e_adj": 0.006181460030670882,
+      "open_offset": -0.002551976534311662,
+      "weekend_move": 0.015214756967820042,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
+      "symbol": "brk.bx",
+      "issuer": "xStocks",
+      "rwa_id": "berkshire-hathaway",
+      "asset": "Berkshire Hathaway",
+      "d_tok": 0.000306225894321388,
+      "d_idx": 0.0008452299877412806,
+      "e_tok": 0.000306225894321388,
+      "e_idx": 0.0008452299877412806,
+      "e_last": 0.0005498922076078161,
+      "e_adj": 0.0020810419628172205,
+      "open_offset": -0.001771130272078092,
+      "weekend_move": 0.004630659774468082,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "BBosJLw8ZzoATiEyywiifx7AgmrD2Cm3XjFWbhbRhChy",
+      "symbol": "bb",
+      "issuer": "Backpack Securities",
+      "rwa_id": "blackberry",
+      "asset": "BlackBerry",
+      "d_tok": -0.007106021938754203,
+      "d_idx": -0.00901113849171753,
+      "e_tok": 0.007106021938754203,
+      "e_idx": 0.00901113849171753,
+      "e_last": 0.011861585398888264,
+      "e_adj": 0.011907465108154325,
+      "open_offset": 0.004859305176235951,
+      "weekend_move": -0.008828338305189365,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "BArimz1PcKZr8PcPh3tcZ2dg4S7FJLk3cw6R5F8GsHKg",
+      "symbol": "ba",
+      "issuer": "Backpack Securities",
+      "rwa_id": "boeing",
+      "asset": "Boeing",
+      "d_tok": 0.027221288533703314,
+      "d_idx": 0.016641309759363843,
+      "e_tok": 0.027221288533703314,
+      "e_idx": 0.016641309759363843,
+      "e_last": 0.02025365721843153,
+      "e_adj": 0.019901960804622476,
+      "open_offset": 0.007176501281854875,
+      "weekend_move": -0.0289604414259782,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "AVGoo4BQGsEfAmu4HU2deZTaTmLoqB3q3EzKXqAANGYD",
+      "symbol": "avgo",
+      "issuer": "Backpack Securities",
+      "rwa_id": "broadcom",
+      "asset": "Broadcom",
+      "d_tok": 0.009490468671029761,
+      "d_idx": 0.004364894373045214,
+      "e_tok": 0.009490468671029761,
+      "e_idx": 0.004364894373045214,
+      "e_last": 0.00040861510731682316,
+      "e_adj": 0.011336015017087364,
+      "open_offset": -0.0018248597089923768,
+      "weekend_move": -0.02654068909190488,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+      "symbol": "avgox",
+      "issuer": "xStocks",
+      "rwa_id": "broadcom",
+      "asset": "Broadcom",
+      "d_tok": 0.01030872834277452,
+      "d_idx": 0.004364894373045214,
+      "e_tok": 0.01030872834277452,
+      "e_idx": 0.004364894373045214,
+      "e_last": 0.0001210009046739291,
+      "e_adj": 0.01355771204256917,
+      "open_offset": -0.0032055241267388568,
+      "weekend_move": -0.02654068909190488,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+      "symbol": "crclx",
+      "issuer": "xStocks",
+      "rwa_id": "circle-internet-group",
+      "asset": "Circle Internet Group",
+      "d_tok": -0.03973403296236655,
+      "d_idx": -0.04062458483092435,
+      "e_tok": 0.03973403296236655,
+      "e_idx": 0.04062458483092435,
+      "e_last": 0.03979210447227455,
+      "e_adj": 0.03664428300283318,
+      "open_offset": -0.0032072783760127566,
+      "weekend_move": 0.04155687132043728,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ",
+      "symbol": "kox",
+      "issuer": "xStocks",
+      "rwa_id": "coca-cola",
+      "asset": "Coca-Cola",
+      "d_tok": -0.0012311565210487707,
+      "d_idx": 0.0015231392371191088,
+      "e_tok": 0.0012311565210487707,
+      "e_idx": 0.0015231392371191088,
+      "e_last": 0.0025985035387123823,
+      "e_adj": 0.0004411055323096935,
+      "open_offset": -0.0016715247345506223,
+      "weekend_move": 0.010926002161404158,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+      "symbol": "coinx",
+      "issuer": "xStocks",
+      "rwa_id": "coinbase",
+      "asset": "Coinbase",
+      "d_tok": -0.03507029508823323,
+      "d_idx": -0.03514140471572158,
+      "e_tok": 0.03507029508823323,
+      "e_idx": 0.03514140471572158,
+      "e_last": 0.03445113638527331,
+      "e_adj": 0.042875768396748004,
+      "open_offset": 0.00815513080829644,
+      "weekend_move": 0.028170628375087103,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "CYPHuMmCL1GxJWa2tsPhLKykC7GrHJTCHwbXD4g5uawK",
+      "symbol": "cyph",
+      "issuer": "Backpack Securities",
+      "rwa_id": "cypherpunk-technologies",
+      "asset": "Cypherpunk Technologies",
+      "d_tok": 0.12305212952330113,
+      "d_idx": 0.12692644162612976,
+      "e_tok": 0.12305212952330113,
+      "e_idx": 0.12692644162612976,
+      "e_last": 0.11619192969804226,
+      "e_adj": 0.1300586408295581,
+      "open_offset": -0.006200130730484532,
+      "weekend_move": -0.1987632431423645,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "DKNGQFNGQmoBdXSRGKJ8tTu7uPDasw5JDcfMmWniNfow",
+      "symbol": "dkng",
+      "issuer": "Backpack Securities",
+      "rwa_id": "draftkings",
+      "asset": "DraftKings",
+      "d_tok": -0.01586736129861943,
+      "d_idx": -0.01291270285394519,
+      "e_tok": 0.01586736129861943,
+      "e_idx": 0.01291270285394519,
+      "e_last": 0.0271399350027981,
+      "e_adj": 0.017446313247995837,
+      "open_offset": 0.001606987964796025,
+      "weekend_move": 0.013386378953292422,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+      "symbol": "lly",
+      "issuer": "Backpack Securities",
+      "rwa_id": "eli-lilly",
+      "asset": "Eli Lilly",
+      "d_tok": 0.01863784023125281,
+      "d_idx": 0.015243357066897723,
+      "e_tok": 0.01863784023125281,
+      "e_idx": 0.015243357066897723,
+      "e_last": 0.01538918198758843,
+      "e_adj": 0.0143020699078944,
+      "open_offset": 0.004274634206111683,
+      "weekend_move": -0.0026855070066551523,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsaHND8sHyfMfsWPj6kSdd5VwvCayZvjYgKmmcNL5qh",
+      "symbol": "xomx",
+      "issuer": "xStocks",
+      "rwa_id": "exxon-mobil",
+      "asset": "Exxon Mobil",
+      "d_tok": -0.001805589930439444,
+      "d_idx": -0.0034065861829229993,
+      "e_tok": 0.001805589930439444,
+      "e_idx": 0.0034065861829229993,
+      "e_last": 0.00274303589572944,
+      "e_adj": 0.003546549554320988,
+      "open_offset": 0.0017471559992118801,
+      "weekend_move": 0.01199101613151754,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "FLYRq3en8r2Z69gN3KyAnDrvnitEJNkwPYY7favinHeD",
+      "symbol": "fly",
+      "issuer": "Backpack Securities",
+      "rwa_id": "firefly-aerospace",
+      "asset": "Firefly Aerospace",
+      "d_tok": 0.08307898540290282,
+      "d_idx": -0.005866085947601074,
+      "e_tok": 0.08307898540290282,
+      "e_idx": 0.005866085947601074,
+      "e_last": 0.0019853394193622975,
+      "e_adj": null,
+      "open_offset": null,
+      "weekend_move": -0.0032869979436201957,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "FWDtiB5fXHdVAewPqvHPL2dh4aBC1C6GacQbePoQXKjz",
+      "symbol": "fwdi",
+      "issuer": "Backpack Securities",
+      "rwa_id": "forward-industries",
+      "asset": "Forward Industries",
+      "d_tok": 0.06288078972299571,
+      "d_idx": 0.06013396283564543,
+      "e_tok": 0.06288078972299571,
+      "e_idx": 0.06013396283564543,
+      "e_last": 0.057109597436115545,
+      "e_adj": 0.06466313570527094,
+      "open_offset": -0.0016740938260197402,
+      "weekend_move": -0.07532231783716437,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc",
+      "symbol": "gmex",
+      "issuer": "xStocks",
+      "rwa_id": "gamestop",
+      "asset": "GameStop",
+      "d_tok": -0.017408969133980046,
+      "d_idx": -0.014901960784313717,
+      "e_tok": 0.017408969133980046,
+      "e_idx": 0.014901960784313717,
+      "e_last": 0.021117994083303282,
+      "e_adj": 0.015502182867418446,
+      "open_offset": -0.0019368110658845583,
+      "weekend_move": 0.010143707829183946,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "GPRR2u6NS5yBQHWGauoJ9HXgjrTH8dDsrBfTV5zAYvDH",
+      "symbol": "gpro",
+      "issuer": "Backpack Securities",
+      "rwa_id": "gopro",
+      "asset": "GoPro",
+      "d_tok": 0.03879659602894314,
+      "d_idx": 0.040359674877420204,
+      "e_tok": 0.03879659602894314,
+      "e_idx": 0.040359674877420204,
+      "e_last": 0.04846375104761891,
+      "e_adj": 0.030698166284428563,
+      "open_offset": 0.007857227275089529,
+      "weekend_move": -0.05512255721847081,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx",
+      "symbol": "hims",
+      "issuer": "Backpack Securities",
+      "rwa_id": "hims-hers-health",
+      "asset": "Hims & Hers Health",
+      "d_tok": 0.01709946652604666,
+      "d_idx": 0.015981134170867106,
+      "e_tok": 0.01709946652604666,
+      "e_idx": 0.015981134170867106,
+      "e_last": 0.016885963798042525,
+      "e_adj": 0.025106986712096546,
+      "open_offset": -0.007811399483026615,
+      "weekend_move": -0.022508830210673514,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+      "symbol": "intcx",
+      "issuer": "xStocks",
+      "rwa_id": "intel",
+      "asset": "Intel",
+      "d_tok": 0.013878237401901528,
+      "d_idx": 0.012142051164049983,
+      "e_tok": 0.013878237401901528,
+      "e_idx": 0.012142051164049983,
+      "e_last": 0.014760621932864204,
+      "e_adj": 0.01661204471779687,
+      "open_offset": -0.00268913528036574,
+      "weekend_move": -0.05916850826487974,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "iNTCy1qTsUEZQe3DSocLz1ZXXai34Gdw8THQh5rxFaF",
+      "symbol": "intc",
+      "issuer": "Backpack Securities",
+      "rwa_id": "intel",
+      "asset": "Intel",
+      "d_tok": 0.013909882949725505,
+      "d_idx": 0.012142051164049983,
+      "e_tok": 0.013909882949725505,
+      "e_idx": 0.012142051164049983,
+      "e_last": 0.01287974810323056,
+      "e_adj": 0.016845416456831686,
+      "open_offset": -0.0028869024333462168,
+      "weekend_move": -0.05916850826487974,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9",
+      "symbol": "qqq",
+      "issuer": "Backpack Securities",
+      "rwa_id": "invesco-qqq-etf",
+      "asset": "Invesco QQQ ETF",
+      "d_tok": 0.0023554831386487507,
+      "d_idx": 0.0018246926579514877,
+      "e_tok": 0.0023554831386487507,
+      "e_idx": 0.0018246926579514877,
+      "e_last": 0.0054751437267241965,
+      "e_adj": 0.002619012730433079,
+      "open_offset": -0.00026284120731612237,
+      "weekend_move": -0.013295640240080231,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+      "symbol": "qqqx",
+      "issuer": "xStocks",
+      "rwa_id": "invesco-qqq-etf",
+      "asset": "Invesco QQQ ETF",
+      "d_tok": 0.0011970550780351363,
+      "d_idx": 0.0018246926579514877,
+      "e_tok": 0.0011970550780351363,
+      "e_idx": 0.0018246926579514877,
+      "e_last": 0.0021866311472591438,
+      "e_adj": 0.0022713609643028043,
+      "open_offset": -0.0010718712796841112,
+      "weekend_move": -0.013295640240080231,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo",
+      "symbol": "slvon",
+      "issuer": "Ondo Finance",
+      "rwa_id": "ishares-silver-trust",
+      "asset": "iShares Silver Trust",
+      "d_tok": 0.09614807515411883,
+      "d_idx": -0.004997957271501985,
+      "e_tok": 0.09614807515411883,
+      "e_idx": 0.004997957271501985,
+      "e_last": 0.00816639553339682,
+      "e_adj": 0.0029478896290552337,
+      "open_offset": 0.09938895244533047,
+      "weekend_move": -0.020209804205911452,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "JNJg1znKdF712Phe7L7z52AATAvEjEytBdN2w8Lnh1Y",
+      "symbol": "jnj",
+      "issuer": "Backpack Securities",
+      "rwa_id": "johnson-johnson",
+      "asset": "Johnson & Johnson",
+      "d_tok": -0.0022513086627988788,
+      "d_idx": 0.007649954145124704,
+      "e_tok": 0.0022513086627988788,
+      "e_idx": 0.007649954145124704,
+      "e_last": 0.0032303469743032442,
+      "e_adj": 0.0005220481325247661,
+      "open_offset": -0.00277190972502811,
+      "weekend_move": 0.0007584202829629128,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "LULUmT9VMttkfAJE236LXJcYJ2tTP7nunrSWR5G1BdS",
+      "symbol": "lulu",
+      "issuer": "Backpack Securities",
+      "rwa_id": "lululemon",
+      "asset": "Lululemon Athletica",
+      "d_tok": 0.009146823015943939,
+      "d_idx": 0.010763783297334628,
+      "e_tok": 0.009146823015943939,
+      "e_idx": 0.010763783297334628,
+      "e_last": 0.00916792820867407,
+      "e_adj": 0.013482416291112242,
+      "open_offset": -0.004277916622406397,
+      "weekend_move": 0.0009185264517872493,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
+      "symbol": "mcdx",
+      "issuer": "xStocks",
+      "rwa_id": "mcdonald-s",
+      "asset": "McDonald's",
+      "d_tok": -0.005411703058260553,
+      "d_idx": -0.004275675375461585,
+      "e_tok": 0.005411703058260553,
+      "e_idx": 0.004275675375461585,
+      "e_last": 0.005060335405311811,
+      "e_adj": 0.00487286752793592,
+      "open_offset": -0.0005414740616971891,
+      "weekend_move": 0.009661848668956141,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+      "symbol": "meta",
+      "issuer": "Backpack Securities",
+      "rwa_id": "meta-platforms",
+      "asset": "Meta Platforms",
+      "d_tok": -0.015284547507589452,
+      "d_idx": -0.015195831192460041,
+      "e_tok": 0.015284547507589452,
+      "e_idx": 0.015195831192460041,
+      "e_last": 0.013584071497603545,
+      "e_adj": 0.014675633580048197,
+      "open_offset": -0.0006179832228788151,
+      "weekend_move": 0.033317623752885606,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+      "symbol": "metax",
+      "issuer": "xStocks",
+      "rwa_id": "meta-platforms",
+      "asset": "Meta Platforms",
+      "d_tok": -0.014905507565892484,
+      "d_idx": -0.015195831192460041,
+      "e_tok": 0.014905507565892484,
+      "e_idx": 0.015195831192460041,
+      "e_last": 0.013287846761254718,
+      "e_adj": 0.014427876785847893,
+      "open_offset": -0.0004846228589409085,
+      "weekend_move": 0.033317623752885606,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+      "symbol": "msftx",
+      "issuer": "xStocks",
+      "rwa_id": "microsoft",
+      "asset": "Microsoft",
+      "d_tok": -0.008958690911039957,
+      "d_idx": -0.008771167406467995,
+      "e_tok": 0.008958690911039957,
+      "e_idx": 0.008771167406467995,
+      "e_last": 0.009649273612800768,
+      "e_adj": 0.0025348022069354714,
+      "open_offset": -0.006440213371170844,
+      "weekend_move": 0.02031235364463657,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+      "symbol": "mstr",
+      "issuer": "Backpack Securities",
+      "rwa_id": "microstrategy",
+      "asset": "Strategy",
+      "d_tok": -0.005158175608740323,
+      "d_idx": -0.0035985061402810103,
+      "e_tok": 0.005158175608740323,
+      "e_idx": 0.0035985061402810103,
+      "e_last": 0.0003171428081510941,
+      "e_adj": 0.003710840415973471,
+      "open_offset": -0.0014527260272220732,
+      "weekend_move": -0.0017946773611087208,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+      "symbol": "mstrx",
+      "issuer": "xStocks",
+      "rwa_id": "microstrategy",
+      "asset": "Strategy",
+      "d_tok": -0.004680667161186425,
+      "d_idx": -0.0035985061402810103,
+      "e_tok": 0.004680667161186425,
+      "e_idx": 0.0035985061402810103,
+      "e_last": 0.007320573038038014,
+      "e_adj": 0.0026912438722414,
+      "open_offset": -0.001994791760045689,
+      "weekend_move": -0.0017946773611087208,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "MRNAzXzhNcaEXJPibHEn8cd4vyekCDiivTyEwswLUCT",
+      "symbol": "mrna",
+      "issuer": "Backpack Securities",
+      "rwa_id": "moderna",
+      "asset": "Moderna",
+      "d_tok": -0.012299680464427531,
+      "d_idx": -0.014698648196611597,
+      "e_tok": 0.012299680464427531,
+      "e_idx": 0.014698648196611597,
+      "e_last": 0.022642271725861307,
+      "e_adj": 0.017376170567354632,
+      "open_offset": 0.005166259916430438,
+      "weekend_move": -0.012457756244702023,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG",
+      "symbol": "nbis",
+      "issuer": "Backpack Securities",
+      "rwa_id": "nebius-group",
+      "asset": "Nebius Group",
+      "d_tok": 0.009690435098771877,
+      "d_idx": 0.008275698038277657,
+      "e_tok": 0.009690435098771877,
+      "e_idx": 0.008275698038277657,
+      "e_last": 0.01643519348220779,
+      "e_adj": 0.017403886697907378,
+      "open_offset": -0.007581503963160818,
+      "weekend_move": -0.06295535791250728,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "symbol": "nvdax",
+      "issuer": "xStocks",
+      "rwa_id": "nvidia",
+      "asset": "Nvidia",
+      "d_tok": 0.013179059546275296,
+      "d_idx": 0.012961401012524965,
+      "e_tok": 0.013179059546275296,
+      "e_idx": 0.012961401012524965,
+      "e_last": 0.009917971981226126,
+      "e_adj": 0.013662941104792159,
+      "open_offset": -0.000477359424810031,
+      "weekend_move": -0.060521880071308765,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+      "symbol": "pltrx",
+      "issuer": "xStocks",
+      "rwa_id": "palantir-technologies",
+      "asset": "Palantir Technologies",
+      "d_tok": -0.018222094803428734,
+      "d_idx": -0.01808802264024567,
+      "e_tok": 0.018222094803428734,
+      "e_idx": 0.01808802264024567,
+      "e_last": 0.0181313807384873,
+      "e_adj": 0.020325272215373946,
+      "open_offset": 0.0021468119492080717,
+      "weekend_move": 0.00862241264282737,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xsv99frTRUeornyvCfvhnDesQDWuvns1M852Pez91vF",
+      "symbol": "pepx",
+      "issuer": "xStocks",
+      "rwa_id": "pepsico",
+      "asset": "PepsiCo",
+      "d_tok": -0.0022767446080914633,
+      "d_idx": 0.003908607558557042,
+      "e_tok": 0.0022767446080914633,
+      "e_idx": 0.003908607558557042,
+      "e_last": 0.0011139454176424257,
+      "e_adj": 0.0018680844948987252,
+      "open_offset": -0.0004094249536004124,
+      "weekend_move": 0.006537649339003027,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsjQP3iMAaQ3kQScQKthQpx9ALRbjKAjQtHg6TFomoc",
+      "symbol": "tqqqx",
+      "issuer": "xStocks",
+      "rwa_id": "proshares-ultrapro-qqq",
+      "asset": "ProShares UltraPro QQQ",
+      "d_tok": 0.011305115473603244,
+      "d_idx": 0.005158437730287124,
+      "e_tok": 0.011305115473603244,
+      "e_idx": 0.005158437730287124,
+      "e_last": 0.02609353051006824,
+      "e_adj": 0.01598968120705835,
+      "open_offset": -0.00461083987377664,
+      "weekend_move": -0.03753038466051495,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw",
+      "symbol": "qubt",
+      "issuer": "Backpack Securities",
+      "rwa_id": "quantum-computing",
+      "asset": "Quantum Computing",
+      "d_tok": 0.007371408036823457,
+      "d_idx": 0.01083722534465581,
+      "e_tok": 0.007371408036823457,
+      "e_idx": 0.01083722534465581,
+      "e_last": 0.007886927747622785,
+      "e_adj": 0.012490338905756904,
+      "open_offset": -0.005055782432912548,
+      "weekend_move": -0.007189718842551485,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "RDDTGbhHwVXfyCvQMXzzowKjf5qrYBZAnehoXW83ooh",
+      "symbol": "rddt",
+      "issuer": "Backpack Securities",
+      "rwa_id": "reddit",
+      "asset": "Reddit",
+      "d_tok": -0.0393921621215636,
+      "d_idx": -0.03986560628245761,
+      "e_tok": 0.0393921621215636,
+      "e_idx": 0.03986560628245761,
+      "e_last": 0.04776012984440714,
+      "e_adj": 0.03309992570931597,
+      "open_offset": -0.006507638772148827,
+      "weekend_move": 0.033794647409233214,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "RcZmt84VMJv9bDhKqmw1uWDahYrUT468VwAChTnfD8p",
+      "symbol": "rivn",
+      "issuer": "Backpack Securities",
+      "rwa_id": "rivian-automotive",
+      "asset": "Rivian Automotive",
+      "d_tok": 0.0033682816474858157,
+      "d_idx": -0.0024321213306413014,
+      "e_tok": 0.0033682816474858157,
+      "e_idx": 0.0024321213306413014,
+      "e_last": 0.006474668481404322,
+      "e_adj": 0.00025707134316355074,
+      "open_offset": 0.003626285204657853,
+      "weekend_move": -0.013502597239194336,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "HooDYv5RewLRiMLnEVq3VJqdqxhuE6c5eYvqejMC3e9A",
+      "symbol": "hood",
+      "issuer": "Backpack Securities",
+      "rwa_id": "robinhood-markets",
+      "asset": "Robinhood Markets",
+      "d_tok": -0.005478739419801926,
+      "d_idx": -0.0070043988356680575,
+      "e_tok": 0.005478739419801926,
+      "e_idx": 0.0070043988356680575,
+      "e_last": 0.00603187054165677,
+      "e_adj": 0.005600774620866944,
+      "open_offset": 0.00012272254236561642,
+      "weekend_move": -0.01127980622023006,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+      "symbol": "hoodx",
+      "issuer": "xStocks",
+      "rwa_id": "robinhood-markets",
+      "asset": "Robinhood Markets",
+      "d_tok": -0.005568338178431831,
+      "d_idx": -0.0070043988356680575,
+      "e_tok": 0.005568338178431831,
+      "e_idx": 0.0070043988356680575,
+      "e_last": 0.013719528684949633,
+      "e_adj": 0.004888236538536428,
+      "open_offset": -0.0006834424683410112,
+      "weekend_move": -0.01127980622023006,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+      "symbol": "rblx",
+      "issuer": "Backpack Securities",
+      "rwa_id": "roblox",
+      "asset": "Roblox",
+      "d_tok": -0.0191903529434716,
+      "d_idx": -0.01697459584295624,
+      "e_tok": 0.0191903529434716,
+      "e_idx": 0.01697459584295624,
+      "e_last": 0.019868034387990785,
+      "e_adj": 0.009533372276640195,
+      "open_offset": -0.028452477163123158,
+      "weekend_move": 0.10833813271901205,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T",
+      "symbol": "bot",
+      "issuer": "Backpack Securities",
+      "rwa_id": "robostrategy",
+      "asset": "RoboStrategy",
+      "d_tok": -0.0020555173025657014,
+      "d_idx": -0.0045816284632491655,
+      "e_tok": 0.0020555173025657014,
+      "e_idx": 0.0045816284632491655,
+      "e_last": 0.0007524466324171364,
+      "e_adj": 0.009985762924803132,
+      "open_offset": 0.008010233919126197,
+      "weekend_move": -0.03840928739039151,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "RKLBnAXGqv31iZomqsuAWkQm1aqC7JwwvbCfzGdqAhz",
+      "symbol": "rklb",
+      "issuer": "Backpack Securities",
+      "rwa_id": "rocket-lab",
+      "asset": "Rocket Lab",
+      "d_tok": 0.009373723935014455,
+      "d_idx": 0.001458101558617475,
+      "e_tok": 0.009373723935014455,
+      "e_idx": 0.001458101558617475,
+      "e_last": 0.00028863252044275534,
+      "e_adj": 0.001228205246754599,
+      "open_offset": 0.010614966539366555,
+      "weekend_move": -0.018074928920202904,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw",
+      "symbol": "dram",
+      "issuer": "Backpack Securities",
+      "rwa_id": "roundhill-memory-etf",
+      "asset": "Roundhill Memory ETF",
+      "d_tok": 0.019103310664426942,
+      "d_idx": 0.017990259940828812,
+      "e_tok": 0.019103310664426942,
+      "e_idx": 0.017990259940828812,
+      "e_last": 0.015755880530619937,
+      "e_adj": 0.018006332037459494,
+      "open_offset": 0.001077575445696588,
+      "weekend_move": -0.07319758572776236,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "RUMsPfFZFnN1ZmGANwP7FNMJMjKH4m9RiMePrtVtLe7",
+      "symbol": "rum",
+      "issuer": "Backpack Securities",
+      "rwa_id": "rumble",
+      "asset": "Rumble",
+      "d_tok": -0.48470818488098766,
+      "d_idx": -0.04983658130062685,
+      "e_tok": 0.48470818488098766,
+      "e_idx": 0.04983658130062685,
+      "e_last": 0.04235263729326155,
+      "e_adj": 0.4920967889046478,
+      "open_offset": 0.014547267790896212,
+      "weekend_move": 0.030661193437085954,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "SH55hfaipFAbwT42nQYhRoM5o5t61QpkmJ6p62vXB3m",
+      "symbol": "shop",
+      "issuer": "Backpack Securities",
+      "rwa_id": "shopify",
+      "asset": "Shopify",
+      "d_tok": -0.047937737529141766,
+      "d_idx": -0.04604497755387482,
+      "e_tok": 0.047937737529141766,
+      "e_idx": 0.04604497755387482,
+      "e_last": 0.04784204262691072,
+      "e_adj": 0.057365453607996386,
+      "open_offset": 0.010001454025783008,
+      "weekend_move": 0.09201865904147666,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+      "symbol": "spcx",
+      "issuer": "Backpack Securities",
+      "rwa_id": "spacex",
+      "asset": "SpaceX",
+      "d_tok": 0.008990631589946618,
+      "d_idx": 0.009187290015557403,
+      "e_tok": 0.008990631589946618,
+      "e_idx": 0.009187290015557403,
+      "e_last": 0.009728204522664319,
+      "e_adj": 0.0005583844823562334,
+      "open_offset": 0.008427541299304453,
+      "weekend_move": 0.0006012644689561419,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+      "symbol": "spcxx",
+      "issuer": "xStocks",
+      "rwa_id": "spacex",
+      "asset": "SpaceX",
+      "d_tok": 0.008865016911845824,
+      "d_idx": 0.009187290015557403,
+      "e_tok": 0.008865016911845824,
+      "e_idx": 0.009187290015557403,
+      "e_last": 0.0022687836448934684,
+      "e_adj": 0.0008373163045594101,
+      "open_offset": 0.008020984506180717,
+      "weekend_move": 0.0006012644689561419,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+      "symbol": "gldx",
+      "issuer": "xStocks",
+      "rwa_id": "spdr-gold-shares",
+      "asset": "SPDR Gold Shares",
+      "d_tok": -0.005592810638693102,
+      "d_idx": -0.0058468556909394565,
+      "e_tok": 0.005592810638693102,
+      "e_idx": 0.0058468556909394565,
+      "e_last": 0.0023043629074031013,
+      "e_adj": 0.008905893379419272,
+      "open_offset": 0.0033428538406138353,
+      "weekend_move": -0.0010311582864024338,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+      "symbol": "spy",
+      "issuer": "Backpack Securities",
+      "rwa_id": "spdr-s-p-500-etf-trust",
+      "asset": "SPDR S&P 500 ETF Trust",
+      "d_tok": 0.0021867277576319566,
+      "d_idx": 0.0018600749137576145,
+      "e_tok": 0.0021867277576319566,
+      "e_idx": 0.0018600749137576145,
+      "e_last": 0.0016927358070664145,
+      "e_adj": 0.0016072942035842974,
+      "open_offset": 0.0005785037283580485,
+      "weekend_move": -0.006264580760258043,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+      "symbol": "spyx",
+      "issuer": "xStocks",
+      "rwa_id": "spdr-s-p-500-etf-trust",
+      "asset": "SPDR S&P 500 ETF Trust",
+      "d_tok": 0.0013212378654960943,
+      "d_idx": 0.0018600749137576145,
+      "e_tok": 0.0013212378654960943,
+      "e_idx": 0.0018600749137576145,
+      "e_last": 0.005465502513348763,
+      "e_adj": 0.0016583340209117559,
+      "open_offset": -0.0003365380628966297,
+      "weekend_move": -0.006264580760258043,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV",
+      "symbol": "tsmx",
+      "issuer": "xStocks",
+      "rwa_id": "taiwan-semiconductor-manufacturing",
+      "asset": "Taiwan Semiconductor Manufacturing - ADR",
+      "d_tok": 0.42673522161623456,
+      "d_idx": 0.015822805245092386,
+      "e_tok": 0.42673522161623456,
+      "e_idx": 0.015822805245092386,
+      "e_last": 0.0209697980835295,
+      "e_adj": 0.009739874699404849,
+      "open_offset": 0.4407681226012677,
+      "weekend_move": -0.04958837882072431,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+      "symbol": "ttwo",
+      "issuer": "Backpack Securities",
+      "rwa_id": "take-two-interactive-software",
+      "asset": "Take-Two Interactive Software",
+      "d_tok": -0.0077944341421415375,
+      "d_idx": -0.008491759986372527,
+      "e_tok": 0.0077944341421415375,
+      "e_idx": 0.008491759986372527,
+      "e_last": 0.009206507523422114,
+      "e_adj": 0.00423350411592982,
+      "open_offset": -0.003576069330441023,
+      "weekend_move": 0.015602530140022663,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "WULFeyfrj1VJKD9HhRTcW8R4g5HefUA11HDEdBv2WxD",
+      "symbol": "wulf",
+      "issuer": "Backpack Securities",
+      "rwa_id": "terawulf",
+      "asset": "Terawulf",
+      "d_tok": 0.022161993869936003,
+      "d_idx": 0.024658203125,
+      "e_tok": 0.022161993869936003,
+      "e_idx": 0.024658203125,
+      "e_last": 0.018257623134765755,
+      "e_adj": 0.01758036203457225,
+      "open_offset": 0.004502476665531552,
+      "weekend_move": -0.06917552949731831,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+      "symbol": "tsla",
+      "issuer": "Backpack Securities",
+      "rwa_id": "tesla",
+      "asset": "Tesla",
+      "d_tok": 0.02940926679847644,
+      "d_idx": 0.02853865594305094,
+      "e_tok": 0.02940926679847644,
+      "e_idx": 0.02853865594305094,
+      "e_last": 0.030230755127330644,
+      "e_adj": 0.03114927998034478,
+      "open_offset": -0.001687450319415973,
+      "weekend_move": -0.1163488154800919,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+      "symbol": "tslax",
+      "issuer": "xStocks",
+      "rwa_id": "tesla",
+      "asset": "Tesla",
+      "d_tok": 0.029307694472517687,
+      "d_idx": 0.02853865594305094,
+      "e_tok": 0.029307694472517687,
+      "e_idx": 0.02853865594305094,
+      "e_last": 0.02744433992370454,
+      "e_adj": 0.03216948147259191,
+      "open_offset": -0.0027725940859936182,
+      "weekend_move": -0.1163488154800919,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
+      "symbol": "djt",
+      "issuer": "Backpack Securities",
+      "rwa_id": "trump-media-technology-group",
+      "asset": "Trump Media & Technology Group",
+      "d_tok": 0.019913860216441925,
+      "d_idx": 0.018570108265117513,
+      "e_tok": 0.019913860216441925,
+      "e_idx": 0.018570108265117513,
+      "e_last": 0.018163913599155146,
+      "e_adj": 0.028959185475702753,
+      "open_offset": -0.008790752234821841,
+      "weekend_move": -0.025096643064694724,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "USNv3NkKA27Dh4nsHJDPhW4VoEcTQmjoZyJt2dqdwFu",
+      "symbol": "uso",
+      "issuer": "Backpack Securities",
+      "rwa_id": "united-states-oil-fund",
+      "asset": "United States Oil Fund",
+      "d_tok": 0.0008736234668265119,
+      "d_idx": 0.000829037955520473,
+      "e_tok": 0.0008736234668265119,
+      "e_idx": 0.000829037955520473,
+      "e_last": 0.003094102466928428,
+      "e_adj": 0.0008361622390224976,
+      "open_offset": 3.7429930309973436e-05,
+      "weekend_move": 0.0005409694171956136,
+      "pre_open_samples": 5
+    },
+    {
+      "mint": "rpydAzWdCy85HEmoQkH5PVxYtDYQWjmLxgHHadxondo",
+      "symbol": "usoon",
+      "issuer": "Ondo Finance",
+      "rwa_id": "united-states-oil-fund",
+      "asset": "United States Oil Fund",
+      "d_tok": -0.006968703662256992,
+      "d_idx": 0.000829037955520473,
+      "e_tok": 0.006968703662256992,
+      "e_idx": 0.000829037955520473,
+      "e_last": 0.026012148929819845,
+      "e_adj": 0.0006132338518123337,
+      "open_offset": -0.007577290862807395,
+      "weekend_move": 0.0005409694171956136,
+      "pre_open_samples": 5
+    }
+  ],
+  "excluded": [
+    {
+      "rwa_id": "1-800-flowers-com",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "2x-bitcoin-strategy-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "3m",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "aaon",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ab-ultra-short-income-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "abbott",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "abbvie",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "abrdn-physical-palladium-shares-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "abrdn-physical-platinum-shares-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "abrdn-physical-precious-metals-basket-shares-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "accenture",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "acm-research",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "adobe",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "advanced-energy-industries",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "aehr-test-systems",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "affirm-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "aflac",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "agilent-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "agnc-investment-corp",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "air-products-and-chemicals",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "airbnb",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "akamai-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "albemarle",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "1zvb9ELBFShBCWKEk5jRTJAaPAwtVt7quEXx1X4ondo",
+      "symbol": "babaon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "align-technology",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "allstate",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ally-financial",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "alnylam-pharmaceuticals",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "alpha-and-omega-semiconductor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "2qXFRgxeYUkc19JBAzRvZZReAhVTWFd31m9qM2C3a2GK",
+      "symbol": "googl",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5",
+      "symbol": "googl",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+      "symbol": "googlx",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo",
+      "symbol": "googlon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "alphabet-class-c",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "altria",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "14Tqdo8V1FhzKsE3W2pFsZCzYPQxxupXRcqw9jv6ondo",
+      "symbol": "amznon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "8kVtvtb8cj512xeweEchkNVUccvcXq2Yo7CvDPZpytBP",
+      "symbol": "amzn",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "amber",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "C9xNaNujcF1a5fidWAAFReFYqhLRVbyk4yPyGqzondo",
+      "symbol": "amcon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "14diAn5z8kjrKwSC8WLqvBqqe5YmihJhjxRxd8Z6ondo",
+      "symbol": "amdon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "american-airlines-group",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "american-electric-power",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "american-express",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "american-tower",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "american-water-works",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ametek",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "amgen",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "amkor-technology",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "amphenol",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "analog-devices",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "annaly-capital-management",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo",
+      "symbol": "anton",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "apa",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "apollo-global-management",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "123mYEnRLM2LLYsJW3K6oyYh8uP1fngj732iG638ondo",
+      "symbol": "aaplon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "3J7XcwApkHKUKnNL6bbrA5pmFhCKZ3RB9VG63aAukBzD",
+      "symbol": "aapl",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+      "symbol": "aapl",
+      "reason": "multiplier changed"
+    },
+    {
+      "rwa_id": "applied-digital",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "applied-materials",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "applied-optoelectronics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "applovin",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "archer-aviation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "archer-daniels-midland",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "arista-networks",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "arm-holdings-plc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "arqit-quantum",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "arteris",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "asml-holding-nv",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "assurant",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ast-spacemobile",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "astera-labs",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "astrazeneca",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "at-t",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ati",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "atlassian",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "aurora-innovation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "autodesk",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "automatic-data-processing",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "autozone",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "axcelis-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "axon-enterprise",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "axt",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "b2gold",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "baidu",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bank-of-america",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "becton-dickinson",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bending-spoons",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "best-buy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "better-home-finance-holding-co",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bigbear-ai-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bilibili",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "biomarin-pharmaceutical-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "biontech-se",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bit-digital",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bitdeer-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bitgo-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bitmine-immersion-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close"
+    },
+    {
+      "rwa_id": "blackrock-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "block",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bloom-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "1YVZ4LGpq8CAhpdpm3mgy7GgPb83gJczCpxLUQ3ondo",
+      "symbol": "baon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XsBcnKnZMsPaerLiUQ4eMFy4Fjysot4RugYXYDjiqCP",
+      "symbol": "bax",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "booking",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "boston-scientific",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "breakwave-tanker-shipping-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bridgebio-pharma",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bristol-myers-squibb",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "1FWZtdWN7y38BSXGzbs8D6Shk88oL9atDNgbVz9ondo",
+      "symbol": "avgoon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "brookfield-asset-management",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "brown-brown",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bullish",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "burlington-stores",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "bwx-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "c-h-robinson-worldwide",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "c3-ai",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cadence-design-systems",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cameco",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "camtek",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "capital-one",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "capricor-therapeutics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "carpenter-technology",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "carvana",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "casey-s-general-stores",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "caterpillar",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cboe-global-markets",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cbre",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "celestica",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "centene",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "centerpoint-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cerebras-systems",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ceva",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cf-industries",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "charles-schwab",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "charter-communications",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cheniere-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "chevron",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "chipotle",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ciena",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cincinnati-financial",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cipher-mining",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo",
+      "symbol": "crclon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "8NxJNxfZKW2ST1ZmNbthRoHbXB9yB4Gi7V7vVV3KH38h",
+      "symbol": "crcl",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "CRCL4kkDNmBCRjfrKJGqSnx7UsboEnjFpTTEvs5KmNmi",
+      "symbol": "crcl",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "cisco-systems",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "citigroup",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cleveland-cliffs",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "clorox",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cloudflare",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cme-group",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cms-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "e6G4pfFcrdKxJuZ4YXixRFfMbpMvgXG2Mjcus71ondo",
+      "symbol": "koon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "coeur-mining",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cognizant-technology-solutions",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "coherent",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cohu",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "5u6KDiNJXxX4rGMfYT4BApZQC5CuDNrG6MHkwp1ondo",
+      "symbol": "coinon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "CoiNzDC8qN2NiBy4ExBPHyVRFNq8J3Pvubq4HurSiVNq",
+      "symbol": "coin",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "colgate-palmolive",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "comcast",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "comfort-systems-usa",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "conocophillips",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "constellation-brands",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "constellation-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "copart",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "core-scientific",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "corebridge-financial",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "coreweave",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "corning",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "6btaz134wjHkR8sqhAYrtSM6tavftfxnRvnyMd8ondo",
+      "symbol": "coston",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
+      "symbol": "cost",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XsiRaD8qZm1P3KViowDYFS8rZ8BYT2g7ZEeyztthRye",
+      "symbol": "costx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "coupang",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "credo-technology-group-holding",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "crowdstrike",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "crown-castle",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "crown-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cummins",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "currenc-group-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "cvs-health",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "d-wave-quantum",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "danaher",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "darden-restaurants",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "datadog",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "davita-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "deckers-outdoor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "deere",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "defi-development-corp",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "defiance-quantum-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "DELL2aRKQz7DMq5DrKLtkn47ZCnbxXPZXrSGbkmd13wy",
+      "symbol": "dell",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "Xsu7Tc5J2fVUE4H5vYAiSr34cvLJeCsYPMjAYnayQn6",
+      "symbol": "dellx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "cFDP5SsUBeKrV1RkKHdaofHBSfRW8cBd7DiaPTSLAon",
+      "symbol": "dellon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "delta-air-lines",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "denison-mines",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "devon-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "dexcom",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "diamondback-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "dick-s-sporting-goods",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "digi-power-x",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "digital-realty-trust",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "digitalOcean-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "direxion-daily-msci-south-korea-bull-3x-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "direxion-daily-mu-bull-2x-shares",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "direxion-daily-semi-bear-3x-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "direxion-daily-semi-bull-3x-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "disney",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "docusign",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "dollar-general",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "domino-s-pizza",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "doordash",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "dow",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XscCMVe1Qu2rk1YoCDJGwMLZkfVnd69xcPER4DJ8tpB",
+      "symbol": "dkngx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "dte-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "duke-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "duolingo",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "eaton",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ebay",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ecolab",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "edison-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "edwards-lifesciences",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "elevance-health",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "Xsnuv4omNoHozR6EEW5mXkw8Nrny5rB3jVfLqi6gKMH",
+      "symbol": "llyx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "eGGxZwNSfuNKRqQLKaz2hc4QkA2mau7skyxPdj7ondo",
+      "symbol": "llyon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "emcor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "emerson-electric",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "enbridge",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "energy-fuels",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "enlivex-therapeutics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "enphase-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "entegris",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "eog-resources",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "eqt",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "equinix",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "equity-lifestyle-properties",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "evercore",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "everpure",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "exelixis",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "exelon",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "exodus-movement",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "extreme-networks",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "qCYD74QnXzd9pzv6pGHQKJVwoibL6sNcPQDnpDiondo",
+      "symbol": "xomon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "f5",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fabrinet",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fair-isaac",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fastenal",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fedex",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ferguson-enterprises",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fidelity-national-financial",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fidelity-national-information-services",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fidelity-solana-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fifth-third-bancorp",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "figma-ord-shs",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "figure-technology-solutions",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "first-citizens-bancshares",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "first-majestic-silver",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "first-solar",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "first-trust-global-tactical-commodity-strategy-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "first-trust-nasdaq-cybersecurity-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "firstenergy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fiserv",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "flex",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fluence-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ford-motor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "forgent-power-solutions",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "formfactor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fortinet",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-focused-growth-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-high-yield-corporate-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-income-equity-focus-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-resources",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-responsibly-sourced-gold-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-u-s-equity-index",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-us-core-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-us-equity-bitcoin-drip-index-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-us-large-cap-multifactor-index-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "franklin-us-treasury-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "freedom-holding-corp",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "freeport-mcmoran",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fuelcell-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "fundrise-innovation-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "futu-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "galaxy-digital",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "aznKt8v32CwYMEcTcB4bGTv8DXWStCpHrcCtyy7ondo",
+      "symbol": "gmeon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "ge-vernova",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "gemini-space-station",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "gen-digital",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "generac-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "general-dynamics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "general-electric",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "general-mills",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "general-motors",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "gfl-environmental-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "gilead-sciences",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-payments",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-artificial-intelligence-technology-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-blockchain-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-copper-miners-etf",
+      "reason": "reference quality ok in fewer than 3 samples: pre_open"
+    },
+    {
+      "rwa_id": "global-x-data-center-digital-infrastructure-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-dax-germany",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-defense-tech-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-lithium-battery-tech-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-msci-argentina-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-nasdaq-100-covered-call-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-robotics-artificial-intelligence-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-s-p-500-covered-call-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-silver-miners-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-space-tech-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-uranium-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "global-x-us-infrastructure-development-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "globalfoundries",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "godaddy-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "goldman-sachs",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "grab-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "graco",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "graniteshares-2x-long-intc-daily-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "graniteshares-2x-long-mrvl-daily-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "grindr",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "guidewire-software",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "halliburton",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "harmonic",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hca-healthcare",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hertz-global-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hesai-group",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hewlett-packard-enterprise",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hf-sinclair-corporation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hilton-worldwide",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "himax-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XsprHSJzwz3qmHcEf7j7WcUk6hMUL4sPLuAdWaSY1oh",
+      "symbol": "himsx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo",
+      "symbol": "himson",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "hive-digital-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "home-depot",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "homwet-aerospace",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "honeywell",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hormel-foods-corporation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hp",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hubbell",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "humana",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "huntington-bancshares",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "huntington-ingalls-industries",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hut-8",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "hyperliquid-strategies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk",
+      "symbol": "ibm",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "C8bZkgSxXkyT1RgxByp2teJ24hgimPLoyEYoNa9ondo",
+      "symbol": "ibmon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XspwhyYPdWVM8XBHZnpS9hgyag9MKjLRyE3tVfmCbSr",
+      "symbol": "ibmx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "iboxx-high-yield-corporate-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ichor-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "idexx-laboratories",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "illumina",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "indie-semiconductor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "innodata",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "insmed",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "cJpUMp5R7rZ6fGeLHbHhrRuJzK9mkyKDjZqNpT3ondo",
+      "symbol": "intcon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "interactive-brokers-group",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "intercontinental-exchange",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "international-flavors-fragrances",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "international-paper",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "international-seaways",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "intuit",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "intuitive-machines",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "intuitive-surgical",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "invesco-db-commodity-index-tracking-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "invesco-optimum-yld-dvsfd-cmd-str-no-k-1-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "invesco-phlx-semiconductor-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo",
+      "symbol": "qqqon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "invesco-short-term-treasury-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "invitation-homes",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ionq",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "iren",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "iridium-communications",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-0-3-month-treasury-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-1-3-year-treasury-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-20-year-treasury-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-3-7-year-treasury-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-7-10-year-treasury-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-a-i-innovation-and-tech-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-aaa-a-rated-corporate-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-aaa-clo-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-bitcoin-trust",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-broad-usd-high-yield-corporate-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-china-large-cap-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-core-msci-eafe-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-core-msci-emerging-markets-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-core-s-p-500-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-core-s-p-midcap-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-core-s-p-total-us-stock-market-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-core-us-aggregate-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-defense-industrials-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-ethereum-trust",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-euro-high-yield-corporate-bond-usd-hedged-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-expanded-tech-software-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-flexible-income-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-floating-rate-loan-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-global-government-bond-usd-hedged-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-gold-trust",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-high-yield-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-high-yield-corporate-bond-bw-strat-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-high-yield-systematic-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-international-country-rotation-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-investment-grade-systematic-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-j-p-morgan-em-local-currency-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-large-cap-core-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-brazil-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-chile-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-eafe-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-eafe-value-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-emerging-markets-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-india-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-japan-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-msci-south-korea-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-russell-1000-growth-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-russell-2000-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-russell-2000-value-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-s-p-small-cap-600-value-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-securitized-income-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-semiconductor-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-short-duration-bond-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XsxAd6okt8y1RRK6gNg7iJaqiWNiq5Md5EDf3ZrF2dm",
+      "symbol": "slvx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "ishares-systematic-alternatives-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-systematic-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-tips-bond-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-total-return-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-us-aerospace-and-defense-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-us-equity-factor-rotation-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-us-industry-rotation-active-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ishares-us-technology-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "itt",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "jabil",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "janus-henderson-aaa-clo-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "jd-com",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "jersey-mike-s-subs",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "KUXt7LzHWSQXp5eyqMZRxWjAP6yM8BUh4LRHwiwondo",
+      "symbol": "jnjon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XsGVi5eo1Dh2zUpic4qACcjuWGjNv8GCt3dm5XcX6Dn",
+      "symbol": "jnjx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "jones-lang-lasalle",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "jpmorgan-chase",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kanzhun",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "keel-infrastructure",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "keurig-dr-pepper",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "keysight-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kimberly-clark",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kinder-morgan",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kkr",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kla",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kopin",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kraneshares-csi-china-internet-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "kratos-defense-and-security-solutions",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "krispy-kreme",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "l3harris-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lam-research",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lamar-advertising",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "las-vegas-sands",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lattice-semiconductor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "leidos",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lennar",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lennox-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "leonardo-drs",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "li-auto",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "liberty-media",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lightpath-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lightwave-logic",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lincoln-electric",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "linde-plc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "live-nation-entertainment",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "EoReHwUnGGekbXFHLj5rbCVKiwWqu32GrETMfw4ondo",
+      "symbol": "lmton",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "LMT3i1BHgixFqPUgcyteJhnEz2dpy9i3cYy4pi9BoeV",
+      "symbol": "lmt",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XssULacY8D3z3a8HoQuLid8wdJHcZLGpSST9MkNFzox",
+      "symbol": "lmtx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "lowe-s",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "lpl-financial",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XsDmtC5EpfzJoCzDN2SJP98xpCsSR2CqdZauJSvHNXT",
+      "symbol": "lulux",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "lumentum",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "macom-technology-solutions-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "madrigal-pharmaceuticals",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mara-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "marathon-petroleum",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "markel",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "marriott-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "martin-marietta-materials",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "FovBwhoV5KQjZCdhoM6jgXYwXLX3F8vgAfvmLH7ondo",
+      "symbol": "mrvlon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo",
+      "symbol": "mrvl",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA",
+      "symbol": "mrvlx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "mastec",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mastercard",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "maxlinear",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mccormick",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "EUbJjmDt8JA222M91bVLZs211siZ2jzbFArH9N3ondo",
+      "symbol": "mcdon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "mckesson",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "medline",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "medtronic",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mercadolibre",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "merck",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "3jVWyof7Ks14Kpd4GmKk6c8ktErxPMEwD9XR2VfJKeu1",
+      "symbol": "meta",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "fDxs5y12E7x7jBwCKBXGqt71uJmCWsAQ3Srkte6ondo",
+      "symbol": "metaon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "methode-electronics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "metlife",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mgm-resorts-international",
+      "reason": "reference quality ok in fewer than 3 samples: pre_open, open"
+    },
+    {
+      "rwa_id": "microchip-technology",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "Fz9edBpaURPPzpKVRR1A8PENYDEgHqwx5D5th28ondo",
+      "symbol": "muon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+      "symbol": "mu",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav",
+      "symbol": "mux",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "6V4gLu7aC63e6CTEJXu71wtx5FMrZ3FQoST7UXXqgPuQ",
+      "symbol": "msft",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "FRmH6iRkMr33DLG6zVLR7EM4LojBFAuq6NtFzG6ondo",
+      "symbol": "msfton",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo",
+      "symbol": "mstron",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "mixue",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mks-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mobileye-global",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "14VP7DvCAdBCc5XGNZkPt6zhtPzJrWWS64Koxtxyondo",
+      "symbol": "mrnaon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XsViHjyRbiSBskjizb1gszGTmZqtAH8TuqwJ7sB5AcP",
+      "symbol": "mrnax",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "mondelez-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mongodb",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "monolithic-power-systems",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "monster",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "moody-s",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "morgan-stanley",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "motorola-solutions",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "mp-materials",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "msci",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "myr-group",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nano-nuclear-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nasdaq-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "natera",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "navitas-semiconductor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "DiRshqNDE68bWbGdLHm1GwQ76MvWQG3af6w1NdQondo",
+      "symbol": "nbison",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "Xsii5eERa2sKFyTHQqdYxpxL5xoUSLVurzHeqBEMBho",
+      "symbol": "nbisx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "netapp",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "netease",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "netflix",
+      "reason": "reference quality ok in fewer than 3 samples: pre_open, open"
+    },
+    {
+      "rwa_id": "neurocrine-biosciences",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "newmont",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nextera-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "NKEda5nHhNGgjrE9nDdMvaEmkmJ96qqxzBVZEcKmjSg",
+      "symbol": "nke",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XsGYpMvKbVt6ViHqRd7cF3s746dAMFBQWcC49hB9VVP",
+      "symbol": "nkex",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "g646pcdG2Rt5DH9WZzL7VVnVDWCCMTTrnktwE74ondo",
+      "symbol": "nkeon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "nio",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nlight",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nokia",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nordic-american-tankers",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "northrop-grumman",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nova",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "novo-nordisk",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nucor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nuscale-power",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nutanix",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "nvent-electric",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "6yqHep7MGiy3tTkQv54BkjiATGdVszWZCp36j1VPCsF3",
+      "symbol": "nvda",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+      "symbol": "nvda",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
+      "symbol": "nvdaon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "nvr",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "occidental-petroleum",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "oceaneering-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "okeanis-eco-tankers",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "oklo",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "okta",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "old-dominion-freight-line",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "on-semiconductor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ondas-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "onto-innovation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "opendoor-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "opera",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "oracle",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "oscar-health",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ouster",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "HfsnTS5qtdStwec9DfBrunRqnAMYMMz1kjv9Hu9ondo",
+      "symbol": "pltron",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "PLTRu9F7TDWqMePPuRSopGFm2tQbrYtiJsFpHQJjafF",
+      "symbol": "pltr",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "hRhNSeHmMDuUntu44WSu5D25gy8R35ctw3UG3HeCHKi",
+      "symbol": "pltr",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "palatin-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "palo-alto-networks",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "parker-hannifin",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "paychex",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "paypal",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "pdd-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "penguin-solutions",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "gud6b3fYekjhMG5F818BALwbg2vt4JKoow59Md9ondo",
+      "symbol": "pepon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "performance-food",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "permian-resources",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "petrobras",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "Gwh9fPsX1qWATXy63vNaJnAFfwebWQtZaVmPko6ondo",
+      "symbol": "pfeon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "PFER6ENqP8r8NF3CqVt4mFowxsin3V5MLidBNQFCC3x",
+      "symbol": "pfe",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XsAtbqkAP1HJxy7hFDeq7ok6yM43DQ9mQ1Rh861X8rw",
+      "symbol": "pfex",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "pg-e",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "philip-morris",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "phillips-66",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "pimco-0-5-year-high-yield-corporate-bond-index-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "pinterest",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "planet-labs",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "plug-power",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "pop-mart-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "powell-industries",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "power-integrations",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ppl",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "primoris-services",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "procter-gamble",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "progressive",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "prologis-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "proshares-short-qqq",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "14W1itEkV7k1W819mLSknFTaMmkCtPokbF2tRkPUondo",
+      "symbol": "tqqqon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "proshares-ultrapro-short-qqq",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "public-service-enterprise",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "purecycle-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "qualcomm",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "quanta-services",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "E4YowrHx5wm4RtSjfuvTqtNH3Wf7NEj5tYZGD9Bondo",
+      "symbol": "qubton",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XsRJiWgqGJrDaidERfWfdZkaxdA4VPjVEqN6XFctpp3",
+      "symbol": "qubtx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "quest-diagnostics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ralph-lauren",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ramaco-resources-class-a",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "rambus",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "realloys",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "realty-income",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "recursion-pharmaceuticals",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "red-cat-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "HXFrTf9v9NdjGUTnx4sojR3Cf92hoBsQFUxKTN7ondo",
+      "symbol": "rddton",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XsXEEJX7WoXfre8ZqYx1M1yXnEwd1Ww3YhvfESA2DzE",
+      "symbol": "rddtx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "redwire",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "regal-rexnord",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "regency-centers",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "regeneron-pharmaceuticals",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "reliance",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "restaurant-brands-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "revolution-medicines",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "revvity",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "rigetti-computing",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "riot-platforms",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "AXRsYFt7TXNQ3DcY6BkvRgPV6VsYMURyDtaeudjondo",
+      "symbol": "rivnon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XsoxDMY8s3ZV7zD4Yd87wAvURyxA8VXkd7w6HNuQkzj",
+      "symbol": "rivnx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "BVdXGvmgi6A9oAiwWvBvP76fyTqcCNRJMM7zMN6ondo",
+      "symbol": "hoodon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "Xss5RAku5EH6UViFdvW7ss9xQjwQLsrs2opPMhb3k43",
+      "symbol": "rblxx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "Xsi8P9r7ZWDBBnBj9JTfnKWqyKNV19X2CQPWQsGdjnS",
+      "symbol": "botx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "b8UDyp3Yx19rcdaBUNegoojyUdhPpiPQ46bFrtQQQon",
+      "symbol": "boton",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "E9VQY3VnrpVSekFByzRmfeK1kxgM3UiKCoVVbdUondo",
+      "symbol": "rklbon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XsKSh3QDynp6oms9yHjZXbZo3pKzUBoqUFKPHS2g9Bh",
+      "symbol": "rklbx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "rockwell-automation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "rollins",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "roper-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ross-stores",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XsESMQjWyDczCfiJ3QDjZEiaKwp1uXYp3TMZ6viuLcm",
+      "symbol": "dramx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "oXeD5ZesXfJQ3mxtuZdMaccUsWrE8r1SnpYRP2Bondo",
+      "symbol": "dramon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "rpm-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "rtx",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "rubrik",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "s-p-global",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "salesforce",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "EJmUVvDqAdfH5zEohkdS4234bi3c6iunqEMobjmondo",
+      "symbol": "sndkon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH",
+      "symbol": "sndk",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
+      "symbol": "sndkx",
+      "reason": "multiplier changed"
+    },
+    {
+      "rwa_id": "sap",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "schwab-international-equity-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "schwab-us-reit-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "scorpio-tankers",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "seagate",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "securitize",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sempra",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "servicenow",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sharonai",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sharplink-gaming-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "ivdDracs2s7jCP698dJXKSEQdVrNj9hasJL1Uq1ondo",
+      "symbol": "shopon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "simon-property",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "Huyb2fyDDjSuDKCRWsN9ci2rmcgPo6NFiLbx9ZDondo",
+      "symbol": "skhyon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+      "symbol": "skhy",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "XsnhgGRQwhExfS2bmWzR6EYddKGPRGDEjeJsatkmKqU",
+      "symbol": "skhyx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "skyworks-solutions",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "slb",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "snap",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "snowflake",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sofi-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "solaredge-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "soundhound-ai",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "southern",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "southern-copper",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "southwest-airlines",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "CkZoZ5vu2uuayHzJgavBjARyEeGrTMWMmbbt867jAFrj",
+      "symbol": "spcx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo",
+      "symbol": "spcxon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "spdr-bloomberg-1-3-month-t-bill-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "hWfiw4mcxT8rnNFkk6fsCQSxoxgZ9yVhB6tyeVcondo",
+      "symbol": "gldon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
+      "symbol": "spyon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "sphere-entertainment",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "spotify",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sprott-nickel-miners-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sprott-uranium-miners-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "starbucks",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "state-street-energy-select-sector-spdr-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "state-street-spdr-s-p-oil-gas-exploration-production-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "steel-dynamics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sterling-infrastructure",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "stmicroelectronics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "STRCfnmWSabEJzhJdT1zNYv1Aub82Zf1JqeyzCHCsPT",
+      "symbol": "strc",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
+      "symbol": "strcx",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo",
+      "symbol": "strcon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "strive",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "strive-preferred",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "stryker",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sun-communities",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "super-micro-computer",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "symbotic",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "synopsys",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "sysco",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "t-mobile-us",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "t-rowe-price",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "t1-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "keybg184d4vyXeQdFqs4o99YsMg7xBthxTJ6Ky3ondo",
+      "symbol": "tsmon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "MM2WKTU2eNP2pwafKAhcPhWXjcPqrNtTodcND4Yondo",
+      "symbol": "ttwoon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "XssvmC28hqLgtT5kf8R8eAv3mejy4XftJ6MXB8QywTa",
+      "symbol": "ttwox",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "talen-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tapestry",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "target",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "taskus",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "td-synnex",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "te-connectivity",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "teekay-tankers",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "teledyne-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tempus-ai",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tencent",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "teradyne",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XsuwUbQSzCJN2wZabD1Gxf1MER2Ypa7hMzVMYB2WawJ",
+      "symbol": "wulfx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "exYfSJt6Fgfhfnp3bAD4roYy97hLF9npjYaLyEXondo",
+      "symbol": "wulfon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "HMgreFGFGZswE8L2zF2hNeWaSunwFAV93gWiTB9tjFUv",
+      "symbol": "tsla",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
+      "symbol": "tslaon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "texas-instruments",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "texas-pacific-land",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "texas-roadhouse",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "textron",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "the-cigna",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "the-cooper-companies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "the-hartford-insurance",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "the-hershey",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "the-kraft-heinz",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "the-travelers-companies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "thermo-fisher-scientific",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tjx-companies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "toast",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "toll-brothers",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ton",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tower-semiconductor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "toyota",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tradr-2x-long-sndk-daily-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "trane-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "transunion",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "trip-com-group",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tron",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "truist-financial",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XscR1RVZydyrL6Wn7WqbW2k6EmkLuS8SqDzuyptwxoj",
+      "symbol": "djtx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "tsakos-energy-navigation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ttm-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "twilio",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "twist-bioscience",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "tyson-foods",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "uber",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ubiquiti-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "udr",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ul-solutions-inc",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ulta-beauty",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ultra-clean-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "union-pacific-corporation",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "united-airlines",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "united-microelectronics",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "united-states-antimony",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "XszvaiXGPwvk2nwb3o9C1CX4K6zH8sez11E6uyup6fe",
+      "symbol": "unhx",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "kPBGL8vAwKN3UGmr9cjkM2dU79SC3nzTC9yu7F8ondo",
+      "symbol": "unhon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "unity-software",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "ups",
+      "reason": "reference quality ok in fewer than 3 samples: pre_open"
+    },
+    {
+      "rwa_id": "uranium-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "us-brent-oil-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "us-copper-index-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "us-natural-gas-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "usa-rare-earth",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "valero-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vaneck-clo-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vaneck-gold-miners-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vaneck-oil-services-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vaneck-rare-earth-and-strategic-metals-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vaneck-semiconductor-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vanguard-energy-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vanguard-real-estate-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vanguard-s-p-500-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vanguard-total-international-stock-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vanguard-total-stock-market-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vanguard-total-world",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vanguard-value-etf",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "veeva-systems",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "verisign",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "verizon",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vertex-pharmaceuticals",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vertiv",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vici-properties",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vicor",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vida-global",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vinfast-auto",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "viper-energy",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "virgin-galactic",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "visa",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vishay-intertechnology",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vishay-precision-group",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vistra",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "vulcan-materials",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "w-r-berkley",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "walmart",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "warner-bros-discovery",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "waste-management",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "waters",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "webull",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "wells-fargo",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "welltower",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "mint": "QwJ619MuDRvT1f29RH7tMdaqsUnaSNcvBEJAZkHondo",
+      "symbol": "wenon",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "mint": "WENAZ2WyPbmgvUcKfQ8hyMDfBQP9bZ65hsZ5KTFrRGZ",
+      "symbol": "wen",
+      "reason": "multiplier changed"
+    },
+    {
+      "mint": "Xs4uNhvBDAcp2mz3g9XR5q3vzLgmF1ANWxJgWk2d5u3",
+      "symbol": "wenx",
+      "reason": "both $1k quotes in fewer than 3 pre-open samples"
+    },
+    {
+      "rwa_id": "wesco-international",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "west-pharmaceutical-services",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "western-digital",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "westinghouse-air-brake-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "westlake",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "weyerhaeuser",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "whitefiber",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "williams",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "wisdomtree-floating-rate-treasury-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "wisdomtree-us-quality-dividend-growth-fund",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "wolfspeed",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "woodward",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "workday",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "world-acceptance",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "worthington-steel",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "xerox-holdings",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "xiaomi",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "xylem",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "yum-brands",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "zebra-technologies",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "zimmer-biomet",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "zoetis",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "zoom",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    },
+    {
+      "rwa_id": "zscaler",
+      "reason": "reference quality ok in fewer than 3 samples: fri_close, pre_open, open"
+    }
+  ]
+}

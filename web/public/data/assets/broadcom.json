@@ -1,0 +1,1442 @@
+{
+  "rwa_id": "broadcom",
+  "slug": "broadcom",
+  "name": "Broadcom",
+  "symbol": "AVGO",
+  "type": "stock",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "reference": {
+    "price": 354.891,
+    "venues": 54,
+    "age_min": 5.1,
+    "quality": "ok",
+    "iqr": 0.001092,
+    "kept": [
+      {
+        "market": "BingX (Futures)",
+        "symbol": "AVGO-USDT",
+        "index": 354.99,
+        "price": 354.75,
+        "basis": -0.0085,
+        "funding": 0.005,
+        "oi": 923701.0,
+        "age_s": 291.0
+      },
+      {
+        "market": "Deribit",
+        "symbol": "AVGO_USDC-PERPETUAL",
+        "index": 354.6334,
+        "price": 354.57,
+        "basis": -0.0582,
+        "funding": 0.007048,
+        "oi": 60818.0,
+        "age_s": 300.0
+      },
+      {
+        "market": "Bybit (Futures)",
+        "symbol": "AVGOUSDT",
+        "index": 354.91,
+        "price": 354.71,
+        "basis": -0.0197,
+        "funding": 0.0,
+        "oi": 1354640.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "BitKan (Futures)",
+        "symbol": "AVGO_USDT_PERP",
+        "index": 355.03,
+        "price": 354.76,
+        "basis": 0.0,
+        "funding": 0.001547,
+        "oi": 544470.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "Helix (Futures)",
+        "symbol": "AVGO/USDC PERP",
+        "index": 354.5786,
+        "price": 354.31,
+        "basis": 0.0007,
+        "funding": 0.000417,
+        "oi": 15449.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "Hotcoin (Futures)",
+        "symbol": "AVGO_USDT",
+        "index": 355.08,
+        "price": 354.73,
+        "basis": 0.0225,
+        "funding": 0.001517,
+        "oi": 0.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "XT.COM (Derivatives)",
+        "symbol": "AVGO_USDT",
+        "index": 354.8501,
+        "price": 354.94,
+        "basis": -0.1013,
+        "funding": 0.004708,
+        "oi": 22793875.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BYDFi (Futures)",
+        "symbol": "AVGO-PERPUSDT",
+        "index": 354.85,
+        "price": 354.83,
+        "basis": -0.0704,
+        "funding": 0.0047,
+        "oi": 3604217.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Hyperliquid (Futures)",
+        "symbol": "XYZ:AVGO-USD",
+        "index": 354.56,
+        "price": 354.5,
+        "basis": -0.0592,
+        "funding": 0.000625,
+        "oi": 2626775.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Ourbit (Futures)",
+        "symbol": "AVGO_USDT",
+        "index": 354.95,
+        "price": 354.81,
+        "basis": -0.0366,
+        "funding": 0.0047,
+        "oi": 1286715.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "OrangeX Futures",
+        "symbol": "AVGO-USDT-PERPETUAL",
+        "index": 352.95,
+        "price": 354.74,
+        "basis": -0.5803,
+        "funding": 0.01,
+        "oi": 349751.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BloFin (Futures)",
+        "symbol": "AVGO-USDT",
+        "index": 354.88,
+        "price": 354.89,
+        "basis": -0.0788,
+        "funding": 0.001941,
+        "oi": 252355.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "KCEX (Futures)",
+        "symbol": "AVGO_USDT",
+        "index": 355.0,
+        "price": 354.82,
+        "basis": -0.0253,
+        "funding": 0.0047,
+        "oi": 150541.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Bitunix Futures",
+        "symbol": "AVGO_USDT",
+        "index": 355.11,
+        "price": 354.74,
+        "basis": 0.0282,
+        "funding": 0.005174,
+        "oi": 80344.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Crypto.com Exchange (Futures)",
+        "symbol": "AVGOUSD-PERP",
+        "index": 354.53,
+        "price": 354.5,
+        "basis": 0.0847,
+        "funding": -0.005506,
+        "oi": 29128.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "WEEX (Futures)",
+        "symbol": "AVGO-USDT",
+        "index": 355.08,
+        "price": 354.75,
+        "basis": 0.0169,
+        "funding": 0.0,
+        "oi": 23459.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "ApeX Omni",
+        "symbol": "AVGOUSDT",
+        "index": 354.89,
+        "price": 355.79,
+        "basis": -0.3286,
+        "funding": 0.00125,
+        "oi": 7971.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Deepcoin (Derivatives)",
+        "symbol": "AVGOUSDT",
+        "index": 354.888,
+        "price": 354.74,
+        "basis": -0.0344,
+        "funding": -0.0028,
+        "oi": 1633.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Binance (Futures)",
+        "symbol": "AVGOUSDT",
+        "index": 354.8755,
+        "price": 354.81,
+        "basis": -0.0576,
+        "funding": 0.004708,
+        "oi": 13256611.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Gate (Futures)",
+        "symbol": "AVGO_USDT",
+        "index": 354.912,
+        "price": 354.55,
+        "basis": 0.0259,
+        "funding": 0.0,
+        "oi": 1094719.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Bitrue (Futures)",
+        "symbol": "AVGO-USDT",
+        "index": 354.8768,
+        "price": 354.82,
+        "basis": -0.06,
+        "funding": 0.004727,
+        "oi": 5424.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "WhiteBIT Futures",
+        "symbol": "AVGO_PERP",
+        "index": 355.18,
+        "price": 354.88,
+        "basis": 0.0084,
+        "funding": 0.01,
+        "oi": 2578464.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Toobit Futures",
+        "symbol": "AVGO-SWAP-USDT",
+        "index": 354.892,
+        "price": 354.74,
+        "basis": -0.0332,
+        "funding": 0.004791,
+        "oi": 931011.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "LBank (Futures)",
+        "symbol": "AVGOUSDT",
+        "index": 354.87,
+        "price": 355.03,
+        "basis": -0.121,
+        "funding": 0.004791,
+        "oi": 53258.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "edgeX",
+        "symbol": "AVGO-USDC",
+        "index": 354.5387,
+        "price": 354.43,
+        "basis": -0.0455,
+        "funding": -0.045739,
+        "oi": 41765.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "HTX Futures",
+        "symbol": "AVGO-USDT",
+        "index": 354.8949,
+        "price": 354.84,
+        "basis": -0.0606,
+        "funding": 0.0,
+        "oi": 8414.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "GRVT",
+        "symbol": "AVGO_USDT_PERP",
+        "index": 354.9057,
+        "price": 354.86,
+        "basis": -0.0632,
+        "funding": 0.0047,
+        "oi": 2145.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "BigONE Futures",
+        "symbol": "AVGOUSDT",
+        "index": 354.9,
+        "price": 354.72,
+        "basis": -0.0254,
+        "funding": 0.001189,
+        "oi": 36.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "OKX (Futures)",
+        "symbol": "AVGO-USDT-SWAP",
+        "index": 354.93,
+        "price": 354.84,
+        "basis": -0.0507,
+        "funding": 0.000869,
+        "oi": 3904593.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Tapbit (Futures)",
+        "symbol": "AVGO-PERPUSDT",
+        "index": 355.05,
+        "price": 354.83,
+        "basis": -0.0141,
+        "funding": 0.01,
+        "oi": 2056087.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Bitget Futures",
+        "symbol": "AVGOUSDT_UMCBL",
+        "index": 354.811,
+        "price": 354.81,
+        "basis": -0.0758,
+        "funding": 0.0044,
+        "oi": 878113.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Phemex (Futures)",
+        "symbol": "AVGO-PERPUSDT",
+        "index": 355.59,
+        "price": 354.87,
+        "basis": 0.1267,
+        "funding": 0.0,
+        "oi": 793662.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "KuCoin Futures",
+        "symbol": "AVGOUSDTM",
+        "index": 354.79,
+        "price": 354.91,
+        "basis": -0.1098,
+        "funding": 0.0087,
+        "oi": 247379.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Variational Omni",
+        "symbol": "AVGO-PERP",
+        "index": 354.753,
+        "price": 354.75,
+        "basis": -0.0738,
+        "funding": 0.003902,
+        "oi": 218193.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "BTSE (Futures)",
+        "symbol": "AVGO-PERP-USDT",
+        "index": 354.9328,
+        "price": 354.97,
+        "basis": -0.0865,
+        "funding": 0.0,
+        "oi": 82233.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "SoDEX (Futures)",
+        "symbol": "AVGO-USD",
+        "index": 354.56,
+        "price": 355.26,
+        "basis": -0.1211,
+        "funding": 0.005272,
+        "oi": 49727.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "LeveX (Futures)",
+        "symbol": "AVGO-PERP_USDT",
+        "index": 355.0,
+        "price": 354.93,
+        "basis": -0.0563,
+        "funding": 0.01,
+        "oi": 44382.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "AlphaX (Futures)",
+        "symbol": "AVGO_USDT",
+        "index": 354.9021,
+        "price": 354.78,
+        "basis": -0.0416,
+        "funding": 0.0,
+        "oi": 16604.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Arcus (Futures)",
+        "symbol": "AVGO-USD",
+        "index": 354.52,
+        "price": 353.9,
+        "basis": 0.2517,
+        "funding": 0.003386,
+        "oi": 15713.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "XOX",
+        "symbol": "AVGO-USDT",
+        "index": 354.92,
+        "price": 354.96,
+        "basis": -0.0873,
+        "funding": 7.9e-05,
+        "oi": 10660.0,
+        "age_s": 307.0
+      }
+    ]
+  },
+  "onchain": null,
+  "hedge": {
+    "oi_usd": 64773388.0,
+    "median_basis": -0.0355
+  },
+  "mints": [
+    {
+      "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+      "symbol": "AVGOx",
+      "issuer": "xStocks",
+      "issuer_full": "xStocks",
+      "asset": "Broadcom",
+      "rwa_id": "broadcom",
+      "slug": "broadcom",
+      "type": "stock",
+      "reference": 354.891,
+      "price": 349.0635,
+      "gap": -0.016421,
+      "sell_1k": -0.014535,
+      "buy_1k": 0.005997,
+      "sell_10k": 0.020494,
+      "buy_10k": 0.011555,
+      "round_trip_10k": 0.032049,
+      "cap_1pct": null,
+      "cap_status": "under $1k",
+      "depth_down": 6897.0,
+      "reserve": 232886.0,
+      "volume_24h": 59237.0,
+      "multiplier": 1.006162,
+      "multiplier_flag": null,
+      "ref_age_min": 5.1,
+      "ref_venues": 54,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": true,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+          "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+          "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq"
+        },
+        "hook_program": null,
+        "pause_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": 0.014535,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.020494,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 50000.0,
+            "cost": 0.043237,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 100000.0,
+            "cost": 0.077384,
+            "ok": true,
+            "status": "ok"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.005997,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.011555,
+            "ok": true,
+            "status": "ok"
+          }
+        ]
+      },
+      "history": [
+        [
+          0,
+          0.01448,
+          1614.3726326071765
+        ],
+        [
+          1,
+          0.00909,
+          11222.104152628835
+        ],
+        [
+          2,
+          0.01529,
+          3287.2170548892977
+        ],
+        [
+          3,
+          0.02107,
+          null
+        ],
+        [
+          4,
+          0.01961,
+          null
+        ],
+        [
+          5,
+          0.02047,
+          null
+        ],
+        [
+          6,
+          0.0238,
+          null
+        ],
+        [
+          7,
+          0.02121,
+          null
+        ],
+        [
+          8,
+          0.01885,
+          null
+        ],
+        [
+          9,
+          0.00998,
+          10025.744081427161
+        ],
+        [
+          10,
+          0.01348,
+          5926.791317354318
+        ],
+        [
+          11,
+          0.01327,
+          5767.881163356332
+        ],
+        [
+          12,
+          0.01581,
+          1973.4759250260968
+        ],
+        [
+          13,
+          0.02308,
+          null
+        ],
+        [
+          14,
+          0.01976,
+          null
+        ],
+        [
+          15,
+          0.01426,
+          3449.3002813695302
+        ],
+        [
+          16,
+          0.01338,
+          4809.857526641287
+        ],
+        [
+          17,
+          0.01992,
+          null
+        ],
+        [
+          18,
+          0.01137,
+          8274.215821289159
+        ],
+        [
+          19,
+          0.0176,
+          1871.879886228216
+        ],
+        [
+          20,
+          0.02744,
+          null
+        ],
+        [
+          21,
+          0.02618,
+          null
+        ],
+        [
+          22,
+          0.02391,
+          null
+        ],
+        [
+          23,
+          0.02119,
+          null
+        ],
+        [
+          24,
+          0.01849,
+          1196.4479656410863
+        ],
+        [
+          25,
+          0.01789,
+          1527.0881833465055
+        ],
+        [
+          26,
+          0.02654,
+          null
+        ],
+        [
+          27,
+          0.02304,
+          null
+        ],
+        [
+          28,
+          0.02358,
+          null
+        ],
+        [
+          29,
+          0.02199,
+          null
+        ],
+        [
+          30,
+          0.02371,
+          null
+        ],
+        [
+          31,
+          0.0265,
+          null
+        ],
+        [
+          32,
+          0.02251,
+          null
+        ],
+        [
+          33,
+          0.02258,
+          null
+        ],
+        [
+          34,
+          0.02262,
+          null
+        ],
+        [
+          35,
+          0.02157,
+          null
+        ],
+        [
+          36,
+          0.02586,
+          null
+        ],
+        [
+          37,
+          0.02598,
+          null
+        ],
+        [
+          38,
+          0.02272,
+          null
+        ],
+        [
+          39,
+          0.01974,
+          null
+        ],
+        [
+          40,
+          0.01826,
+          null
+        ],
+        [
+          41,
+          0.02597,
+          null
+        ],
+        [
+          42,
+          0.02013,
+          null
+        ],
+        [
+          43,
+          0.02158,
+          null
+        ],
+        [
+          44,
+          0.01771,
+          null
+        ],
+        [
+          45,
+          0.01477,
+          4168.3251514973035
+        ],
+        [
+          46,
+          0.03624,
+          null
+        ],
+        [
+          47,
+          0.0205,
+          null
+        ],
+        [
+          48,
+          0.0219,
+          null
+        ],
+        [
+          49,
+          0.02319,
+          null
+        ],
+        [
+          50,
+          0.00859,
+          11537.67114263009
+        ],
+        [
+          51,
+          0.01399,
+          5413.393754691662
+        ],
+        [
+          52,
+          0.02454,
+          null
+        ],
+        [
+          53,
+          0.02358,
+          null
+        ],
+        [
+          54,
+          0.02385,
+          null
+        ],
+        [
+          55,
+          0.01853,
+          null
+        ],
+        [
+          56,
+          0.01376,
+          4493.9646166423245
+        ],
+        [
+          57,
+          0.0171,
+          4182.3895968385805
+        ],
+        [
+          58,
+          0.01852,
+          3448.5194065055252
+        ],
+        [
+          59,
+          0.02509,
+          null
+        ],
+        [
+          60,
+          0.02578,
+          null
+        ],
+        [
+          61,
+          0.0255,
+          null
+        ],
+        [
+          62,
+          0.01866,
+          2489.8733750725432
+        ],
+        [
+          63,
+          0.0199,
+          null
+        ],
+        [
+          64,
+          0.01212,
+          7664.167573550838
+        ],
+        [
+          65,
+          0.01333,
+          6311.1670670354215
+        ],
+        [
+          66,
+          0.0125,
+          7294.884045687432
+        ],
+        [
+          67,
+          0.01559,
+          3011.742155907208
+        ],
+        [
+          68,
+          0.01596,
+          4721.217193189712
+        ],
+        [
+          69,
+          0.02136,
+          null
+        ],
+        [
+          70,
+          0.01362,
+          4914.146586846455
+        ],
+        [
+          71,
+          0.0217,
+          null
+        ],
+        [
+          72,
+          0.02138,
+          null
+        ],
+        [
+          73,
+          0.02064,
+          null
+        ],
+        [
+          74,
+          0.01812,
+          2193.1228311547875
+        ],
+        [
+          75,
+          0.02595,
+          null
+        ],
+        [
+          76,
+          0.02441,
+          null
+        ],
+        [
+          77,
+          0.01436,
+          5302.998676874808
+        ],
+        [
+          78,
+          0.01865,
+          null
+        ],
+        [
+          79,
+          -0.01788,
+          38808.77356860356
+        ],
+        [
+          80,
+          0.01425,
+          5090.652849405095
+        ],
+        [
+          81,
+          0.01498,
+          3798.2437771625487
+        ],
+        [
+          82,
+          0.01107,
+          8516.007672566759
+        ],
+        [
+          83,
+          0.01089,
+          8575.49193310658
+        ],
+        [
+          84,
+          0.01249,
+          6831.316649936156
+        ],
+        [
+          85,
+          0.0111,
+          8620.193249160542
+        ],
+        [
+          86,
+          0.01565,
+          2535.3360547056004
+        ],
+        [
+          87,
+          0.00974,
+          10313.659196487131
+        ],
+        [
+          88,
+          0.01971,
+          null
+        ],
+        [
+          89,
+          0.02071,
+          null
+        ],
+        [
+          90,
+          -0.00339,
+          27793.860647151996
+        ],
+        [
+          91,
+          0.01765,
+          null
+        ],
+        [
+          92,
+          0.02258,
+          null
+        ],
+        [
+          93,
+          0.01167,
+          7175.437671635393
+        ],
+        [
+          94,
+          0.02003,
+          null
+        ],
+        [
+          95,
+          0.02152,
+          null
+        ],
+        [
+          96,
+          0.02409,
+          null
+        ],
+        [
+          97,
+          0.02239,
+          null
+        ],
+        [
+          98,
+          0.0228,
+          null
+        ],
+        [
+          99,
+          0.02202,
+          null
+        ],
+        [
+          100,
+          0.02243,
+          null
+        ],
+        [
+          101,
+          0.0241,
+          null
+        ],
+        [
+          102,
+          0.02405,
+          null
+        ],
+        [
+          103,
+          0.02004,
+          null
+        ],
+        [
+          104,
+          0.02169,
+          null
+        ],
+        [
+          105,
+          0.02083,
+          null
+        ],
+        [
+          106,
+          0.01837,
+          null
+        ],
+        [
+          107,
+          0.01888,
+          null
+        ],
+        [
+          108,
+          0.01768,
+          null
+        ],
+        [
+          109,
+          0.02178,
+          null
+        ],
+        [
+          110,
+          0.01996,
+          null
+        ],
+        [
+          111,
+          0.01968,
+          null
+        ],
+        [
+          112,
+          0.02208,
+          null
+        ],
+        [
+          113,
+          0.01967,
+          null
+        ],
+        [
+          114,
+          0.02287,
+          null
+        ],
+        [
+          115,
+          0.0216,
+          null
+        ],
+        [
+          116,
+          0.0216,
+          null
+        ],
+        [
+          117,
+          0.02078,
+          null
+        ],
+        [
+          118,
+          0.01131,
+          7869.449508401871
+        ],
+        [
+          119,
+          0.01169,
+          6857.395991563713
+        ],
+        [
+          120,
+          0.01694,
+          null
+        ],
+        [
+          121,
+          0.0139,
+          3645.6870645362187
+        ],
+        [
+          122,
+          0.01577,
+          null
+        ],
+        [
+          123,
+          0.00162,
+          24322.329257208734
+        ],
+        [
+          124,
+          0.01873,
+          null
+        ],
+        [
+          125,
+          0.01445,
+          2835.24381142813
+        ],
+        [
+          126,
+          0.01253,
+          5720.622841889213
+        ]
+      ],
+      "decimals": 8,
+      "capacity": {
+        "largest_sale_within_1pct_usd": null,
+        "method": "quoted bisection",
+        "status": "under $1k",
+        "lower_usd": null,
+        "upper_usd": 1000.0
+      },
+      "pools": [
+        {
+          "market": "Raydium (CLMM)",
+          "down": 6702.0,
+          "up": 6722.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 111.0,
+          "up": 111.0
+        },
+        {
+          "market": "Orca",
+          "down": 60.0,
+          "up": 60.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 24.0,
+          "up": 24.0
+        }
+      ]
+    }
+  ],
+  "times": [
+    "2026-12-03T12:01:14Z",
+    "2026-12-03T12:25:01Z",
+    "2026-12-03T14:25:01Z",
+    "2026-12-03T16:25:01Z",
+    "2026-12-03T18:25:01Z",
+    "2026-12-03T20:25:01Z",
+    "2026-12-03T22:25:01Z",
+    "2026-12-04T00:25:01Z",
+    "2026-12-04T02:25:01Z",
+    "2026-12-04T04:25:01Z",
+    "2026-12-04T08:25:01Z",
+    "2026-12-04T10:25:01Z",
+    "2026-12-04T12:25:01Z",
+    "2026-12-04T14:25:01Z",
+    "2026-12-04T16:25:01Z",
+    "2026-12-04T18:25:01Z",
+    "2026-12-04T20:25:01Z",
+    "2026-12-04T22:25:01Z",
+    "2026-12-05T00:25:02Z",
+    "2026-12-05T02:25:01Z",
+    "2026-12-05T04:25:01Z",
+    "2026-12-05T08:25:01Z",
+    "2026-12-05T10:25:01Z",
+    "2026-12-05T12:25:01Z",
+    "2026-12-05T14:25:01Z",
+    "2026-12-05T16:25:01Z",
+    "2026-12-05T18:25:01Z",
+    "2026-12-05T20:25:01Z",
+    "2026-12-05T22:25:01Z",
+    "2026-12-06T00:25:01Z",
+    "2026-12-06T02:25:01Z",
+    "2026-12-06T04:25:01Z",
+    "2026-12-06T08:25:01Z",
+    "2026-12-06T10:25:01Z",
+    "2026-12-06T12:25:01Z",
+    "2026-12-06T14:25:01Z",
+    "2026-12-06T16:25:01Z",
+    "2026-12-06T18:25:01Z",
+    "2026-12-06T20:25:01Z",
+    "2026-12-06T22:25:01Z",
+    "2026-12-07T00:25:01Z",
+    "2026-12-07T02:25:01Z",
+    "2026-12-07T04:25:01Z",
+    "2026-12-07T08:25:01Z",
+    "2026-12-07T10:25:01Z",
+    "2026-12-07T12:25:02Z",
+    "2026-12-07T14:25:01Z",
+    "2026-12-07T16:25:01Z",
+    "2026-12-07T18:25:01Z",
+    "2026-12-07T20:25:01Z",
+    "2026-12-07T22:25:01Z",
+    "2026-12-08T00:25:01Z",
+    "2026-12-08T02:25:01Z",
+    "2026-12-08T04:25:01Z",
+    "2026-12-08T08:25:01Z",
+    "2026-12-08T10:25:01Z",
+    "2026-12-08T12:25:01Z",
+    "2026-12-08T14:25:01Z",
+    "2026-12-08T16:25:01Z",
+    "2026-12-08T18:25:01Z",
+    "2026-12-08T20:25:01Z",
+    "2026-12-08T22:25:01Z",
+    "2026-12-09T00:25:01Z",
+    "2026-12-09T02:25:01Z",
+    "2026-12-09T04:25:01Z",
+    "2026-12-09T08:25:02Z",
+    "2026-12-09T10:25:01Z",
+    "2026-12-09T12:25:01Z",
+    "2026-12-09T14:25:01Z",
+    "2026-12-09T16:25:01Z",
+    "2026-12-09T18:25:01Z",
+    "2026-12-09T20:25:02Z",
+    "2026-12-09T22:25:01Z",
+    "2026-12-10T00:25:01Z",
+    "2026-12-10T02:25:01Z",
+    "2026-12-10T04:25:01Z",
+    "2026-12-10T08:25:01Z",
+    "2026-12-10T10:25:01Z",
+    "2026-12-10T12:25:01Z",
+    "2026-12-10T14:25:01Z",
+    "2026-12-10T16:25:01Z",
+    "2026-12-10T18:25:01Z",
+    "2026-12-10T20:25:01Z",
+    "2026-12-10T22:25:01Z",
+    "2026-12-11T00:25:02Z",
+    "2026-12-11T02:25:01Z",
+    "2026-12-11T04:25:01Z",
+    "2026-12-11T08:25:01Z",
+    "2026-12-11T10:25:01Z",
+    "2026-12-11T12:25:01Z",
+    "2026-12-11T14:25:01Z",
+    "2026-12-11T16:25:01Z",
+    "2026-12-11T18:25:01Z",
+    "2026-12-11T20:25:01Z",
+    "2026-12-11T22:25:01Z",
+    "2026-12-12T00:25:01Z",
+    "2026-12-12T02:25:02Z",
+    "2026-12-12T04:25:01Z",
+    "2026-12-12T08:25:01Z",
+    "2026-12-12T10:25:01Z",
+    "2026-12-12T12:25:01Z",
+    "2026-12-12T14:25:01Z",
+    "2026-12-12T16:25:02Z",
+    "2026-12-12T18:25:01Z",
+    "2026-12-12T20:25:01Z",
+    "2026-12-12T22:25:01Z",
+    "2026-12-13T00:25:02Z",
+    "2026-12-13T02:25:01Z",
+    "2026-12-13T04:25:01Z",
+    "2026-12-13T08:25:01Z",
+    "2026-12-13T10:25:01Z",
+    "2026-12-13T12:25:01Z",
+    "2026-12-13T14:25:02Z",
+    "2026-12-13T16:25:01Z",
+    "2026-12-13T18:25:01Z",
+    "2026-12-13T20:25:01Z",
+    "2026-12-13T22:25:01Z",
+    "2026-12-14T00:25:01Z",
+    "2026-12-14T02:25:01Z",
+    "2026-12-14T04:25:01Z",
+    "2026-12-14T08:25:01Z",
+    "2026-12-14T10:25:01Z",
+    "2026-12-14T12:25:01Z",
+    "2026-12-14T14:25:01Z",
+    "2026-12-14T16:25:01Z",
+    "2026-12-14T18:25:01Z",
+    "2026-12-14T20:25:01Z"
+  ],
+  "sessions": [
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open"
+  ],
+  "as_of": "2026-12-15T17:25:40Z"
+}

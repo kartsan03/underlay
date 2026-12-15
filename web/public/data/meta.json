@@ -1,0 +1,71 @@
+{
+  "as_of": "2026-12-15T17:25:40Z",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "commit": "86d83da",
+  "recheck": {
+    "checks": 160871,
+    "mismatches": 0,
+    "status": "PASS"
+  },
+  "scope_n": 83,
+  "sell_10k_over_1pct_n": 49,
+  "no_route_10k_n": 6,
+  "under_1k_n": 16,
+  "median_sell_10k": 0.01587660009447056,
+  "median_buy_10k": 0.014496529155335391,
+  "median_round_trip_10k": 0.028099478580262127,
+  "median_cap": 10000.0,
+  "median_ref_age_min": 5.1,
+  "depth_known_n": 81,
+  "runs": 127,
+  "first": "2026-12-03T12:01:14Z",
+  "last": "2026-12-14T20:25:01Z",
+  "issuers": [
+    {
+      "issuer": "Backpack",
+      "n": 51,
+      "median_sell_10k": 0.03109,
+      "over_1pct": 32,
+      "no_route": 4
+    },
+    {
+      "issuer": "xStocks",
+      "n": 27,
+      "median_sell_10k": 0.006406,
+      "over_1pct": 10,
+      "no_route": 0
+    },
+    {
+      "issuer": "Ondo",
+      "n": 2,
+      "median_sell_10k": 0.275869,
+      "over_1pct": 1,
+      "no_route": 1
+    },
+    {
+      "issuer": "Paxos",
+      "n": 1,
+      "median_sell_10k": 0.008291,
+      "over_1pct": 0,
+      "no_route": 0
+    },
+    {
+      "issuer": "Tether",
+      "n": 1,
+      "median_sell_10k": 0.008151,
+      "over_1pct": 0,
+      "no_route": 0
+    },
+    {
+      "issuer": "MKS PAMP",
+      "n": 1,
+      "median_sell_10k": null,
+      "over_1pct": 0,
+      "no_route": 1
+    }
+  ]
+}

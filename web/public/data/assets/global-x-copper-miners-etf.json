@@ -1,0 +1,592 @@
+{
+  "rwa_id": "global-x-copper-miners-etf",
+  "slug": "global-x-copper-miners-etf",
+  "name": "Global X Copper Miners ETF",
+  "symbol": "COPX",
+  "type": "etf",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "reference": {
+    "price": 58.752,
+    "venues": 2,
+    "age_min": 5.0,
+    "quality": "ok",
+    "iqr": 0.000306,
+    "kept": [
+      {
+        "market": "BingX (Futures)",
+        "symbol": "COPX-USDT",
+        "index": 58.77,
+        "price": 58.74,
+        "basis": -0.017,
+        "funding": 0.004,
+        "oi": 292592.0,
+        "age_s": 291.0
+      },
+      {
+        "market": "QFEX",
+        "symbol": "COPX-USD",
+        "index": 58.734,
+        "price": 58.77,
+        "basis": 0.0069,
+        "funding": -1.4e-05,
+        "oi": 276525.0,
+        "age_s": 308.0
+      }
+    ]
+  },
+  "onchain": null,
+  "hedge": {
+    "oi_usd": 569118.0,
+    "median_basis": -0.0051
+  },
+  "mints": [
+    {
+      "mint": "CzLTZppPdZtTjyq3WGpHLstoc3GLhu7zH5Zg6xUa6Gv5",
+      "symbol": "COPX",
+      "issuer": "Backpack",
+      "issuer_full": "Backpack Securities",
+      "asset": "Global X Copper Miners ETF",
+      "rwa_id": "global-x-copper-miners-etf",
+      "slug": "global-x-copper-miners-etf",
+      "type": "etf",
+      "reference": 58.752,
+      "price": 58.8054,
+      "gap": 0.000908,
+      "sell_1k": -0.006224,
+      "buy_1k": 0.018115,
+      "sell_10k": 0.038699,
+      "buy_10k": 0.051903,
+      "round_trip_10k": 0.090601,
+      "cap_1pct": 2206.0,
+      "cap_status": "bracket",
+      "depth_down": 1401.0,
+      "reserve": 118476.0,
+      "volume_24h": 34366.0,
+      "multiplier": 1.0,
+      "multiplier_flag": null,
+      "ref_age_min": 5.0,
+      "ref_venues": 2,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": true,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "4S7eNNQcLMHeZr8MCX7cPmMKbqnVVUZ1PRRLAopTTeQt",
+          "freeze_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+          "permanent_delegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+        },
+        "hook_program": null,
+        "pause_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": 0.006224,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 1778.0,
+            "cost": 0.008414,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 2053.0,
+            "cost": 0.00939,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 2206.0,
+            "cost": 0.009929,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 2371.0,
+            "cost": 0.010509,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 3162.0,
+            "cost": 0.013334,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.038699,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 50000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          },
+          {
+            "usd": 100000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.018115,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.051903,
+            "ok": true,
+            "status": "ok"
+          }
+        ]
+      },
+      "history": [
+        [
+          3,
+          0.04771,
+          null
+        ],
+        [
+          4,
+          0.04454,
+          null
+        ],
+        [
+          5,
+          0.04337,
+          null
+        ],
+        [
+          14,
+          0.04973,
+          null
+        ],
+        [
+          15,
+          0.04359,
+          null
+        ],
+        [
+          16,
+          0.04335,
+          null
+        ],
+        [
+          17,
+          0.04343,
+          null
+        ],
+        [
+          47,
+          0.03691,
+          2305.918700978422
+        ],
+        [
+          48,
+          0.03914,
+          1718.0549269430621
+        ],
+        [
+          49,
+          0.04138,
+          1188.0733648995385
+        ],
+        [
+          50,
+          0.041,
+          null
+        ],
+        [
+          58,
+          0.03953,
+          1326.2715396999743
+        ],
+        [
+          59,
+          0.04609,
+          null
+        ],
+        [
+          60,
+          0.0484,
+          null
+        ],
+        [
+          61,
+          0.05039,
+          null
+        ],
+        [
+          69,
+          0.038,
+          1713.585283619116
+        ],
+        [
+          70,
+          0.03623,
+          2723.2787215301214
+        ],
+        [
+          71,
+          0.04593,
+          null
+        ],
+        [
+          80,
+          0.03883,
+          1855.3554042925398
+        ],
+        [
+          81,
+          0.03648,
+          2588.726565232984
+        ],
+        [
+          82,
+          0.03554,
+          2973.490167707927
+        ],
+        [
+          91,
+          0.04926,
+          null
+        ],
+        [
+          92,
+          0.04974,
+          null
+        ],
+        [
+          93,
+          0.04719,
+          null
+        ],
+        [
+          124,
+          0.03858,
+          2098.2996437509614
+        ],
+        [
+          125,
+          0.03606,
+          2935.3555825695157
+        ],
+        [
+          126,
+          0.04511,
+          null
+        ]
+      ],
+      "decimals": 6,
+      "capacity": {
+        "largest_sale_within_1pct_usd": 2206.0,
+        "method": "quoted bisection",
+        "status": "bracket",
+        "lower_usd": 2206.0,
+        "upper_usd": 2371.0
+      },
+      "pools": [
+        {
+          "market": "Raydium (CLMM)",
+          "down": 1011.0,
+          "up": 1014.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 168.0,
+          "up": 168.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 26.0,
+          "up": 26.0
+        },
+        {
+          "market": "Raydium",
+          "down": 196.0,
+          "up": 196.0
+        }
+      ]
+    }
+  ],
+  "times": [
+    "2026-12-03T12:01:14Z",
+    "2026-12-03T12:25:01Z",
+    "2026-12-03T14:25:01Z",
+    "2026-12-03T16:25:01Z",
+    "2026-12-03T18:25:01Z",
+    "2026-12-03T20:25:01Z",
+    "2026-12-03T22:25:01Z",
+    "2026-12-04T00:25:01Z",
+    "2026-12-04T02:25:01Z",
+    "2026-12-04T04:25:01Z",
+    "2026-12-04T08:25:01Z",
+    "2026-12-04T10:25:01Z",
+    "2026-12-04T12:25:01Z",
+    "2026-12-04T14:25:01Z",
+    "2026-12-04T16:25:01Z",
+    "2026-12-04T18:25:01Z",
+    "2026-12-04T20:25:01Z",
+    "2026-12-04T22:25:01Z",
+    "2026-12-05T00:25:02Z",
+    "2026-12-05T02:25:01Z",
+    "2026-12-05T04:25:01Z",
+    "2026-12-05T08:25:01Z",
+    "2026-12-05T10:25:01Z",
+    "2026-12-05T12:25:01Z",
+    "2026-12-05T14:25:01Z",
+    "2026-12-05T16:25:01Z",
+    "2026-12-05T18:25:01Z",
+    "2026-12-05T20:25:01Z",
+    "2026-12-05T22:25:01Z",
+    "2026-12-06T00:25:01Z",
+    "2026-12-06T02:25:01Z",
+    "2026-12-06T04:25:01Z",
+    "2026-12-06T08:25:01Z",
+    "2026-12-06T10:25:01Z",
+    "2026-12-06T12:25:01Z",
+    "2026-12-06T14:25:01Z",
+    "2026-12-06T16:25:01Z",
+    "2026-12-06T18:25:01Z",
+    "2026-12-06T20:25:01Z",
+    "2026-12-06T22:25:01Z",
+    "2026-12-07T00:25:01Z",
+    "2026-12-07T02:25:01Z",
+    "2026-12-07T04:25:01Z",
+    "2026-12-07T08:25:01Z",
+    "2026-12-07T10:25:01Z",
+    "2026-12-07T12:25:02Z",
+    "2026-12-07T14:25:01Z",
+    "2026-12-07T16:25:01Z",
+    "2026-12-07T18:25:01Z",
+    "2026-12-07T20:25:01Z",
+    "2026-12-07T22:25:01Z",
+    "2026-12-08T00:25:01Z",
+    "2026-12-08T02:25:01Z",
+    "2026-12-08T04:25:01Z",
+    "2026-12-08T08:25:01Z",
+    "2026-12-08T10:25:01Z",
+    "2026-12-08T12:25:01Z",
+    "2026-12-08T14:25:01Z",
+    "2026-12-08T16:25:01Z",
+    "2026-12-08T18:25:01Z",
+    "2026-12-08T20:25:01Z",
+    "2026-12-08T22:25:01Z",
+    "2026-12-09T00:25:01Z",
+    "2026-12-09T02:25:01Z",
+    "2026-12-09T04:25:01Z",
+    "2026-12-09T08:25:02Z",
+    "2026-12-09T10:25:01Z",
+    "2026-12-09T12:25:01Z",
+    "2026-12-09T14:25:01Z",
+    "2026-12-09T16:25:01Z",
+    "2026-12-09T18:25:01Z",
+    "2026-12-09T20:25:02Z",
+    "2026-12-09T22:25:01Z",
+    "2026-12-10T00:25:01Z",
+    "2026-12-10T02:25:01Z",
+    "2026-12-10T04:25:01Z",
+    "2026-12-10T08:25:01Z",
+    "2026-12-10T10:25:01Z",
+    "2026-12-10T12:25:01Z",
+    "2026-12-10T14:25:01Z",
+    "2026-12-10T16:25:01Z",
+    "2026-12-10T18:25:01Z",
+    "2026-12-10T20:25:01Z",
+    "2026-12-10T22:25:01Z",
+    "2026-12-11T00:25:02Z",
+    "2026-12-11T02:25:01Z",
+    "2026-12-11T04:25:01Z",
+    "2026-12-11T08:25:01Z",
+    "2026-12-11T10:25:01Z",
+    "2026-12-11T12:25:01Z",
+    "2026-12-11T14:25:01Z",
+    "2026-12-11T16:25:01Z",
+    "2026-12-11T18:25:01Z",
+    "2026-12-11T20:25:01Z",
+    "2026-12-11T22:25:01Z",
+    "2026-12-12T00:25:01Z",
+    "2026-12-12T02:25:02Z",
+    "2026-12-12T04:25:01Z",
+    "2026-12-12T08:25:01Z",
+    "2026-12-12T10:25:01Z",
+    "2026-12-12T12:25:01Z",
+    "2026-12-12T14:25:01Z",
+    "2026-12-12T16:25:02Z",
+    "2026-12-12T18:25:01Z",
+    "2026-12-12T20:25:01Z",
+    "2026-12-12T22:25:01Z",
+    "2026-12-13T00:25:02Z",
+    "2026-12-13T02:25:01Z",
+    "2026-12-13T04:25:01Z",
+    "2026-12-13T08:25:01Z",
+    "2026-12-13T10:25:01Z",
+    "2026-12-13T12:25:01Z",
+    "2026-12-13T14:25:02Z",
+    "2026-12-13T16:25:01Z",
+    "2026-12-13T18:25:01Z",
+    "2026-12-13T20:25:01Z",
+    "2026-12-13T22:25:01Z",
+    "2026-12-14T00:25:01Z",
+    "2026-12-14T02:25:01Z",
+    "2026-12-14T04:25:01Z",
+    "2026-12-14T08:25:01Z",
+    "2026-12-14T10:25:01Z",
+    "2026-12-14T12:25:01Z",
+    "2026-12-14T14:25:01Z",
+    "2026-12-14T16:25:01Z",
+    "2026-12-14T18:25:01Z",
+    "2026-12-14T20:25:01Z"
+  ],
+  "sessions": [
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open"
+  ],
+  "as_of": "2026-12-15T17:25:40Z"
+}

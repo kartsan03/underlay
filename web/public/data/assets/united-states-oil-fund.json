@@ -1,0 +1,1847 @@
+{
+  "rwa_id": "united-states-oil-fund",
+  "slug": "united-states-oil-fund",
+  "name": "United States Oil Fund",
+  "symbol": "USO",
+  "type": "etf",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "reference": {
+    "price": 127.13,
+    "venues": 10,
+    "age_min": 5.1,
+    "quality": "ok",
+    "iqr": 0.001278,
+    "kept": [
+      {
+        "market": "BingX (Futures)",
+        "symbol": "USO-USDT",
+        "index": 126.81,
+        "price": 126.65,
+        "basis": 0.0473,
+        "funding": -0.005,
+        "oi": 958744.0,
+        "age_s": 291.0
+      },
+      {
+        "market": "ApeX Omni",
+        "symbol": "USOUSDT",
+        "index": 127.17,
+        "price": 126.12,
+        "basis": 0.7527,
+        "funding": 0.00125,
+        "oi": 366718.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "WEEX (Futures)",
+        "symbol": "USO-USDT",
+        "index": 126.89,
+        "price": 126.83,
+        "basis": -0.0315,
+        "funding": 0.0,
+        "oi": 1609.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "LBank (Futures)",
+        "symbol": "USOUSDT",
+        "index": 127.13,
+        "price": 126.66,
+        "basis": 0.2919,
+        "funding": 0.0,
+        "oi": 21739.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Arcus (Futures)",
+        "symbol": "USO-USD",
+        "index": 127.13,
+        "price": 127.2,
+        "basis": 0.0236,
+        "funding": -0.001271,
+        "oi": 482107.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Robinhood Chain Lighter (Futures)",
+        "symbol": "USO_USDG",
+        "index": 127.13,
+        "price": 127.07,
+        "basis": 0.0472,
+        "funding": 0.0004,
+        "oi": 472582.0,
+        "age_s": 308.0
+      },
+      {
+        "market": "MEXC (Futures)",
+        "symbol": "USO_USDT",
+        "index": 127.15,
+        "price": 126.5,
+        "basis": 0.4344,
+        "funding": 0.0,
+        "oi": 184890.0,
+        "age_s": 600.0
+      },
+      {
+        "market": "XT.COM (Derivatives)",
+        "symbol": "USO_USDT",
+        "index": 127.3,
+        "price": 126.92,
+        "basis": 0.2204,
+        "funding": 0.0,
+        "oi": 13080616.0,
+        "age_s": 1184.0
+      },
+      {
+        "market": "OKX (Futures)",
+        "symbol": "USO-USDT-SWAP",
+        "index": 127.33,
+        "price": 126.86,
+        "basis": 0.2914,
+        "funding": 0.0,
+        "oi": 97307.0,
+        "age_s": 1185.0
+      },
+      {
+        "market": "Hotcoin (Futures)",
+        "symbol": "USO_USDT",
+        "index": 126.96,
+        "price": 126.86,
+        "basis": 0.0,
+        "funding": 0.000518,
+        "oi": 0.0,
+        "age_s": 1185.0
+      }
+    ]
+  },
+  "onchain": null,
+  "hedge": {
+    "oi_usd": 15666312.0,
+    "median_basis": 0.1339
+  },
+  "mints": [
+    {
+      "mint": "USNv3NkKA27Dh4nsHJDPhW4VoEcTQmjoZyJt2dqdwFu",
+      "symbol": "USO",
+      "issuer": "Backpack",
+      "issuer_full": "Backpack Securities",
+      "asset": "United States Oil Fund",
+      "rwa_id": "united-states-oil-fund",
+      "slug": "united-states-oil-fund",
+      "type": "etf",
+      "reference": 127.13,
+      "price": 127.156,
+      "gap": 0.000204,
+      "sell_1k": -0.043818,
+      "buy_1k": 0.036641,
+      "sell_10k": 0.131342,
+      "buy_10k": 0.238578,
+      "round_trip_10k": 0.36992,
+      "cap_1pct": null,
+      "cap_status": "under $1k",
+      "depth_down": 863.0,
+      "reserve": 42466.0,
+      "volume_24h": 1720.0,
+      "multiplier": 1.0,
+      "multiplier_flag": null,
+      "ref_age_min": 5.1,
+      "ref_venues": 10,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": true,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "9QcovrmyR7yb988nznuHDEJQvRFvtcjPaNEJjg8htmru",
+          "freeze_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+          "permanent_delegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+        },
+        "hook_program": null,
+        "pause_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": 0.043818,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.131342,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 50000.0,
+            "cost": 0.365919,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 100000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.036641,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.238578,
+            "ok": true,
+            "status": "ok"
+          }
+        ]
+      },
+      "history": [
+        [
+          0,
+          0.07277,
+          null
+        ],
+        [
+          1,
+          0.07242,
+          null
+        ],
+        [
+          2,
+          0.0527,
+          null
+        ],
+        [
+          3,
+          0.052,
+          1348.8688605877935
+        ],
+        [
+          4,
+          0.05904,
+          null
+        ],
+        [
+          5,
+          0.05776,
+          null
+        ],
+        [
+          6,
+          0.05227,
+          null
+        ],
+        [
+          7,
+          0.06193,
+          null
+        ],
+        [
+          8,
+          0.06149,
+          null
+        ],
+        [
+          9,
+          0.05819,
+          null
+        ],
+        [
+          10,
+          0.07039,
+          null
+        ],
+        [
+          11,
+          0.05187,
+          null
+        ],
+        [
+          12,
+          0.06041,
+          null
+        ],
+        [
+          13,
+          0.05819,
+          null
+        ],
+        [
+          14,
+          0.06078,
+          null
+        ],
+        [
+          15,
+          0.06439,
+          null
+        ],
+        [
+          16,
+          0.08274,
+          null
+        ],
+        [
+          17,
+          0.08594,
+          null
+        ],
+        [
+          18,
+          0.12407,
+          null
+        ],
+        [
+          19,
+          0.11373,
+          1131.8773013466412
+        ],
+        [
+          20,
+          0.10585,
+          null
+        ],
+        [
+          21,
+          0.1074,
+          null
+        ],
+        [
+          22,
+          0.12266,
+          null
+        ],
+        [
+          23,
+          0.11877,
+          null
+        ],
+        [
+          24,
+          0.11287,
+          null
+        ],
+        [
+          25,
+          0.12687,
+          null
+        ],
+        [
+          26,
+          0.11316,
+          null
+        ],
+        [
+          27,
+          0.11449,
+          null
+        ],
+        [
+          28,
+          0.11271,
+          null
+        ],
+        [
+          29,
+          0.10887,
+          null
+        ],
+        [
+          30,
+          0.09748,
+          null
+        ],
+        [
+          31,
+          0.09925,
+          null
+        ],
+        [
+          32,
+          0.09691,
+          null
+        ],
+        [
+          33,
+          0.0941,
+          null
+        ],
+        [
+          34,
+          0.08343,
+          null
+        ],
+        [
+          35,
+          0.08302,
+          null
+        ],
+        [
+          36,
+          0.07064,
+          null
+        ],
+        [
+          37,
+          0.08199,
+          null
+        ],
+        [
+          38,
+          0.07737,
+          null
+        ],
+        [
+          39,
+          0.08644,
+          null
+        ],
+        [
+          40,
+          0.08549,
+          null
+        ],
+        [
+          41,
+          0.08317,
+          null
+        ],
+        [
+          42,
+          0.08461,
+          null
+        ],
+        [
+          43,
+          0.07611,
+          null
+        ],
+        [
+          44,
+          0.07623,
+          null
+        ],
+        [
+          45,
+          0.09283,
+          null
+        ],
+        [
+          46,
+          0.08818,
+          null
+        ],
+        [
+          47,
+          0.08519,
+          null
+        ],
+        [
+          48,
+          0.08572,
+          null
+        ],
+        [
+          49,
+          0.091,
+          null
+        ],
+        [
+          50,
+          0.08967,
+          null
+        ],
+        [
+          51,
+          0.09082,
+          null
+        ],
+        [
+          52,
+          0.08962,
+          null
+        ],
+        [
+          53,
+          0.10808,
+          null
+        ],
+        [
+          54,
+          0.11446,
+          null
+        ],
+        [
+          55,
+          0.1038,
+          null
+        ],
+        [
+          56,
+          0.10327,
+          null
+        ],
+        [
+          57,
+          0.10708,
+          null
+        ],
+        [
+          58,
+          0.11446,
+          null
+        ],
+        [
+          59,
+          0.09899,
+          null
+        ],
+        [
+          60,
+          0.10594,
+          null
+        ],
+        [
+          61,
+          0.11028,
+          null
+        ],
+        [
+          62,
+          0.10937,
+          null
+        ],
+        [
+          63,
+          0.11554,
+          null
+        ],
+        [
+          64,
+          0.11418,
+          null
+        ],
+        [
+          65,
+          0.10615,
+          null
+        ],
+        [
+          66,
+          0.10222,
+          null
+        ],
+        [
+          67,
+          0.09643,
+          null
+        ],
+        [
+          68,
+          0.09057,
+          null
+        ],
+        [
+          69,
+          0.08244,
+          null
+        ],
+        [
+          70,
+          0.08271,
+          null
+        ],
+        [
+          71,
+          0.09328,
+          null
+        ],
+        [
+          72,
+          0.08293,
+          null
+        ],
+        [
+          73,
+          0.08858,
+          null
+        ],
+        [
+          74,
+          0.09479,
+          null
+        ],
+        [
+          75,
+          0.09604,
+          null
+        ],
+        [
+          76,
+          0.10189,
+          null
+        ],
+        [
+          77,
+          0.11273,
+          null
+        ],
+        [
+          78,
+          0.11019,
+          null
+        ],
+        [
+          79,
+          0.10462,
+          null
+        ],
+        [
+          80,
+          0.11644,
+          null
+        ],
+        [
+          81,
+          0.11536,
+          null
+        ],
+        [
+          82,
+          0.11613,
+          null
+        ],
+        [
+          83,
+          0.11366,
+          null
+        ],
+        [
+          84,
+          0.12382,
+          null
+        ],
+        [
+          85,
+          0.12182,
+          null
+        ],
+        [
+          86,
+          0.11976,
+          null
+        ],
+        [
+          87,
+          0.11914,
+          null
+        ],
+        [
+          88,
+          0.12201,
+          null
+        ],
+        [
+          89,
+          0.11781,
+          null
+        ],
+        [
+          90,
+          0.12293,
+          null
+        ],
+        [
+          91,
+          0.11804,
+          null
+        ],
+        [
+          92,
+          0.12356,
+          null
+        ],
+        [
+          93,
+          0.12946,
+          null
+        ],
+        [
+          94,
+          0.11645,
+          null
+        ],
+        [
+          95,
+          0.11399,
+          null
+        ],
+        [
+          96,
+          0.11335,
+          null
+        ],
+        [
+          97,
+          0.10778,
+          null
+        ],
+        [
+          98,
+          0.11028,
+          null
+        ],
+        [
+          99,
+          0.10668,
+          null
+        ],
+        [
+          100,
+          0.10524,
+          null
+        ],
+        [
+          101,
+          0.10432,
+          null
+        ],
+        [
+          102,
+          0.10775,
+          null
+        ],
+        [
+          103,
+          0.11234,
+          null
+        ],
+        [
+          104,
+          0.11852,
+          null
+        ],
+        [
+          105,
+          0.1137,
+          null
+        ],
+        [
+          106,
+          0.1153,
+          null
+        ],
+        [
+          107,
+          0.1053,
+          null
+        ],
+        [
+          108,
+          0.10215,
+          null
+        ],
+        [
+          109,
+          0.10893,
+          null
+        ],
+        [
+          110,
+          0.10776,
+          null
+        ],
+        [
+          111,
+          0.10851,
+          null
+        ],
+        [
+          112,
+          0.1176,
+          null
+        ],
+        [
+          113,
+          0.10682,
+          null
+        ],
+        [
+          114,
+          0.11233,
+          null
+        ],
+        [
+          115,
+          0.1022,
+          null
+        ],
+        [
+          116,
+          0.10644,
+          null
+        ],
+        [
+          117,
+          0.11387,
+          null
+        ],
+        [
+          118,
+          0.10169,
+          null
+        ],
+        [
+          119,
+          0.10519,
+          null
+        ],
+        [
+          120,
+          0.10744,
+          null
+        ],
+        [
+          122,
+          0.11092,
+          null
+        ],
+        [
+          123,
+          0.11641,
+          null
+        ],
+        [
+          124,
+          0.10759,
+          null
+        ],
+        [
+          125,
+          0.1138,
+          null
+        ],
+        [
+          126,
+          0.11886,
+          null
+        ]
+      ],
+      "decimals": 6,
+      "capacity": {
+        "largest_sale_within_1pct_usd": null,
+        "method": "quoted bisection",
+        "status": "under $1k",
+        "lower_usd": null,
+        "upper_usd": 1000.0
+      },
+      "pools": [
+        {
+          "market": "Raydium (CLMM)",
+          "down": 217.0,
+          "up": 218.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 34.0,
+          "up": 34.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 612.0,
+          "up": 614.0
+        }
+      ]
+    },
+    {
+      "mint": "rpydAzWdCy85HEmoQkH5PVxYtDYQWjmLxgHHadxondo",
+      "symbol": "USOON",
+      "issuer": "Ondo",
+      "issuer_full": "Ondo Finance",
+      "asset": "United States Oil Fund",
+      "rwa_id": "united-states-oil-fund",
+      "slug": "united-states-oil-fund",
+      "type": "etf",
+      "reference": 127.13,
+      "price": 130.9067,
+      "gap": 0.029708,
+      "sell_1k": -0.047553,
+      "buy_1k": 0.108375,
+      "sell_10k": 0.275869,
+      "buy_10k": 0.444825,
+      "round_trip_10k": 0.720694,
+      "cap_1pct": null,
+      "cap_status": "under $1k",
+      "depth_down": 1089.0,
+      "reserve": 27021.0,
+      "volume_24h": 3.0,
+      "multiplier": 1.0,
+      "multiplier_flag": null,
+      "ref_age_min": 5.1,
+      "ref_venues": 10,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": false,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+          "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+          "permanent_delegate": null
+        },
+        "hook_program": null,
+        "pause_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": 0.047553,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.275869,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 50000.0,
+            "cost": 0.649399,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 100000.0,
+            "cost": 0.786842,
+            "ok": true,
+            "status": "ok"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.108375,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.444825,
+            "ok": true,
+            "status": "ok"
+          }
+        ]
+      },
+      "history": [
+        [
+          0,
+          0.19825,
+          null
+        ],
+        [
+          1,
+          0.19886,
+          null
+        ],
+        [
+          2,
+          0.19991,
+          null
+        ],
+        [
+          3,
+          0.2009,
+          null
+        ],
+        [
+          4,
+          0.22721,
+          null
+        ],
+        [
+          5,
+          0.22238,
+          null
+        ],
+        [
+          6,
+          0.22362,
+          null
+        ],
+        [
+          7,
+          0.22386,
+          null
+        ],
+        [
+          8,
+          0.22207,
+          null
+        ],
+        [
+          9,
+          0.21639,
+          null
+        ],
+        [
+          10,
+          0.18933,
+          null
+        ],
+        [
+          11,
+          0.18366,
+          null
+        ],
+        [
+          12,
+          0.17835,
+          null
+        ],
+        [
+          13,
+          0.17937,
+          null
+        ],
+        [
+          14,
+          0.18136,
+          null
+        ],
+        [
+          15,
+          0.18766,
+          null
+        ],
+        [
+          16,
+          0.18937,
+          null
+        ],
+        [
+          17,
+          0.18906,
+          null
+        ],
+        [
+          21,
+          0.21186,
+          null
+        ],
+        [
+          22,
+          0.21421,
+          null
+        ],
+        [
+          23,
+          0.27243,
+          null
+        ],
+        [
+          24,
+          0.22485,
+          null
+        ],
+        [
+          25,
+          0.22491,
+          null
+        ],
+        [
+          26,
+          0.22547,
+          null
+        ],
+        [
+          27,
+          0.22631,
+          null
+        ],
+        [
+          28,
+          0.2276,
+          null
+        ],
+        [
+          29,
+          0.22637,
+          null
+        ],
+        [
+          30,
+          0.22782,
+          null
+        ],
+        [
+          31,
+          0.22782,
+          null
+        ],
+        [
+          32,
+          0.23678,
+          null
+        ],
+        [
+          33,
+          0.22841,
+          null
+        ],
+        [
+          34,
+          0.23843,
+          null
+        ],
+        [
+          35,
+          0.24203,
+          null
+        ],
+        [
+          36,
+          0.23923,
+          null
+        ],
+        [
+          37,
+          0.24,
+          null
+        ],
+        [
+          38,
+          0.24039,
+          null
+        ],
+        [
+          39,
+          0.24203,
+          null
+        ],
+        [
+          40,
+          0.23677,
+          null
+        ],
+        [
+          41,
+          0.23856,
+          null
+        ],
+        [
+          42,
+          0.24148,
+          null
+        ],
+        [
+          43,
+          0.23102,
+          null
+        ],
+        [
+          44,
+          0.22641,
+          null
+        ],
+        [
+          45,
+          0.22007,
+          null
+        ],
+        [
+          46,
+          0.22156,
+          null
+        ],
+        [
+          47,
+          0.24634,
+          null
+        ],
+        [
+          48,
+          0.24064,
+          null
+        ],
+        [
+          49,
+          0.23331,
+          null
+        ],
+        [
+          50,
+          0.23171,
+          null
+        ],
+        [
+          51,
+          0.23097,
+          null
+        ],
+        [
+          52,
+          0.23147,
+          null
+        ],
+        [
+          53,
+          0.29481,
+          null
+        ],
+        [
+          54,
+          0.30219,
+          null
+        ],
+        [
+          55,
+          0.29861,
+          null
+        ],
+        [
+          56,
+          0.30257,
+          null
+        ],
+        [
+          57,
+          0.30033,
+          null
+        ],
+        [
+          58,
+          0.32104,
+          null
+        ],
+        [
+          59,
+          0.32464,
+          null
+        ],
+        [
+          60,
+          0.31755,
+          null
+        ],
+        [
+          61,
+          0.31706,
+          null
+        ],
+        [
+          62,
+          0.31738,
+          null
+        ],
+        [
+          63,
+          0.31858,
+          null
+        ],
+        [
+          64,
+          0.31823,
+          null
+        ],
+        [
+          65,
+          0.32082,
+          null
+        ],
+        [
+          66,
+          0.31773,
+          null
+        ],
+        [
+          67,
+          0.31758,
+          null
+        ],
+        [
+          68,
+          0.3221,
+          null
+        ],
+        [
+          69,
+          0.31902,
+          null
+        ],
+        [
+          70,
+          0.31636,
+          null
+        ],
+        [
+          71,
+          0.31484,
+          null
+        ],
+        [
+          73,
+          0.31659,
+          null
+        ],
+        [
+          74,
+          0.31309,
+          null
+        ],
+        [
+          75,
+          0.31345,
+          null
+        ],
+        [
+          76,
+          0.31242,
+          null
+        ],
+        [
+          77,
+          0.31884,
+          null
+        ],
+        [
+          78,
+          0.31802,
+          null
+        ],
+        [
+          79,
+          0.32104,
+          null
+        ],
+        [
+          80,
+          0.31421,
+          null
+        ],
+        [
+          81,
+          0.31466,
+          null
+        ],
+        [
+          82,
+          0.31483,
+          null
+        ],
+        [
+          83,
+          0.31167,
+          null
+        ],
+        [
+          84,
+          0.30901,
+          null
+        ],
+        [
+          85,
+          0.30401,
+          null
+        ],
+        [
+          86,
+          0.29878,
+          null
+        ],
+        [
+          87,
+          0.28161,
+          null
+        ],
+        [
+          88,
+          0.28502,
+          null
+        ],
+        [
+          89,
+          0.27722,
+          null
+        ],
+        [
+          90,
+          0.27632,
+          null
+        ],
+        [
+          91,
+          0.27187,
+          null
+        ],
+        [
+          92,
+          0.2761,
+          null
+        ],
+        [
+          93,
+          0.27371,
+          null
+        ],
+        [
+          94,
+          0.273,
+          null
+        ],
+        [
+          95,
+          0.27563,
+          null
+        ],
+        [
+          96,
+          0.27712,
+          null
+        ],
+        [
+          97,
+          0.27647,
+          null
+        ],
+        [
+          98,
+          0.27639,
+          null
+        ],
+        [
+          99,
+          0.27614,
+          null
+        ],
+        [
+          100,
+          0.27644,
+          null
+        ],
+        [
+          101,
+          0.277,
+          null
+        ],
+        [
+          102,
+          0.27717,
+          null
+        ],
+        [
+          103,
+          0.27526,
+          null
+        ],
+        [
+          104,
+          0.27448,
+          null
+        ],
+        [
+          105,
+          0.27402,
+          null
+        ],
+        [
+          106,
+          0.27263,
+          null
+        ],
+        [
+          107,
+          0.27283,
+          null
+        ],
+        [
+          108,
+          0.27272,
+          null
+        ],
+        [
+          109,
+          0.27317,
+          null
+        ],
+        [
+          110,
+          0.27429,
+          null
+        ],
+        [
+          111,
+          0.27412,
+          null
+        ],
+        [
+          112,
+          0.27527,
+          null
+        ],
+        [
+          113,
+          0.2742,
+          null
+        ],
+        [
+          114,
+          0.27533,
+          null
+        ],
+        [
+          115,
+          0.27384,
+          null
+        ],
+        [
+          116,
+          0.27437,
+          null
+        ],
+        [
+          117,
+          0.27426,
+          null
+        ],
+        [
+          118,
+          0.27988,
+          null
+        ],
+        [
+          119,
+          0.29014,
+          null
+        ],
+        [
+          120,
+          0.29061,
+          null
+        ],
+        [
+          122,
+          0.29247,
+          null
+        ],
+        [
+          123,
+          0.2924,
+          null
+        ],
+        [
+          124,
+          0.29317,
+          null
+        ],
+        [
+          125,
+          0.29316,
+          null
+        ],
+        [
+          126,
+          0.29224,
+          null
+        ]
+      ],
+      "decimals": 9,
+      "capacity": {
+        "largest_sale_within_1pct_usd": null,
+        "method": "quoted bisection",
+        "status": "under $1k",
+        "lower_usd": null,
+        "upper_usd": 1000.0
+      },
+      "pools": [
+        {
+          "market": "Meteora DAMM V2",
+          "down": 1089.0,
+          "up": 1092.0
+        }
+      ]
+    }
+  ],
+  "times": [
+    "2026-12-03T12:01:14Z",
+    "2026-12-03T12:25:01Z",
+    "2026-12-03T14:25:01Z",
+    "2026-12-03T16:25:01Z",
+    "2026-12-03T18:25:01Z",
+    "2026-12-03T20:25:01Z",
+    "2026-12-03T22:25:01Z",
+    "2026-12-04T00:25:01Z",
+    "2026-12-04T02:25:01Z",
+    "2026-12-04T04:25:01Z",
+    "2026-12-04T08:25:01Z",
+    "2026-12-04T10:25:01Z",
+    "2026-12-04T12:25:01Z",
+    "2026-12-04T14:25:01Z",
+    "2026-12-04T16:25:01Z",
+    "2026-12-04T18:25:01Z",
+    "2026-12-04T20:25:01Z",
+    "2026-12-04T22:25:01Z",
+    "2026-12-05T00:25:02Z",
+    "2026-12-05T02:25:01Z",
+    "2026-12-05T04:25:01Z",
+    "2026-12-05T08:25:01Z",
+    "2026-12-05T10:25:01Z",
+    "2026-12-05T12:25:01Z",
+    "2026-12-05T14:25:01Z",
+    "2026-12-05T16:25:01Z",
+    "2026-12-05T18:25:01Z",
+    "2026-12-05T20:25:01Z",
+    "2026-12-05T22:25:01Z",
+    "2026-12-06T00:25:01Z",
+    "2026-12-06T02:25:01Z",
+    "2026-12-06T04:25:01Z",
+    "2026-12-06T08:25:01Z",
+    "2026-12-06T10:25:01Z",
+    "2026-12-06T12:25:01Z",
+    "2026-12-06T14:25:01Z",
+    "2026-12-06T16:25:01Z",
+    "2026-12-06T18:25:01Z",
+    "2026-12-06T20:25:01Z",
+    "2026-12-06T22:25:01Z",
+    "2026-12-07T00:25:01Z",
+    "2026-12-07T02:25:01Z",
+    "2026-12-07T04:25:01Z",
+    "2026-12-07T08:25:01Z",
+    "2026-12-07T10:25:01Z",
+    "2026-12-07T12:25:02Z",
+    "2026-12-07T14:25:01Z",
+    "2026-12-07T16:25:01Z",
+    "2026-12-07T18:25:01Z",
+    "2026-12-07T20:25:01Z",
+    "2026-12-07T22:25:01Z",
+    "2026-12-08T00:25:01Z",
+    "2026-12-08T02:25:01Z",
+    "2026-12-08T04:25:01Z",
+    "2026-12-08T08:25:01Z",
+    "2026-12-08T10:25:01Z",
+    "2026-12-08T12:25:01Z",
+    "2026-12-08T14:25:01Z",
+    "2026-12-08T16:25:01Z",
+    "2026-12-08T18:25:01Z",
+    "2026-12-08T20:25:01Z",
+    "2026-12-08T22:25:01Z",
+    "2026-12-09T00:25:01Z",
+    "2026-12-09T02:25:01Z",
+    "2026-12-09T04:25:01Z",
+    "2026-12-09T08:25:02Z",
+    "2026-12-09T10:25:01Z",
+    "2026-12-09T12:25:01Z",
+    "2026-12-09T14:25:01Z",
+    "2026-12-09T16:25:01Z",
+    "2026-12-09T18:25:01Z",
+    "2026-12-09T20:25:02Z",
+    "2026-12-09T22:25:01Z",
+    "2026-12-10T00:25:01Z",
+    "2026-12-10T02:25:01Z",
+    "2026-12-10T04:25:01Z",
+    "2026-12-10T08:25:01Z",
+    "2026-12-10T10:25:01Z",
+    "2026-12-10T12:25:01Z",
+    "2026-12-10T14:25:01Z",
+    "2026-12-10T16:25:01Z",
+    "2026-12-10T18:25:01Z",
+    "2026-12-10T20:25:01Z",
+    "2026-12-10T22:25:01Z",
+    "2026-12-11T00:25:02Z",
+    "2026-12-11T02:25:01Z",
+    "2026-12-11T04:25:01Z",
+    "2026-12-11T08:25:01Z",
+    "2026-12-11T10:25:01Z",
+    "2026-12-11T12:25:01Z",
+    "2026-12-11T14:25:01Z",
+    "2026-12-11T16:25:01Z",
+    "2026-12-11T18:25:01Z",
+    "2026-12-11T20:25:01Z",
+    "2026-12-11T22:25:01Z",
+    "2026-12-12T00:25:01Z",
+    "2026-12-12T02:25:02Z",
+    "2026-12-12T04:25:01Z",
+    "2026-12-12T08:25:01Z",
+    "2026-12-12T10:25:01Z",
+    "2026-12-12T12:25:01Z",
+    "2026-12-12T14:25:01Z",
+    "2026-12-12T16:25:02Z",
+    "2026-12-12T18:25:01Z",
+    "2026-12-12T20:25:01Z",
+    "2026-12-12T22:25:01Z",
+    "2026-12-13T00:25:02Z",
+    "2026-12-13T02:25:01Z",
+    "2026-12-13T04:25:01Z",
+    "2026-12-13T08:25:01Z",
+    "2026-12-13T10:25:01Z",
+    "2026-12-13T12:25:01Z",
+    "2026-12-13T14:25:02Z",
+    "2026-12-13T16:25:01Z",
+    "2026-12-13T18:25:01Z",
+    "2026-12-13T20:25:01Z",
+    "2026-12-13T22:25:01Z",
+    "2026-12-14T00:25:01Z",
+    "2026-12-14T02:25:01Z",
+    "2026-12-14T04:25:01Z",
+    "2026-12-14T08:25:01Z",
+    "2026-12-14T10:25:01Z",
+    "2026-12-14T12:25:01Z",
+    "2026-12-14T14:25:01Z",
+    "2026-12-14T16:25:01Z",
+    "2026-12-14T18:25:01Z",
+    "2026-12-14T20:25:01Z"
+  ],
+  "sessions": [
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open"
+  ],
+  "as_of": "2026-12-15T17:25:40Z"
+}

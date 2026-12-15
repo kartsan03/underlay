@@ -1,0 +1,1442 @@
+{
+  "rwa_id": "marvell-technology",
+  "slug": "marvell-technology",
+  "name": "Marvell Technology",
+  "symbol": "MRVL",
+  "type": "stock",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "reference": {
+    "price": 152.4,
+    "venues": 52,
+    "age_min": 5.1,
+    "quality": "ok",
+    "iqr": 0.001158,
+    "kept": [
+      {
+        "market": "BingX (Futures)",
+        "symbol": "MRVL-USDT",
+        "index": 152.43,
+        "price": 152.32,
+        "basis": -0.0066,
+        "funding": 0.0146,
+        "oi": 938737.0,
+        "age_s": 291.0
+      },
+      {
+        "market": "Deribit",
+        "symbol": "MRVL_USDC-PERPETUAL",
+        "index": 152.23,
+        "price": 152.19,
+        "basis": -0.0525,
+        "funding": 0.014209,
+        "oi": 177229.0,
+        "age_s": 299.0
+      },
+      {
+        "market": "Bybit (Futures)",
+        "symbol": "MRVLUSDT",
+        "index": 152.38,
+        "price": 152.36,
+        "basis": -0.0656,
+        "funding": 0.0,
+        "oi": 1761354.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "BitKan (Futures)",
+        "symbol": "MRVL_USDT_PERP",
+        "index": 152.68,
+        "price": 152.56,
+        "basis": 0.0,
+        "funding": 0.005907,
+        "oi": 512068.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "Helix (Futures)",
+        "symbol": "MRVL/USDC PERP",
+        "index": 152.2351,
+        "price": 152.12,
+        "basis": 0.0007,
+        "funding": -0.00275,
+        "oi": 343.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "HTX Futures",
+        "symbol": "MRVL-USDT",
+        "index": 152.4051,
+        "price": 152.5,
+        "basis": -0.1408,
+        "funding": 0.015875,
+        "oi": 24951.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "Crypto.com Exchange (Futures)",
+        "symbol": "MRVLUSD-PERP",
+        "index": 152.23,
+        "price": 152.17,
+        "basis": 0.1184,
+        "funding": 0.007713,
+        "oi": 23244.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "Hotcoin (Futures)",
+        "symbol": "MRVL_USDT",
+        "index": 152.46,
+        "price": 152.36,
+        "basis": -0.0131,
+        "funding": 0.005994,
+        "oi": 729.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "XT.COM (Derivatives)",
+        "symbol": "MRVL_USDT",
+        "index": 152.4069,
+        "price": 152.43,
+        "basis": -0.0938,
+        "funding": 0.008806,
+        "oi": 18770904.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "CoinW (Futures)",
+        "symbol": "MRVL/USDT",
+        "index": 152.34,
+        "price": 152.33,
+        "basis": -0.0722,
+        "funding": 0.008877,
+        "oi": 3983807.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "OrangeX Futures",
+        "symbol": "MRVL-USDT-PERPETUAL",
+        "index": 152.53,
+        "price": 152.32,
+        "basis": 0.059,
+        "funding": 0.01,
+        "oi": 3946421.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Hyperliquid (Futures)",
+        "symbol": "XYZ:MRVL-USD",
+        "index": 152.15,
+        "price": 152.33,
+        "basis": -0.1968,
+        "funding": 0.001746,
+        "oi": 2928579.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BYDFi (Futures)",
+        "symbol": "MRVL-PERPUSDT",
+        "index": 152.35,
+        "price": 152.4,
+        "basis": -0.1115,
+        "funding": 0.0088,
+        "oi": 2604331.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "KCEX (Futures)",
+        "symbol": "MRVL_USDT",
+        "index": 152.45,
+        "price": 152.35,
+        "basis": -0.0131,
+        "funding": 0.0088,
+        "oi": 1003978.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Ourbit (Futures)",
+        "symbol": "MRVL_USDT",
+        "index": 152.44,
+        "price": 152.38,
+        "basis": -0.0393,
+        "funding": 0.0088,
+        "oi": 882015.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BloFin (Futures)",
+        "symbol": "MRVL-USDT",
+        "index": 152.39,
+        "price": 152.41,
+        "basis": -0.0918,
+        "funding": 0.008381,
+        "oi": 273790.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Bitunix Futures",
+        "symbol": "MRVL_USDT",
+        "index": 152.53,
+        "price": 152.4,
+        "basis": 0.0066,
+        "funding": 0.009192,
+        "oi": 37459.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "WEEX (Futures)",
+        "symbol": "MRVL-USDT",
+        "index": 152.48,
+        "price": 152.33,
+        "basis": 0.0197,
+        "funding": 0.0,
+        "oi": 9021.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Deepcoin (Derivatives)",
+        "symbol": "MRVLUSDT",
+        "index": 152.412,
+        "price": 152.33,
+        "basis": -0.0249,
+        "funding": 0.0069,
+        "oi": 4575.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "ApeX Omni",
+        "symbol": "MRVLUSDT",
+        "index": 152.4,
+        "price": 152.03,
+        "basis": 0.1643,
+        "funding": 0.00125,
+        "oi": 850.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Binance (Futures)",
+        "symbol": "MRVLUSDT",
+        "index": 152.3907,
+        "price": 152.36,
+        "basis": -0.0586,
+        "funding": 0.008806,
+        "oi": 13589413.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Gate (Futures)",
+        "symbol": "MRVL_USDT",
+        "index": 152.428,
+        "price": 152.28,
+        "basis": 0.0184,
+        "funding": 0.0,
+        "oi": 1083894.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Bitrue (Futures)",
+        "symbol": "MRVL-USDT",
+        "index": 152.3977,
+        "price": 152.36,
+        "basis": -0.0539,
+        "funding": 0.008931,
+        "oi": 6183.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "WhiteBIT Futures",
+        "symbol": "MRVL_PERP",
+        "index": 152.49,
+        "price": 152.35,
+        "basis": 0.0131,
+        "funding": -0.01,
+        "oi": 3482738.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Toobit Futures",
+        "symbol": "MRVL-SWAP-USDT",
+        "index": 152.4122,
+        "price": 152.3,
+        "basis": -0.0052,
+        "funding": 0.008863,
+        "oi": 1607433.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "LBank (Futures)",
+        "symbol": "MRVLUSDT",
+        "index": 152.4,
+        "price": 152.32,
+        "basis": -0.0262,
+        "funding": 0.008806,
+        "oi": 41301.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Decibel",
+        "symbol": "MRVL-PERP",
+        "index": 152.2936,
+        "price": 152.21,
+        "basis": -0.0239,
+        "funding": 0.0003,
+        "oi": 6910.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "GRVT",
+        "symbol": "MRVL_USDT_PERP",
+        "index": 152.4215,
+        "price": 152.4,
+        "basis": -0.0646,
+        "funding": 0.0088,
+        "oi": 352.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "BigONE Futures",
+        "symbol": "MRVLUSDT",
+        "index": 152.413,
+        "price": 152.33,
+        "basis": -0.0243,
+        "funding": 0.005481,
+        "oi": 0.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Tapbit (Futures)",
+        "symbol": "MRVL-PERPUSDT",
+        "index": 152.47,
+        "price": 152.35,
+        "basis": 0.0,
+        "funding": 0.01,
+        "oi": 15216808.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "OKX (Futures)",
+        "symbol": "MRVL-USDT-SWAP",
+        "index": 152.41,
+        "price": 152.35,
+        "basis": -0.0394,
+        "funding": 0.005076,
+        "oi": 5116318.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Bitget Futures",
+        "symbol": "MRVLUSDT_UMCBL",
+        "index": 152.3614,
+        "price": 152.37,
+        "basis": -0.0843,
+        "funding": 0.0142,
+        "oi": 1836721.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "BTSE (Futures)",
+        "symbol": "MRVL-PERP-USDT",
+        "index": 152.3221,
+        "price": 152.48,
+        "basis": -0.1821,
+        "funding": 0.0,
+        "oi": 447697.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "KuCoin Futures",
+        "symbol": "MRVLUSDTM",
+        "index": 152.34,
+        "price": 152.37,
+        "basis": -0.0984,
+        "funding": 0.0122,
+        "oi": 378639.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Variational Omni",
+        "symbol": "MRVL-PERP",
+        "index": 152.039,
+        "price": 152.06,
+        "basis": -0.0907,
+        "funding": 0.003416,
+        "oi": 177318.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Arcus (Futures)",
+        "symbol": "MRVL-USD",
+        "index": 152.21,
+        "price": 152.95,
+        "basis": -0.4057,
+        "funding": 0.005215,
+        "oi": 128916.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "XOX",
+        "symbol": "MRVL-USDT",
+        "index": 152.48,
+        "price": 152.42,
+        "basis": -0.0393,
+        "funding": 0.001278,
+        "oi": 103015.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "BBX",
+        "symbol": "MRVL-USDT",
+        "index": 152.48,
+        "price": 152.42,
+        "basis": -0.0393,
+        "funding": 0.001278,
+        "oi": 103015.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "AlphaX (Futures)",
+        "symbol": "MRVL_USDT",
+        "index": 152.4068,
+        "price": 152.29,
+        "basis": -0.0021,
+        "funding": 0.0,
+        "oi": 27191.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "SoDEX (Futures)",
+        "symbol": "MRVL-USD",
+        "index": 152.17,
+        "price": 152.6,
+        "basis": -0.2033,
+        "funding": 0.000625,
+        "oi": 17078.0,
+        "age_s": 307.0
+      }
+    ]
+  },
+  "onchain": null,
+  "hedge": {
+    "oi_usd": 84979627.0,
+    "median_basis": -0.0393
+  },
+  "mints": [
+    {
+      "mint": "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo",
+      "symbol": "MRVL",
+      "issuer": "Backpack",
+      "issuer_full": "Backpack Securities",
+      "asset": "Marvell Technology",
+      "rwa_id": "marvell-technology",
+      "slug": "marvell-technology",
+      "type": "stock",
+      "reference": 152.4,
+      "price": 153.6738,
+      "gap": 0.008358,
+      "sell_1k": -0.010038,
+      "buy_1k": 0.011761,
+      "sell_10k": 0.028942,
+      "buy_10k": 0.034791,
+      "round_trip_10k": 0.063733,
+      "cap_1pct": null,
+      "cap_status": "under $1k",
+      "depth_down": 1519.0,
+      "reserve": 103596.0,
+      "volume_24h": 52852.0,
+      "multiplier": 1.000122,
+      "multiplier_flag": null,
+      "ref_age_min": 5.1,
+      "ref_venues": 52,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": true,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "DNq6CnSdUr6SQ5SPgxK8Qsdom6fuUDZJ5zgbDsqPMaDJ",
+          "freeze_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+          "permanent_delegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+        },
+        "hook_program": null,
+        "pause_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": 0.010038,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.028942,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 50000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          },
+          {
+            "usd": 100000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.011761,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.034791,
+            "ok": true,
+            "status": "ok"
+          }
+        ]
+      },
+      "history": [
+        [
+          0,
+          0.03496,
+          null
+        ],
+        [
+          1,
+          0.02788,
+          2799.8770782066986
+        ],
+        [
+          2,
+          0.02956,
+          1594.9424654504414
+        ],
+        [
+          3,
+          0.05018,
+          null
+        ],
+        [
+          4,
+          0.04776,
+          null
+        ],
+        [
+          5,
+          0.04944,
+          null
+        ],
+        [
+          6,
+          0.04934,
+          null
+        ],
+        [
+          7,
+          0.04619,
+          null
+        ],
+        [
+          8,
+          0.0379,
+          null
+        ],
+        [
+          9,
+          0.03587,
+          1783.0627518088277
+        ],
+        [
+          10,
+          0.04048,
+          null
+        ],
+        [
+          11,
+          0.03927,
+          null
+        ],
+        [
+          12,
+          0.04406,
+          null
+        ],
+        [
+          13,
+          0.04106,
+          null
+        ],
+        [
+          14,
+          0.03483,
+          1468.631527116677
+        ],
+        [
+          15,
+          0.03817,
+          null
+        ],
+        [
+          16,
+          0.03944,
+          null
+        ],
+        [
+          17,
+          0.03777,
+          null
+        ],
+        [
+          18,
+          0.04061,
+          null
+        ],
+        [
+          19,
+          0.03787,
+          1399.6953430439803
+        ],
+        [
+          20,
+          0.04329,
+          null
+        ],
+        [
+          21,
+          0.0431,
+          null
+        ],
+        [
+          22,
+          0.04198,
+          null
+        ],
+        [
+          23,
+          0.04082,
+          null
+        ],
+        [
+          24,
+          0.03781,
+          1019.7631591735654
+        ],
+        [
+          25,
+          0.04102,
+          null
+        ],
+        [
+          26,
+          0.04399,
+          null
+        ],
+        [
+          27,
+          0.03951,
+          null
+        ],
+        [
+          28,
+          0.04199,
+          null
+        ],
+        [
+          29,
+          0.03905,
+          null
+        ],
+        [
+          30,
+          0.03872,
+          null
+        ],
+        [
+          31,
+          0.04103,
+          null
+        ],
+        [
+          32,
+          0.03855,
+          null
+        ],
+        [
+          33,
+          0.03866,
+          null
+        ],
+        [
+          34,
+          0.03529,
+          null
+        ],
+        [
+          35,
+          0.03302,
+          1759.9009610763605
+        ],
+        [
+          36,
+          0.03583,
+          null
+        ],
+        [
+          37,
+          0.04286,
+          null
+        ],
+        [
+          38,
+          0.04182,
+          null
+        ],
+        [
+          39,
+          0.03741,
+          null
+        ],
+        [
+          40,
+          0.04509,
+          null
+        ],
+        [
+          41,
+          0.03986,
+          null
+        ],
+        [
+          42,
+          0.03041,
+          2685.3443369255815
+        ],
+        [
+          43,
+          0.0374,
+          null
+        ],
+        [
+          44,
+          0.03316,
+          2104.637509382206
+        ],
+        [
+          45,
+          0.03795,
+          null
+        ],
+        [
+          46,
+          0.0369,
+          1751.5631319443087
+        ],
+        [
+          47,
+          0.03736,
+          null
+        ],
+        [
+          48,
+          0.03975,
+          null
+        ],
+        [
+          49,
+          0.04116,
+          null
+        ],
+        [
+          50,
+          0.03734,
+          null
+        ],
+        [
+          51,
+          0.03872,
+          null
+        ],
+        [
+          52,
+          0.03911,
+          null
+        ],
+        [
+          53,
+          0.03588,
+          null
+        ],
+        [
+          54,
+          0.03481,
+          null
+        ],
+        [
+          55,
+          0.0317,
+          1770.3867934690334
+        ],
+        [
+          56,
+          0.02918,
+          2405.1504306882316
+        ],
+        [
+          57,
+          0.03326,
+          1448.6630216955532
+        ],
+        [
+          58,
+          0.03228,
+          2892.765528898919
+        ],
+        [
+          59,
+          0.04064,
+          null
+        ],
+        [
+          60,
+          0.04488,
+          null
+        ],
+        [
+          61,
+          0.03741,
+          null
+        ],
+        [
+          62,
+          0.03591,
+          1310.9138987418298
+        ],
+        [
+          63,
+          0.0374,
+          null
+        ],
+        [
+          64,
+          0.04301,
+          null
+        ],
+        [
+          65,
+          0.03986,
+          null
+        ],
+        [
+          66,
+          0.03671,
+          1997.930676415259
+        ],
+        [
+          67,
+          0.04348,
+          null
+        ],
+        [
+          68,
+          0.04235,
+          null
+        ],
+        [
+          69,
+          0.03989,
+          null
+        ],
+        [
+          70,
+          0.03221,
+          2087.8103263738994
+        ],
+        [
+          71,
+          0.04716,
+          null
+        ],
+        [
+          72,
+          0.04252,
+          null
+        ],
+        [
+          73,
+          0.03805,
+          null
+        ],
+        [
+          74,
+          0.03578,
+          1447.2101451020758
+        ],
+        [
+          75,
+          0.03358,
+          null
+        ],
+        [
+          76,
+          0.02771,
+          2615.511481021281
+        ],
+        [
+          77,
+          0.0373,
+          null
+        ],
+        [
+          78,
+          0.02743,
+          2678.4513893467756
+        ],
+        [
+          79,
+          0.02663,
+          3222.141320864944
+        ],
+        [
+          80,
+          0.02748,
+          2270.3044273702344
+        ],
+        [
+          81,
+          0.03154,
+          1253.0145426663685
+        ],
+        [
+          82,
+          0.03374,
+          null
+        ],
+        [
+          83,
+          0.03211,
+          null
+        ],
+        [
+          84,
+          0.03198,
+          3092.2170170709605
+        ],
+        [
+          85,
+          0.03227,
+          2041.264241907816
+        ],
+        [
+          86,
+          0.03592,
+          1043.717197345997
+        ],
+        [
+          87,
+          0.0335,
+          2578.8903403365857
+        ],
+        [
+          88,
+          0.02916,
+          3072.9356643660553
+        ],
+        [
+          89,
+          0.03254,
+          null
+        ],
+        [
+          90,
+          0.02996,
+          1768.1492996510647
+        ],
+        [
+          91,
+          0.03173,
+          null
+        ],
+        [
+          92,
+          0.02938,
+          2403.8431851596897
+        ],
+        [
+          93,
+          0.03035,
+          1768.7000599040111
+        ],
+        [
+          94,
+          0.02735,
+          2462.4976672753655
+        ],
+        [
+          95,
+          0.02044,
+          4501.598527587472
+        ],
+        [
+          96,
+          0.0339,
+          null
+        ],
+        [
+          97,
+          0.03575,
+          null
+        ],
+        [
+          98,
+          0.03519,
+          null
+        ],
+        [
+          99,
+          0.03307,
+          null
+        ],
+        [
+          100,
+          0.03308,
+          null
+        ],
+        [
+          101,
+          0.03148,
+          null
+        ],
+        [
+          102,
+          0.03336,
+          null
+        ],
+        [
+          103,
+          0.03484,
+          null
+        ],
+        [
+          104,
+          0.02964,
+          2624.1425899149244
+        ],
+        [
+          105,
+          0.03237,
+          null
+        ],
+        [
+          106,
+          0.03227,
+          null
+        ],
+        [
+          107,
+          0.03301,
+          null
+        ],
+        [
+          108,
+          0.03324,
+          null
+        ],
+        [
+          109,
+          0.0358,
+          null
+        ],
+        [
+          110,
+          0.03302,
+          null
+        ],
+        [
+          111,
+          0.02884,
+          1780.5213615917492
+        ],
+        [
+          112,
+          0.0314,
+          1126.905263055201
+        ],
+        [
+          113,
+          0.02895,
+          2748.0827509643395
+        ],
+        [
+          114,
+          0.03095,
+          null
+        ],
+        [
+          115,
+          0.03226,
+          null
+        ],
+        [
+          116,
+          0.0326,
+          null
+        ],
+        [
+          117,
+          0.03366,
+          null
+        ],
+        [
+          118,
+          0.03059,
+          1893.8326123196493
+        ],
+        [
+          119,
+          0.02888,
+          1250.1147602408444
+        ],
+        [
+          120,
+          0.03495,
+          null
+        ],
+        [
+          121,
+          0.03357,
+          null
+        ],
+        [
+          122,
+          0.02879,
+          1365.5573619494135
+        ],
+        [
+          123,
+          0.03301,
+          null
+        ],
+        [
+          124,
+          0.02915,
+          1814.6409874658193
+        ],
+        [
+          125,
+          0.03326,
+          null
+        ],
+        [
+          126,
+          0.02777,
+          2553.799701441392
+        ]
+      ],
+      "decimals": 6,
+      "capacity": {
+        "largest_sale_within_1pct_usd": null,
+        "method": "quoted bisection",
+        "status": "under $1k",
+        "lower_usd": null,
+        "upper_usd": 1000.0
+      },
+      "pools": [
+        {
+          "market": "Raydium (CLMM)",
+          "down": 1236.0,
+          "up": 1240.0
+        },
+        {
+          "market": "Meteora",
+          "down": 103.0,
+          "up": 103.0
+        },
+        {
+          "market": "Meteora",
+          "down": 153.0,
+          "up": 154.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 28.0,
+          "up": 28.0
+        }
+      ]
+    }
+  ],
+  "times": [
+    "2026-12-03T12:01:14Z",
+    "2026-12-03T12:25:01Z",
+    "2026-12-03T14:25:01Z",
+    "2026-12-03T16:25:01Z",
+    "2026-12-03T18:25:01Z",
+    "2026-12-03T20:25:01Z",
+    "2026-12-03T22:25:01Z",
+    "2026-12-04T00:25:01Z",
+    "2026-12-04T02:25:01Z",
+    "2026-12-04T04:25:01Z",
+    "2026-12-04T08:25:01Z",
+    "2026-12-04T10:25:01Z",
+    "2026-12-04T12:25:01Z",
+    "2026-12-04T14:25:01Z",
+    "2026-12-04T16:25:01Z",
+    "2026-12-04T18:25:01Z",
+    "2026-12-04T20:25:01Z",
+    "2026-12-04T22:25:01Z",
+    "2026-12-05T00:25:02Z",
+    "2026-12-05T02:25:01Z",
+    "2026-12-05T04:25:01Z",
+    "2026-12-05T08:25:01Z",
+    "2026-12-05T10:25:01Z",
+    "2026-12-05T12:25:01Z",
+    "2026-12-05T14:25:01Z",
+    "2026-12-05T16:25:01Z",
+    "2026-12-05T18:25:01Z",
+    "2026-12-05T20:25:01Z",
+    "2026-12-05T22:25:01Z",
+    "2026-12-06T00:25:01Z",
+    "2026-12-06T02:25:01Z",
+    "2026-12-06T04:25:01Z",
+    "2026-12-06T08:25:01Z",
+    "2026-12-06T10:25:01Z",
+    "2026-12-06T12:25:01Z",
+    "2026-12-06T14:25:01Z",
+    "2026-12-06T16:25:01Z",
+    "2026-12-06T18:25:01Z",
+    "2026-12-06T20:25:01Z",
+    "2026-12-06T22:25:01Z",
+    "2026-12-07T00:25:01Z",
+    "2026-12-07T02:25:01Z",
+    "2026-12-07T04:25:01Z",
+    "2026-12-07T08:25:01Z",
+    "2026-12-07T10:25:01Z",
+    "2026-12-07T12:25:02Z",
+    "2026-12-07T14:25:01Z",
+    "2026-12-07T16:25:01Z",
+    "2026-12-07T18:25:01Z",
+    "2026-12-07T20:25:01Z",
+    "2026-12-07T22:25:01Z",
+    "2026-12-08T00:25:01Z",
+    "2026-12-08T02:25:01Z",
+    "2026-12-08T04:25:01Z",
+    "2026-12-08T08:25:01Z",
+    "2026-12-08T10:25:01Z",
+    "2026-12-08T12:25:01Z",
+    "2026-12-08T14:25:01Z",
+    "2026-12-08T16:25:01Z",
+    "2026-12-08T18:25:01Z",
+    "2026-12-08T20:25:01Z",
+    "2026-12-08T22:25:01Z",
+    "2026-12-09T00:25:01Z",
+    "2026-12-09T02:25:01Z",
+    "2026-12-09T04:25:01Z",
+    "2026-12-09T08:25:02Z",
+    "2026-12-09T10:25:01Z",
+    "2026-12-09T12:25:01Z",
+    "2026-12-09T14:25:01Z",
+    "2026-12-09T16:25:01Z",
+    "2026-12-09T18:25:01Z",
+    "2026-12-09T20:25:02Z",
+    "2026-12-09T22:25:01Z",
+    "2026-12-10T00:25:01Z",
+    "2026-12-10T02:25:01Z",
+    "2026-12-10T04:25:01Z",
+    "2026-12-10T08:25:01Z",
+    "2026-12-10T10:25:01Z",
+    "2026-12-10T12:25:01Z",
+    "2026-12-10T14:25:01Z",
+    "2026-12-10T16:25:01Z",
+    "2026-12-10T18:25:01Z",
+    "2026-12-10T20:25:01Z",
+    "2026-12-10T22:25:01Z",
+    "2026-12-11T00:25:02Z",
+    "2026-12-11T02:25:01Z",
+    "2026-12-11T04:25:01Z",
+    "2026-12-11T08:25:01Z",
+    "2026-12-11T10:25:01Z",
+    "2026-12-11T12:25:01Z",
+    "2026-12-11T14:25:01Z",
+    "2026-12-11T16:25:01Z",
+    "2026-12-11T18:25:01Z",
+    "2026-12-11T20:25:01Z",
+    "2026-12-11T22:25:01Z",
+    "2026-12-12T00:25:01Z",
+    "2026-12-12T02:25:02Z",
+    "2026-12-12T04:25:01Z",
+    "2026-12-12T08:25:01Z",
+    "2026-12-12T10:25:01Z",
+    "2026-12-12T12:25:01Z",
+    "2026-12-12T14:25:01Z",
+    "2026-12-12T16:25:02Z",
+    "2026-12-12T18:25:01Z",
+    "2026-12-12T20:25:01Z",
+    "2026-12-12T22:25:01Z",
+    "2026-12-13T00:25:02Z",
+    "2026-12-13T02:25:01Z",
+    "2026-12-13T04:25:01Z",
+    "2026-12-13T08:25:01Z",
+    "2026-12-13T10:25:01Z",
+    "2026-12-13T12:25:01Z",
+    "2026-12-13T14:25:02Z",
+    "2026-12-13T16:25:01Z",
+    "2026-12-13T18:25:01Z",
+    "2026-12-13T20:25:01Z",
+    "2026-12-13T22:25:01Z",
+    "2026-12-14T00:25:01Z",
+    "2026-12-14T02:25:01Z",
+    "2026-12-14T04:25:01Z",
+    "2026-12-14T08:25:01Z",
+    "2026-12-14T10:25:01Z",
+    "2026-12-14T12:25:01Z",
+    "2026-12-14T14:25:01Z",
+    "2026-12-14T16:25:01Z",
+    "2026-12-14T18:25:01Z",
+    "2026-12-14T20:25:01Z"
+  ],
+  "sessions": [
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open"
+  ],
+  "as_of": "2026-12-15T17:25:40Z"
+}

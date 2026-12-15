@@ -1,0 +1,2293 @@
+{
+  "meta": {
+    "runs": 127,
+    "first": "2026-12-03T12:01:14Z",
+    "last": "2026-12-14T20:25:01Z",
+    "open_runs": 24
+  },
+  "series": [
+    {
+      "at": "2026-12-03T12:01:14Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 53,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.024021517159218853,
+      "median_cap_usd": 18929.83037483684,
+      "by_issuer": {
+        "Backpack Securities": 0.03980224475147626,
+        "MKS PAMP": 0.008657446174371364,
+        "Matrixdock": 0.023493204271779367,
+        "Ondo Finance": 0.48906064595168797,
+        "Paxos Global": 0.005977273124924465,
+        "Tether": 0.007509314588905802,
+        "xStocks": 0.00983838260853559
+      }
+    },
+    {
+      "at": "2026-12-03T12:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.012314334647859915,
+      "median_cap_usd": 13194.794097233298,
+      "by_issuer": {
+        "Backpack Securities": 0.028047580936531813,
+        "MKS PAMP": -0.00026368431032630646,
+        "Matrixdock": 0.021064071901014225,
+        "Ondo Finance": 0.48745906989912074,
+        "Paxos Global": 3.487026373738544e-05,
+        "Tether": 0.002622564231426372,
+        "xStocks": 0.0035634106702202017
+      }
+    },
+    {
+      "at": "2026-12-03T14:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 50,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.015294732762002994,
+      "median_cap_usd": 10754.074312012635,
+      "by_issuer": {
+        "Backpack Securities": 0.030092906228259553,
+        "MKS PAMP": 0.00144552837481704,
+        "Matrixdock": 0.021641438447949968,
+        "Ondo Finance": 0.4869509341391799,
+        "Paxos Global": 0.008062007689947581,
+        "Tether": 0.010497129702176866,
+        "xStocks": 0.006765717185832076
+      }
+    },
+    {
+      "at": "2026-12-03T16:25:01Z",
+      "session": "open",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.011363628169521967,
+      "median_cap_usd": 14339.738665621928,
+      "by_issuer": {
+        "Backpack Securities": 0.04363841425062642,
+        "MKS PAMP": 0.005937149806760189,
+        "Matrixdock": 0.025839944334466902,
+        "Ondo Finance": 0.48909350769836885,
+        "Paxos Global": 0.011297005992391362,
+        "Tether": 0.011701915816109798,
+        "xStocks": 0.005194508193712477
+      }
+    },
+    {
+      "at": "2026-12-03T18:25:01Z",
+      "session": "open",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.012090252751217001,
+      "median_cap_usd": 16070.702026623301,
+      "by_issuer": {
+        "Backpack Securities": 0.03432087980787035,
+        "MKS PAMP": 0.0015358772466242954,
+        "Matrixdock": 0.021722586829561408,
+        "Ondo Finance": 0.5012779625911676,
+        "Paxos Global": 0.011587552547071334,
+        "Tether": 0.009826489811105565,
+        "xStocks": 0.006213230808612746
+      }
+    },
+    {
+      "at": "2026-12-03T20:25:01Z",
+      "session": "open",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.01341712051887034,
+      "median_cap_usd": 17355.41034986702,
+      "by_issuer": {
+        "Backpack Securities": 0.032058576463359134,
+        "MKS PAMP": 0.004713202939589545,
+        "Matrixdock": 0.024805950242288932,
+        "Ondo Finance": 0.4990976178166469,
+        "Paxos Global": 0.012605313832066534,
+        "Tether": 0.011090028219093662,
+        "xStocks": 0.0038393454673415484
+      }
+    },
+    {
+      "at": "2026-12-03T22:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 35,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.0087648375373785,
+      "median_cap_usd": 17500.26074777462,
+      "by_issuer": {
+        "Backpack Securities": 0.019064792282956544,
+        "MKS PAMP": 0.005798443646753415,
+        "Matrixdock": 0.019805381413145473,
+        "Ondo Finance": 0.49883563244682316,
+        "Paxos Global": 0.008873622210222476,
+        "Tether": 0.007973330393354128,
+        "xStocks": 0.002791084079188988
+      }
+    },
+    {
+      "at": "2026-12-04T00:25:01Z",
+      "session": "closed",
+      "scope_n": 78,
+      "sell_10k_over_1pct_n": 38,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.008579504853936326,
+      "median_cap_usd": 18946.708897869034,
+      "by_issuer": {
+        "Backpack Securities": 0.01842282631544856,
+        "MKS PAMP": 0.00499211656595,
+        "Matrixdock": 0.021049935201151726,
+        "Ondo Finance": 0.22386389558851794,
+        "Paxos Global": 0.012287017069208317,
+        "Tether": 0.01111584964908019,
+        "xStocks": 0.002576078391365144
+      }
+    },
+    {
+      "at": "2026-12-04T02:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 49,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.015267397828615581,
+      "median_cap_usd": 14367.267720045747,
+      "by_issuer": {
+        "Backpack Securities": 0.03196776053814088,
+        "MKS PAMP": 0.007800637957184442,
+        "Matrixdock": 0.017774699585365927,
+        "Ondo Finance": 0.22206752596476886,
+        "Paxos Global": 0.013572723366400807,
+        "Tether": 0.011855800930497984,
+        "xStocks": 0.00799127011319295
+      }
+    },
+    {
+      "at": "2026-12-04T04:25:01Z",
+      "session": "closed",
+      "scope_n": 79,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.011352638847973107,
+      "median_cap_usd": 10527.302756722389,
+      "by_issuer": {
+        "Backpack Securities": 0.03581563537737198,
+        "MKS PAMP": 0.005774434942598661,
+        "Matrixdock": 0.01750699555483437,
+        "Ondo Finance": 0.21639341719479288,
+        "Paxos Global": 0.012988053330805327,
+        "Tether": 0.010952333352986399,
+        "xStocks": 0.0038192029304747743
+      }
+    },
+    {
+      "at": "2026-12-04T08:25:01Z",
+      "session": "closed",
+      "scope_n": 78,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.01123169433222726,
+      "median_cap_usd": 11417.939437419893,
+      "by_issuer": {
+        "Backpack Securities": 0.03195079394887185,
+        "MKS PAMP": 0.0030253987947511662,
+        "Matrixdock": 0.01632835156180268,
+        "Ondo Finance": 0.18933108921050912,
+        "Paxos Global": 0.010919819227481864,
+        "Tether": 0.00914361157539767,
+        "xStocks": 0.002643587071151532
+      }
+    },
+    {
+      "at": "2026-12-04T10:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.01282780009084833,
+      "median_cap_usd": 10019.975743438574,
+      "by_issuer": {
+        "Backpack Securities": 0.03173470760097408,
+        "MKS PAMP": 0.0032407750570676574,
+        "Matrixdock": 0.01642976723873968,
+        "Ondo Finance": 0.18365941740129532,
+        "Paxos Global": 0.01258455279782189,
+        "Tether": 0.008474477198490371,
+        "xStocks": 0.002471490628008277
+      }
+    },
+    {
+      "at": "2026-12-04T12:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.014531111696321486,
+      "median_cap_usd": 14632.271556993433,
+      "by_issuer": {
+        "Backpack Securities": 0.03675332483922422,
+        "MKS PAMP": 0.005818378615941144,
+        "Matrixdock": 0.018963429829837786,
+        "Ondo Finance": 0.17834879934802472,
+        "Paxos Global": 0.0132502012228074,
+        "Tether": 0.011217592364664353,
+        "xStocks": 0.003913090364819682
+      }
+    },
+    {
+      "at": "2026-12-04T14:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.014983701614406875,
+      "median_cap_usd": 16449.272333674686,
+      "by_issuer": {
+        "Backpack Securities": 0.03613319048118152,
+        "MKS PAMP": 0.002942338840779657,
+        "Matrixdock": 0.02728938296059724,
+        "Ondo Finance": 0.17936512701127083,
+        "Paxos Global": 0.013336845798818775,
+        "Tether": 0.011106868066590558,
+        "xStocks": 0.004522215745057401
+      }
+    },
+    {
+      "at": "2026-12-04T16:25:01Z",
+      "session": "open",
+      "scope_n": 85,
+      "sell_10k_over_1pct_n": 49,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.019760221731165983,
+      "median_cap_usd": 14919.701963827363,
+      "by_issuer": {
+        "Backpack Securities": 0.040267389950252364,
+        "MKS PAMP": 0.004758211670209844,
+        "Matrixdock": 0.027521198822888837,
+        "Ondo Finance": 0.18136369715813405,
+        "Paxos Global": 0.011793847148475978,
+        "Tether": 0.01008336873619986,
+        "xStocks": 0.004036684907899379
+      }
+    },
+    {
+      "at": "2026-12-04T18:25:01Z",
+      "session": "open",
+      "scope_n": 86,
+      "sell_10k_over_1pct_n": 50,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.016964803608341572,
+      "median_cap_usd": 10098.374893896435,
+      "by_issuer": {
+        "Backpack Securities": 0.039451729200171815,
+        "MKS PAMP": 0.003862710097997879,
+        "Matrixdock": 0.01890026625237573,
+        "Ondo Finance": 0.43752107116588335,
+        "Paxos Global": 0.013093618245519245,
+        "Tether": 0.011032875935183761,
+        "xStocks": 0.0029742418306493157
+      }
+    },
+    {
+      "at": "2026-12-04T20:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 51,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.02196200442133911,
+      "median_cap_usd": 18729.11643749265,
+      "by_issuer": {
+        "Backpack Securities": 0.042836244002046,
+        "MKS PAMP": 0.005756529983178882,
+        "Matrixdock": 0.025512802784791067,
+        "Ondo Finance": 0.44356795945214594,
+        "Paxos Global": 0.014089371203966916,
+        "Tether": 0.012398986717620852,
+        "xStocks": 0.0039410030814304164
+      }
+    },
+    {
+      "at": "2026-12-04T22:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 50,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.0162643256891718,
+      "median_cap_usd": 12030.574206796022,
+      "by_issuer": {
+        "Backpack Securities": 0.040204552077460654,
+        "MKS PAMP": 0.0052100066754298124,
+        "Matrixdock": 0.028515362712708492,
+        "Ondo Finance": 0.4446095331858429,
+        "Paxos Global": 0.014293473817838076,
+        "Tether": 0.012754648959704018,
+        "xStocks": 0.0063366492607812575
+      }
+    },
+    {
+      "at": "2026-12-05T00:25:02Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.014870034391391784,
+      "median_cap_usd": 14297.437417480927,
+      "by_issuer": {
+        "Backpack Securities": 0.04113152905484613,
+        "MKS PAMP": 0.0015233929041312821,
+        "Matrixdock": 0.02500233813329311,
+        "Paxos Global": 0.01497231382554376,
+        "Tether": 0.015036052598205951,
+        "xStocks": 0.004523500056620611
+      }
+    },
+    {
+      "at": "2026-12-05T02:25:01Z",
+      "session": "closed",
+      "scope_n": 76,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.01470870371072186,
+      "median_cap_usd": 14345.752127192049,
+      "by_issuer": {
+        "Backpack Securities": 0.03787403053158267,
+        "MKS PAMP": 0.003998576193411596,
+        "Matrixdock": 0.027398821171394916,
+        "Ondo Finance": 0.7743639806579998,
+        "Paxos Global": 0.013984354880796523,
+        "Tether": 0.015437604693918971,
+        "xStocks": 0.004578484015873574
+      }
+    },
+    {
+      "at": "2026-12-05T04:25:01Z",
+      "session": "closed",
+      "scope_n": 79,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.015866056857612387,
+      "median_cap_usd": 13858.172219357795,
+      "by_issuer": {
+        "Backpack Securities": 0.030464774620155233,
+        "MKS PAMP": 0.003008809812887203,
+        "Matrixdock": 0.027110632741862872,
+        "Ondo Finance": 0.7740856057109688,
+        "Paxos Global": 0.014692693847763283,
+        "Tether": 0.015831173244285957,
+        "xStocks": 0.00428948771251314
+      }
+    },
+    {
+      "at": "2026-12-05T08:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 49,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.017803687551346925,
+      "median_cap_usd": 11825.967892804289,
+      "by_issuer": {
+        "Backpack Securities": 0.030572031429794644,
+        "MKS PAMP": 0.0017192907367672428,
+        "Matrixdock": 0.025476451316038706,
+        "Ondo Finance": 0.4681750420730903,
+        "Paxos Global": 0.015697324368778354,
+        "Tether": 0.015514350753554784,
+        "xStocks": 0.0045822719898458986
+      }
+    },
+    {
+      "at": "2026-12-05T10:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 58,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.023907811559059522,
+      "median_cap_usd": 12370.58698721212,
+      "by_issuer": {
+        "Backpack Securities": 0.03269642657262517,
+        "MKS PAMP": 0.002431661374419747,
+        "Matrixdock": 0.026614618391000322,
+        "Ondo Finance": 0.4692346494312334,
+        "Paxos Global": 0.015142172846778212,
+        "Tether": 0.015076571527859572,
+        "xStocks": 0.012309140297706744
+      }
+    },
+    {
+      "at": "2026-12-05T12:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 54,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.021192507373274827,
+      "median_cap_usd": 13455.267958555818,
+      "by_issuer": {
+        "Backpack Securities": 0.03491852170580223,
+        "MKS PAMP": 0.0006726281510386345,
+        "Matrixdock": 0.025460189420236645,
+        "Ondo Finance": 0.4980114555697308,
+        "Paxos Global": 0.016463334942024677,
+        "Tether": 0.01614916629088481,
+        "xStocks": 0.008741332173846372
+      }
+    },
+    {
+      "at": "2026-12-05T14:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.015651252487205725,
+      "median_cap_usd": 12851.78180756523,
+      "by_issuer": {
+        "Backpack Securities": 0.030226649271370865,
+        "MKS PAMP": 0.00033676969678875235,
+        "Matrixdock": 0.025768645588651218,
+        "Ondo Finance": 0.4738409484549937,
+        "Paxos Global": 0.01426824530259796,
+        "Tether": 0.01447923157686093,
+        "xStocks": 0.0031203377564594237
+      }
+    },
+    {
+      "at": "2026-12-05T16:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.02147935866191142,
+      "median_cap_usd": 11997.952366569685,
+      "by_issuer": {
+        "Backpack Securities": 0.032366355540596414,
+        "MKS PAMP": 0.00044813629845763536,
+        "Matrixdock": 0.02596131850899197,
+        "Ondo Finance": 0.2249070732916465,
+        "Paxos Global": 0.016889598599183597,
+        "Tether": 0.016790359374848518,
+        "xStocks": 0.0055356966655407125
+      }
+    },
+    {
+      "at": "2026-12-05T18:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 51,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.019317277924721488,
+      "median_cap_usd": 17833.736331969194,
+      "by_issuer": {
+        "Backpack Securities": 0.03376158696148246,
+        "MKS PAMP": 0.0004451133124305784,
+        "Matrixdock": 0.025947833885222482,
+        "Ondo Finance": 0.22546830788003103,
+        "Paxos Global": 0.016325511013263294,
+        "Tether": 0.01593107116612491,
+        "xStocks": 0.006131893294165136
+      }
+    },
+    {
+      "at": "2026-12-05T20:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.01735553755563246,
+      "median_cap_usd": 12929.510500133743,
+      "by_issuer": {
+        "Backpack Securities": 0.03059649925639435,
+        "MKS PAMP": 0.000604782544671556,
+        "Matrixdock": 0.026229649077964323,
+        "Ondo Finance": 0.22631073956604364,
+        "Paxos Global": 0.01806431969324096,
+        "Tether": 0.01648437177010853,
+        "xStocks": 0.004452136770168924
+      }
+    },
+    {
+      "at": "2026-12-05T22:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 49,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.01696879968946713,
+      "median_cap_usd": 10938.347069475423,
+      "by_issuer": {
+        "Backpack Securities": 0.025340111911312024,
+        "MKS PAMP": 0.0007715501643856815,
+        "Matrixdock": 0.0266533306547716,
+        "Ondo Finance": 0.4766300104794427,
+        "Paxos Global": 0.018100004087545085,
+        "Tether": 0.016678941080577214,
+        "xStocks": 0.005908648217444357
+      }
+    },
+    {
+      "at": "2026-12-06T00:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.017834354692475796,
+      "median_cap_usd": 10579.034891533196,
+      "by_issuer": {
+        "Backpack Securities": 0.024020401286436066,
+        "MKS PAMP": 0.0002854840414623361,
+        "Matrixdock": 0.026175865594774805,
+        "Ondo Finance": 0.47587376686973204,
+        "Paxos Global": 0.018096489117014114,
+        "Tether": 0.01721958072137486,
+        "xStocks": 0.0044053023585758355
+      }
+    },
+    {
+      "at": "2026-12-06T02:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 51,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.018529524211517767,
+      "median_cap_usd": 12687.650970695024,
+      "by_issuer": {
+        "Backpack Securities": 0.03162894645586034,
+        "MKS PAMP": 0.0005726689893047476,
+        "Matrixdock": 0.0264556130914676,
+        "Ondo Finance": 0.44839256593867305,
+        "Paxos Global": 0.01848170836520624,
+        "Tether": 0.016615595085444523,
+        "xStocks": 0.005074155618086551
+      }
+    },
+    {
+      "at": "2026-12-06T04:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 50,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.017807454062341688,
+      "median_cap_usd": 12472.355918113346,
+      "by_issuer": {
+        "Backpack Securities": 0.02703183195355552,
+        "MKS PAMP": 0.0006250063392309047,
+        "Matrixdock": 0.0264556130914676,
+        "Ondo Finance": 0.4486170047906035,
+        "Paxos Global": 0.01745011254573192,
+        "Tether": 0.015842119261761267,
+        "xStocks": 0.004770051376506712
+      }
+    },
+    {
+      "at": "2026-12-06T08:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 49,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.017536086996272737,
+      "median_cap_usd": 14635.428371827615,
+      "by_issuer": {
+        "Backpack Securities": 0.0280104400759007,
+        "MKS PAMP": 0.0008086487719192181,
+        "Matrixdock": 0.02668157391453596,
+        "Ondo Finance": 0.23678116712675756,
+        "Paxos Global": 0.017335426421381306,
+        "Tether": 0.01672146370249261,
+        "xStocks": 0.004249816419366059
+      }
+    },
+    {
+      "at": "2026-12-06T10:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.015750226243783083,
+      "median_cap_usd": 12641.217191935368,
+      "by_issuer": {
+        "Backpack Securities": 0.03364174661008362,
+        "MKS PAMP": 0.0018958667647872574,
+        "Matrixdock": 0.027203514988827227,
+        "Ondo Finance": 0.22840739762348605,
+        "Paxos Global": 0.014876534371867534,
+        "Tether": 0.014369200595830245,
+        "xStocks": 0.003703214731583526
+      }
+    },
+    {
+      "at": "2026-12-06T12:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.015175440098391113,
+      "median_cap_usd": 18264.365770831144,
+      "by_issuer": {
+        "Backpack Securities": 0.025879175686666533,
+        "MKS PAMP": 0.0015060208343272707,
+        "Matrixdock": 0.026796898693435933,
+        "Ondo Finance": 0.23842994064761014,
+        "Paxos Global": 0.015528328649642598,
+        "Tether": 0.014782848958383554,
+        "xStocks": 0.0037189704020234027
+      }
+    },
+    {
+      "at": "2026-12-06T14:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.014043371177405062,
+      "median_cap_usd": 16242.626415208146,
+      "by_issuer": {
+        "Backpack Securities": 0.02282198602634411,
+        "MKS PAMP": 0.0019964450567272474,
+        "Matrixdock": 0.026991813811704346,
+        "Ondo Finance": 0.48261518824153093,
+        "Paxos Global": 0.01589609188519392,
+        "Tether": 0.014849005085712519,
+        "xStocks": 0.0015592074066798078
+      }
+    },
+    {
+      "at": "2026-12-06T16:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.016724990889670333,
+      "median_cap_usd": 17043.60885630629,
+      "by_issuer": {
+        "Backpack Securities": 0.024335581763502534,
+        "MKS PAMP": 0.0026646408760453433,
+        "Matrixdock": 0.027641790072920447,
+        "Ondo Finance": 0.48136607007686855,
+        "Paxos Global": 0.013174497197874113,
+        "Tether": 0.013664418981672699,
+        "xStocks": 0.0036487115800281633
+      }
+    },
+    {
+      "at": "2026-12-06T18:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.016186552567849843,
+      "median_cap_usd": 16748.79099461146,
+      "by_issuer": {
+        "Backpack Securities": 0.024460719523614616,
+        "MKS PAMP": 0.004050281484120011,
+        "Matrixdock": 0.0276917148913135,
+        "Ondo Finance": 0.4819855241350507,
+        "Paxos Global": 0.01422935317571572,
+        "Tether": 0.016186552567849843,
+        "xStocks": 0.004791139928412291
+      }
+    },
+    {
+      "at": "2026-12-06T20:25:01Z",
+      "session": "closed",
+      "scope_n": 78,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.019145746763263805,
+      "median_cap_usd": 15997.625715277773,
+      "by_issuer": {
+        "Backpack Securities": 0.025366936523072314,
+        "MKS PAMP": 0.004201204737511399,
+        "Matrixdock": 0.02785709678859527,
+        "Ondo Finance": 0.4822491667327458,
+        "Paxos Global": 0.013829197888039824,
+        "Tether": 0.01446111851017784,
+        "xStocks": 0.004703712671800919
+      }
+    },
+    {
+      "at": "2026-12-06T22:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 49,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.016281546240523526,
+      "median_cap_usd": 11241.621831777094,
+      "by_issuer": {
+        "Backpack Securities": 0.023379927691571656,
+        "MKS PAMP": 0.00247558656770841,
+        "Matrixdock": 0.02652563364016136,
+        "Ondo Finance": 0.4827413768510352,
+        "Paxos Global": 0.011022061480281953,
+        "Tether": 0.011750287670633797,
+        "xStocks": 0.006068385865508397
+      }
+    },
+    {
+      "at": "2026-12-07T00:25:01Z",
+      "session": "closed",
+      "scope_n": 78,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.019972972615499573,
+      "median_cap_usd": 16854.863157774438,
+      "by_issuer": {
+        "Backpack Securities": 0.03889361548929149,
+        "MKS PAMP": 0.003775648454878766,
+        "Matrixdock": 0.023551748448536025,
+        "Ondo Finance": 0.2367679657803915,
+        "Paxos Global": 0.013127720315726066,
+        "Tether": 0.0139363680026523,
+        "xStocks": 0.0062453198369488705
+      }
+    },
+    {
+      "at": "2026-12-07T02:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 51,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.017346783341056105,
+      "median_cap_usd": 12436.787934785425,
+      "by_issuer": {
+        "Backpack Securities": 0.0366382049172671,
+        "MKS PAMP": 0.004110433828678817,
+        "Matrixdock": 0.021774293110694343,
+        "Ondo Finance": 0.4804431495906217,
+        "Paxos Global": 0.013522417644955542,
+        "Tether": 0.01418225126024053,
+        "xStocks": 0.006603564382693328
+      }
+    },
+    {
+      "at": "2026-12-07T04:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.01519566798069183,
+      "median_cap_usd": 16527.05004486374,
+      "by_issuer": {
+        "Backpack Securities": 0.035409646273057316,
+        "MKS PAMP": 0.005077417268984807,
+        "Matrixdock": 0.020804337990367072,
+        "Ondo Finance": 0.4808939631686844,
+        "Paxos Global": 0.013597203383785561,
+        "Tether": 0.014116358910670423,
+        "xStocks": 0.0038546337068335323
+      }
+    },
+    {
+      "at": "2026-12-07T08:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.014314843711631942,
+      "median_cap_usd": 16841.605173299635,
+      "by_issuer": {
+        "Backpack Securities": 0.03157527730541909,
+        "MKS PAMP": 0.004044669794753819,
+        "Matrixdock": 0.025780139622476606,
+        "Ondo Finance": 0.48293119324276995,
+        "Paxos Global": 0.013738829199025027,
+        "Tether": 0.013183610161430992,
+        "xStocks": 0.0025417182441329067
+      }
+    },
+    {
+      "at": "2026-12-07T10:25:01Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 50,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.01770699982296109,
+      "median_cap_usd": 13278.282648965625,
+      "by_issuer": {
+        "Backpack Securities": 0.035829169817825135,
+        "MKS PAMP": 0.006240205964804346,
+        "Matrixdock": 0.023687906076391152,
+        "Ondo Finance": 0.4798049036947459,
+        "Paxos Global": 0.013121541850818819,
+        "Tether": 0.013871522475857212,
+        "xStocks": 0.0067871632220154465
+      }
+    },
+    {
+      "at": "2026-12-07T12:25:02Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 52,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.0176907263302023,
+      "median_cap_usd": 12727.526003351753,
+      "by_issuer": {
+        "Backpack Securities": 0.03577052270047976,
+        "MKS PAMP": 0.0029814221662307627,
+        "Matrixdock": 0.018473699803438492,
+        "Ondo Finance": 0.47490827397773283,
+        "Paxos Global": 0.011982689443905015,
+        "Tether": 0.013502209394037346,
+        "xStocks": 0.005598338767188182
+      }
+    },
+    {
+      "at": "2026-12-07T14:25:01Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 55,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.026793910026806977,
+      "median_cap_usd": 10535.997505189027,
+      "by_issuer": {
+        "Backpack Securities": 0.042826422608638504,
+        "MKS PAMP": 0.0029934181911039914,
+        "Matrixdock": 0.01691516328289322,
+        "Ondo Finance": 0.4659898663368974,
+        "Paxos Global": 0.007438981174801462,
+        "Tether": 0.009485919228627071,
+        "xStocks": 0.008181275397599719
+      }
+    },
+    {
+      "at": "2026-12-07T16:25:01Z",
+      "session": "open",
+      "scope_n": 86,
+      "sell_10k_over_1pct_n": 57,
+      "no_route_10k_n": 0,
+      "median_sell_10k_pct": 0.020026466486732064,
+      "median_cap_usd": 11591.525348141262,
+      "by_issuer": {
+        "Backpack Securities": 0.04893338257294089,
+        "MKS PAMP": 0.004703034504075165,
+        "Matrixdock": 0.018313002978186055,
+        "Ondo Finance": 0.4782313007608504,
+        "Paxos Global": 0.009658750260514215,
+        "Tether": 0.011153571312681687,
+        "xStocks": 0.006349119731002939
+      }
+    },
+    {
+      "at": "2026-12-07T18:25:01Z",
+      "session": "open",
+      "scope_n": 85,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.01692206123783202,
+      "median_cap_usd": 10938.640783429335,
+      "by_issuer": {
+        "Backpack Securities": 0.048298941161734554,
+        "MKS PAMP": 0.001545242541541647,
+        "Matrixdock": 0.017086468230259166,
+        "Ondo Finance": 0.2406417444918899,
+        "Paxos Global": 0.008350783677128604,
+        "Tether": 0.009075415222829286,
+        "xStocks": 0.0027803005744427844
+      }
+    },
+    {
+      "at": "2026-12-07T20:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 2,
+      "median_sell_10k_pct": 0.016026295988966044,
+      "median_cap_usd": 11639.95565669103,
+      "by_issuer": {
+        "Backpack Securities": 0.044353918491324085,
+        "MKS PAMP": 0.005057818233394351,
+        "Matrixdock": 0.022607344378334338,
+        "Ondo Finance": 0.23330841646614342,
+        "Paxos Global": 0.009826145866288383,
+        "Tether": 0.011136834298261511,
+        "xStocks": 0.006795760001855888
+      }
+    },
+    {
+      "at": "2026-12-07T22:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.011879666562064073,
+      "median_cap_usd": 14400.361014484253,
+      "by_issuer": {
+        "Backpack Securities": 0.04099704671267701,
+        "MKS PAMP": 0.004305679118109418,
+        "Matrixdock": 0.023981411442561384,
+        "Ondo Finance": 0.2317053808326046,
+        "Paxos Global": 0.01034553970896912,
+        "Tether": 0.011879666562064073,
+        "xStocks": 0.0020055044014939405
+      }
+    },
+    {
+      "at": "2026-12-08T00:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.014353005760058712,
+      "median_cap_usd": 12695.514722552782,
+      "by_issuer": {
+        "Backpack Securities": 0.03929300448980522,
+        "MKS PAMP": 0.004668493613734892,
+        "Matrixdock": 0.023671334669130406,
+        "Ondo Finance": 0.23096690910993,
+        "Paxos Global": 0.011320657382026034,
+        "Tether": 0.012544263268512212,
+        "xStocks": 0.005103266643811
+      }
+    },
+    {
+      "at": "2026-12-08T02:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.012217474406096773,
+      "median_cap_usd": 12585.566576187406,
+      "by_issuer": {
+        "Backpack Securities": 0.038356750037990606,
+        "MKS PAMP": 0.0025199609467256856,
+        "Matrixdock": 0.024515487176397288,
+        "Ondo Finance": 0.23147231920475153,
+        "Paxos Global": 0.010292985065398996,
+        "Tether": 0.011677938434288437,
+        "xStocks": 0.003635075575115221
+      }
+    },
+    {
+      "at": "2026-12-08T04:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 1,
+      "median_sell_10k_pct": 0.014260276666850813,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.035878215939723845,
+        "MKS PAMP": 0.004389636905337668,
+        "Matrixdock": 0.022438502465481847,
+        "Ondo Finance": 0.29480888181219345,
+        "Paxos Global": 0.009643647367540531,
+        "Tether": 0.010916356120794446,
+        "xStocks": 0.004727421462144554
+      }
+    },
+    {
+      "at": "2026-12-08T08:25:01Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 51,
+      "no_route_10k_n": 3,
+      "median_sell_10k_pct": 0.019091380800490276,
+      "median_cap_usd": 10087.272124428357,
+      "by_issuer": {
+        "Backpack Securities": 0.032188963717998176,
+        "MKS PAMP": null,
+        "Matrixdock": 0.024042290165191327,
+        "Ondo Finance": 0.3021925443940131,
+        "Paxos Global": 0.010026840388525304,
+        "Tether": 0.010681235639866338,
+        "xStocks": 0.006276636410110448
+      }
+    },
+    {
+      "at": "2026-12-08T10:25:01Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.015676511408494576,
+      "median_cap_usd": 10091.222779739539,
+      "by_issuer": {
+        "Backpack Securities": 0.029853345071850612,
+        "MKS PAMP": null,
+        "Matrixdock": 0.023513367538768093,
+        "Ondo Finance": 0.29860589912692903,
+        "Paxos Global": 0.009002640148028984,
+        "Tether": 0.010877492357317609,
+        "xStocks": 0.005915649660058975
+      }
+    },
+    {
+      "at": "2026-12-08T12:25:01Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 49,
+      "no_route_10k_n": 3,
+      "median_sell_10k_pct": 0.013841264848108104,
+      "median_cap_usd": 9249.81741709421,
+      "by_issuer": {
+        "Backpack Securities": 0.029736400582129785,
+        "MKS PAMP": 0.004293261981174301,
+        "Matrixdock": 0.02207301933441219,
+        "Ondo Finance": 0.302574653393907,
+        "Paxos Global": 0.009421515574629225,
+        "Tether": 0.010964162716255665,
+        "xStocks": 0.0057010254314375786
+      }
+    },
+    {
+      "at": "2026-12-08T14:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 53,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01795301257579074,
+      "median_cap_usd": 9222.274747793062,
+      "by_issuer": {
+        "Backpack Securities": 0.04002320250897429,
+        "MKS PAMP": null,
+        "Matrixdock": 0.022183004378678706,
+        "Ondo Finance": 0.3003269540530781,
+        "Paxos Global": 0.00854125322943411,
+        "Tether": 0.008756088218474067,
+        "xStocks": 0.010639344379134719
+      }
+    },
+    {
+      "at": "2026-12-08T16:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 9,
+      "median_sell_10k_pct": 0.016293826663300814,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.03354597190401287,
+        "MKS PAMP": null,
+        "Matrixdock": 0.022481036298411916,
+        "Ondo Finance": 0.32103594577095884,
+        "Paxos Global": 0.008281068193785268,
+        "Tether": 0.008413533202117573,
+        "xStocks": 0.006354513188592037
+      }
+    },
+    {
+      "at": "2026-12-08T18:25:01Z",
+      "session": "open",
+      "scope_n": 85,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 7,
+      "median_sell_10k_pct": 0.019845309452366844,
+      "median_cap_usd": 10094.390793501945,
+      "by_issuer": {
+        "Backpack Securities": 0.03344018170445462,
+        "MKS PAMP": null,
+        "Matrixdock": 0.021665794698381258,
+        "Ondo Finance": 0.3246412406720175,
+        "Paxos Global": 0.009242571180958725,
+        "Tether": 0.009634479627794623,
+        "xStocks": 0.006157092574716305
+      }
+    },
+    {
+      "at": "2026-12-08T20:25:01Z",
+      "session": "open",
+      "scope_n": 86,
+      "sell_10k_over_1pct_n": 50,
+      "no_route_10k_n": 7,
+      "median_sell_10k_pct": 0.016971323725388676,
+      "median_cap_usd": 7590.237468193989,
+      "by_issuer": {
+        "Backpack Securities": 0.03925071967930299,
+        "MKS PAMP": null,
+        "Matrixdock": 0.01984832720979146,
+        "Ondo Finance": 0.3175490380095849,
+        "Paxos Global": 0.010706926113042803,
+        "Tether": 0.011767841405870616,
+        "xStocks": 0.00687795654678125
+      }
+    },
+    {
+      "at": "2026-12-08T22:25:01Z",
+      "session": "closed",
+      "scope_n": 87,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.017011852561470975,
+      "median_cap_usd": 11297.514135771738,
+      "by_issuer": {
+        "Backpack Securities": 0.03740506479840999,
+        "MKS PAMP": 0.003934405250262674,
+        "Matrixdock": 0.01874184052889627,
+        "Ondo Finance": 0.31706099372341623,
+        "Paxos Global": 0.008664501055868135,
+        "Tether": 0.011287254045251549,
+        "xStocks": 0.004511260199474232
+      }
+    },
+    {
+      "at": "2026-12-09T00:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 7,
+      "median_sell_10k_pct": 0.01367556572597839,
+      "median_cap_usd": 10348.833961213484,
+      "by_issuer": {
+        "Backpack Securities": 0.03102248011268277,
+        "MKS PAMP": null,
+        "Matrixdock": 0.019877736912562005,
+        "Ondo Finance": 0.3173845317534296,
+        "Paxos Global": 0.00796308987021166,
+        "Tether": 0.008522768330237684,
+        "xStocks": 0.00581555645799936
+      }
+    },
+    {
+      "at": "2026-12-09T02:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 7,
+      "median_sell_10k_pct": 0.014705938296118326,
+      "median_cap_usd": 10011.989595494877,
+      "by_issuer": {
+        "Backpack Securities": 0.03426145779635659,
+        "MKS PAMP": null,
+        "Matrixdock": 0.01613184707682347,
+        "Ondo Finance": 0.31857648280569906,
+        "Paxos Global": 0.00978168286929082,
+        "Tether": 0.009895354854268623,
+        "xStocks": 0.008212516139661563
+      }
+    },
+    {
+      "at": "2026-12-09T04:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 7,
+      "median_sell_10k_pct": 0.014264050880190782,
+      "median_cap_usd": 10190.858482297928,
+      "by_issuer": {
+        "Backpack Securities": 0.0396162784723037,
+        "MKS PAMP": null,
+        "Matrixdock": 0.025112038890119592,
+        "Ondo Finance": 0.3182292606313326,
+        "Paxos Global": 0.009697938868169498,
+        "Tether": 0.0104296691518444,
+        "xStocks": 0.006217145991130102
+      }
+    },
+    {
+      "at": "2026-12-09T08:25:02Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 40,
+      "no_route_10k_n": 8,
+      "median_sell_10k_pct": 0.012369771138346142,
+      "median_cap_usd": 11418.909108781754,
+      "by_issuer": {
+        "Backpack Securities": 0.040221875684934294,
+        "MKS PAMP": null,
+        "Matrixdock": 0.019371872127496026,
+        "Ondo Finance": 0.3208248345121778,
+        "Paxos Global": 0.008716686309654609,
+        "Tether": 0.008990177309471825,
+        "xStocks": 0.006827220464705408
+      }
+    },
+    {
+      "at": "2026-12-09T10:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.0118846595566795,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.04585571843591313,
+        "MKS PAMP": 0.005491679392060189,
+        "Matrixdock": 0.02454912471108006,
+        "Ondo Finance": 0.3177326146729508,
+        "Paxos Global": 0.009710212503084126,
+        "Tether": 0.011265412087897442,
+        "xStocks": 0.003898154918727137
+      }
+    },
+    {
+      "at": "2026-12-09T12:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 8,
+      "median_sell_10k_pct": 0.013605093563848758,
+      "median_cap_usd": 10020.568295252831,
+      "by_issuer": {
+        "Backpack Securities": 0.047469529960424195,
+        "MKS PAMP": null,
+        "Matrixdock": 0.022045079669156697,
+        "Ondo Finance": 0.3175834797568532,
+        "Paxos Global": 0.009169396560421705,
+        "Tether": 0.008758769996076388,
+        "xStocks": 0.005101979077092533
+      }
+    },
+    {
+      "at": "2026-12-09T14:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.015407776703425857,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.029686277295522756,
+        "MKS PAMP": null,
+        "Matrixdock": 0.02460398894348148,
+        "Ondo Finance": 0.32210295801410915,
+        "Paxos Global": 0.009320507674115741,
+        "Tether": 0.010697436569011898,
+        "xStocks": 0.005636639864688098
+      }
+    },
+    {
+      "at": "2026-12-09T16:25:01Z",
+      "session": "open",
+      "scope_n": 87,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.015817594079174213,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.039428208117216035,
+        "MKS PAMP": null,
+        "Matrixdock": 0.016562585907465954,
+        "Ondo Finance": 0.3190223919673487,
+        "Paxos Global": 0.009719872807193664,
+        "Tether": 0.010250701219763125,
+        "xStocks": 0.007921990584921712
+      }
+    },
+    {
+      "at": "2026-12-09T18:25:01Z",
+      "session": "open",
+      "scope_n": 87,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01396806732043604,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.041148688582894555,
+        "MKS PAMP": null,
+        "Matrixdock": 0.014112810926024344,
+        "Ondo Finance": 0.3163630998483892,
+        "Paxos Global": 0.00942502886593688,
+        "Tether": 0.008518310111892857,
+        "xStocks": 0.006832108195395259
+      }
+    },
+    {
+      "at": "2026-12-09T20:25:02Z",
+      "session": "open",
+      "scope_n": 86,
+      "sell_10k_over_1pct_n": 57,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.021433824136388946,
+      "median_cap_usd": 10249.14231928728,
+      "by_issuer": {
+        "Backpack Securities": 0.04270934687275074,
+        "MKS PAMP": null,
+        "Matrixdock": 0.021165463879370017,
+        "Ondo Finance": 0.31483773860952713,
+        "Paxos Global": 0.010543618398464849,
+        "Tether": 0.009389027172573061,
+        "xStocks": 0.00943873303107634
+      }
+    },
+    {
+      "at": "2026-12-09T22:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 3,
+      "median_sell_10k_pct": 0.013736632839773055,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.04251982168673951,
+        "MKS PAMP": 0.0037405312666958235,
+        "Matrixdock": 0.015696529620483846,
+        "Paxos Global": 0.009772898466695268,
+        "Tether": 0.011437402571749966,
+        "xStocks": 0.005498331142433588
+      }
+    },
+    {
+      "at": "2026-12-10T00:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 3,
+      "median_sell_10k_pct": 0.01482862921139827,
+      "median_cap_usd": 10738.252629915258,
+      "by_issuer": {
+        "Backpack Securities": 0.038054431257048216,
+        "MKS PAMP": 0.0028864041373880545,
+        "Matrixdock": 0.01965023443836522,
+        "Ondo Finance": 0.31659031254941217,
+        "Paxos Global": null,
+        "Tether": 0.011139221755841366,
+        "xStocks": 0.007734664096875843
+      }
+    },
+    {
+      "at": "2026-12-10T02:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.01165558845396869,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.035792964571184305,
+        "MKS PAMP": null,
+        "Ondo Finance": 0.31308654588727136,
+        "Paxos Global": null,
+        "Tether": 0.007906268192584331,
+        "xStocks": 0.004379771522167064
+      }
+    },
+    {
+      "at": "2026-12-10T04:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.015175642317617422,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.033582520646872394,
+        "MKS PAMP": 0.003466089751206658,
+        "Matrixdock": 0.022860687242699407,
+        "Ondo Finance": 0.31344953714673685,
+        "Paxos Global": null,
+        "Tether": 0.01101574335531752,
+        "xStocks": 0.0067660092733697885
+      }
+    },
+    {
+      "at": "2026-12-10T08:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.014897760375964297,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.03784879939493607,
+        "MKS PAMP": null,
+        "Matrixdock": 0.01668511949434326,
+        "Ondo Finance": 0.31241762245442106,
+        "Paxos Global": null,
+        "Tether": 0.008582964022348705,
+        "xStocks": 0.006466937256527805
+      }
+    },
+    {
+      "at": "2026-12-10T10:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.014362935351768802,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.03439445833308086,
+        "MKS PAMP": null,
+        "Matrixdock": 0.018405828056251128,
+        "Ondo Finance": 0.31883522445294,
+        "Paxos Global": 0.010692479613798822,
+        "Tether": 0.008516991635080573,
+        "xStocks": 0.004997384204755928
+      }
+    },
+    {
+      "at": "2026-12-10T12:25:01Z",
+      "session": "closed",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.015622930930596524,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.03125377978327648,
+        "MKS PAMP": null,
+        "Matrixdock": 0.021971005957011625,
+        "Ondo Finance": 0.318017886165068,
+        "Paxos Global": 0.0103176106860281,
+        "Tether": 0.008195017365775992,
+        "xStocks": 0.005310533840087284
+      }
+    },
+    {
+      "at": "2026-12-10T14:25:01Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 40,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.01006990256406437,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.035423713842644644,
+        "MKS PAMP": 0.002241449341456203,
+        "Matrixdock": 0.019070412250242752,
+        "Ondo Finance": 0.32103777326135885,
+        "Paxos Global": 0.00735835280932895,
+        "Tether": 0.0050746981299584215,
+        "xStocks": -0.00180063584079182
+      }
+    },
+    {
+      "at": "2026-12-10T16:25:01Z",
+      "session": "open",
+      "scope_n": 87,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.013031008653947795,
+      "median_cap_usd": 8914.052079127152,
+      "by_issuer": {
+        "Backpack Securities": 0.0380959802100207,
+        "MKS PAMP": 0.006760285835973767,
+        "Matrixdock": 0.023055879880513275,
+        "Ondo Finance": 0.3142111631793463,
+        "Paxos Global": 0.011559540925516809,
+        "Tether": 0.011458684650216489,
+        "xStocks": 0.007028050891644044
+      }
+    },
+    {
+      "at": "2026-12-10T18:25:01Z",
+      "session": "open",
+      "scope_n": 85,
+      "sell_10k_over_1pct_n": 48,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.013911327739044022,
+      "median_cap_usd": 9756.855354265961,
+      "by_issuer": {
+        "Backpack Securities": 0.0364769075505913,
+        "MKS PAMP": 0.006411492136499719,
+        "Matrixdock": 0.017825950196485696,
+        "Ondo Finance": 0.31465800441507175,
+        "Paxos Global": 0.010023196640088883,
+        "Tether": 0.00925423366060285,
+        "xStocks": 0.009276667782729398
+      }
+    },
+    {
+      "at": "2026-12-10T20:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.012781323975515124,
+      "median_cap_usd": 9507.576283446158,
+      "by_issuer": {
+        "Backpack Securities": 0.035538543641981724,
+        "MKS PAMP": 0.003806731537660424,
+        "Matrixdock": 0.020466972666592143,
+        "Ondo Finance": 0.3148332580853098,
+        "Paxos Global": 0.010265205720883963,
+        "Tether": 0.009852979916566307,
+        "xStocks": 0.005042420428647665
+      }
+    },
+    {
+      "at": "2026-12-10T22:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.014080301945160856,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.041546056155752575,
+        "MKS PAMP": 0.0036742339970039506,
+        "Matrixdock": 0.016350138956566673,
+        "Ondo Finance": 0.31166808516238276,
+        "Paxos Global": 0.01062443894166254,
+        "Tether": 0.00929722645926867,
+        "xStocks": 0.006467993343567846
+      }
+    },
+    {
+      "at": "2026-12-11T00:25:02Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01454955566321764,
+      "median_cap_usd": 9412.083831875963,
+      "by_issuer": {
+        "Backpack Securities": 0.03879711286120047,
+        "MKS PAMP": 0.003937455587925354,
+        "Matrixdock": 0.018457324692003785,
+        "Ondo Finance": 0.3090070302417789,
+        "Paxos Global": 0.010982807254839022,
+        "Tether": 0.009882163091362473,
+        "xStocks": 0.0042560638172500775
+      }
+    },
+    {
+      "at": "2026-12-11T02:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.011434946332703366,
+      "median_cap_usd": 9687.719670166814,
+      "by_issuer": {
+        "Backpack Securities": 0.032274848855654126,
+        "MKS PAMP": 0.004886642576761413,
+        "Matrixdock": 0.017465775767240288,
+        "Ondo Finance": 0.30400615327091884,
+        "Paxos Global": 0.010819075589900917,
+        "Tether": 0.00882620196660966,
+        "xStocks": 0.0068082612551608745
+      }
+    },
+    {
+      "at": "2026-12-11T04:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01269707620621241,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.0429694134608376,
+        "MKS PAMP": 0.004926910260523054,
+        "Matrixdock": 0.015408287493028916,
+        "Ondo Finance": 0.29877507361670863,
+        "Paxos Global": 0.010809321364350755,
+        "Tether": 0.008710876949150292,
+        "xStocks": 0.00696683264028819
+      }
+    },
+    {
+      "at": "2026-12-11T08:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.015159524002094582,
+      "median_cap_usd": 10070.761089545573,
+      "by_issuer": {
+        "Backpack Securities": 0.041850897605005044,
+        "MKS PAMP": null,
+        "Matrixdock": 0.022937937104864026,
+        "Ondo Finance": 0.2816082463556069,
+        "Paxos Global": 0.010125049885562842,
+        "Tether": 0.00844756251687484,
+        "xStocks": 0.0034247362902890544
+      }
+    },
+    {
+      "at": "2026-12-11T10:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.01391150536775676,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.031088015441581462,
+        "MKS PAMP": 0.9998655166833106,
+        "Matrixdock": 0.02560287637821601,
+        "Ondo Finance": 0.28501594221467497,
+        "Paxos Global": 0.009087971272118689,
+        "Tether": 0.0082300389463561,
+        "xStocks": 0.006219768541444237
+      }
+    },
+    {
+      "at": "2026-12-11T12:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 47,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.016335746934317774,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.0317007780273737,
+        "MKS PAMP": 0.9998658317045563,
+        "Matrixdock": 0.018674272630919586,
+        "Ondo Finance": 0.27721883079136167,
+        "Paxos Global": 0.010053367201096952,
+        "Tether": 0.009160516740196911,
+        "xStocks": 0.007459350547274868
+      }
+    },
+    {
+      "at": "2026-12-11T14:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.015290403393167284,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.030099152666898055,
+        "MKS PAMP": 0.9998657719766616,
+        "Matrixdock": 0.01824373948438851,
+        "Ondo Finance": 0.27632329521174814,
+        "Paxos Global": 0.010424229991237488,
+        "Tether": 0.00932056770314571,
+        "xStocks": 0.007493330652992625
+      }
+    },
+    {
+      "at": "2026-12-11T16:25:01Z",
+      "session": "open",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.013350540494944219,
+      "median_cap_usd": 11821.410428606785,
+      "by_issuer": {
+        "Backpack Securities": 0.03690633664489573,
+        "MKS PAMP": null,
+        "Matrixdock": 0.023106166052544008,
+        "Ondo Finance": 0.2718688591465901,
+        "Paxos Global": 0.009039077470826551,
+        "Tether": 0.008046707344996129,
+        "xStocks": 0.006563090244924852
+      }
+    },
+    {
+      "at": "2026-12-11T18:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01483448118113051,
+      "median_cap_usd": 11962.737611051856,
+      "by_issuer": {
+        "Backpack Securities": 0.04578775485980957,
+        "MKS PAMP": 0.9998655820131203,
+        "Matrixdock": 0.026250741911098663,
+        "Ondo Finance": 0.2760990644654643,
+        "Paxos Global": 0.01091701413272017,
+        "Tether": 0.009883745395972254,
+        "xStocks": 0.007006245136697675
+      }
+    },
+    {
+      "at": "2026-12-11T20:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 7,
+      "median_sell_10k_pct": 0.012217929357655422,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.04468775281210424,
+        "MKS PAMP": null,
+        "Matrixdock": 0.02535884852932413,
+        "Ondo Finance": 0.2737080028535719,
+        "Paxos Global": 0.01025558694529305,
+        "Tether": 0.009445293154508483,
+        "xStocks": 0.00621267098891487
+      }
+    },
+    {
+      "at": "2026-12-11T22:25:01Z",
+      "session": "closed",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.012052034378126797,
+      "median_cap_usd": 10000.0,
+      "by_issuer": {
+        "Backpack Securities": 0.046864766139649405,
+        "MKS PAMP": 0.9998658360967624,
+        "Matrixdock": 0.028093573292331975,
+        "Ondo Finance": 0.273001740457965,
+        "Paxos Global": 0.01139030732721047,
+        "Tether": 0.010386852514236433,
+        "xStocks": 0.00619677068146629
+      }
+    },
+    {
+      "at": "2026-12-12T00:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.010737739841811589,
+      "median_cap_usd": 10399.550980054104,
+      "by_issuer": {
+        "Backpack Securities": 0.028745148638814666,
+        "MKS PAMP": 0.999865768618583,
+        "Matrixdock": 0.02760312068105153,
+        "Ondo Finance": 0.2756298223264595,
+        "Paxos Global": 0.010505517664518904,
+        "Tether": 0.009389199416459215,
+        "xStocks": 0.006280316990830204
+      }
+    },
+    {
+      "at": "2026-12-12T02:25:02Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01186483722348386,
+      "median_cap_usd": 13349.53540906416,
+      "by_issuer": {
+        "Backpack Securities": 0.029508578217486536,
+        "MKS PAMP": 0.9998658260205655,
+        "Matrixdock": 0.02798311028364675,
+        "Ondo Finance": 0.27711556611193544,
+        "Paxos Global": 0.01091333724519783,
+        "Tether": 0.009748998261715935,
+        "xStocks": 0.006512253470118079
+      }
+    },
+    {
+      "at": "2026-12-12T04:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01198254728737963,
+      "median_cap_usd": 10735.848050834044,
+      "by_issuer": {
+        "Backpack Securities": 0.022719698552508605,
+        "MKS PAMP": 0.9998658582177496,
+        "Matrixdock": 0.0282240348962004,
+        "Ondo Finance": 0.27647155859830397,
+        "Paxos Global": 0.010998985344204848,
+        "Tether": 0.009668189884880385,
+        "xStocks": 0.006508881478981543
+      }
+    },
+    {
+      "at": "2026-12-12T08:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.011715902201856032,
+      "median_cap_usd": 10902.208801653476,
+      "by_issuer": {
+        "Backpack Securities": 0.030177649321946276,
+        "MKS PAMP": 0.9998658241606712,
+        "Matrixdock": 0.02797790099072628,
+        "Ondo Finance": 0.27638747301202493,
+        "Paxos Global": 0.009182781462379608,
+        "Tether": 0.007931387825726888,
+        "xStocks": 0.0069396749452868
+      }
+    },
+    {
+      "at": "2026-12-12T10:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.011378582651583313,
+      "median_cap_usd": 11903.2556631209,
+      "by_issuer": {
+        "Backpack Securities": 0.029074272937685497,
+        "MKS PAMP": 0.9998657753375599,
+        "Matrixdock": 0.027622962538924045,
+        "Ondo Finance": 0.2761350989471968,
+        "Paxos Global": 0.01082567800353118,
+        "Tether": 0.009564336237887106,
+        "xStocks": 0.006505103167838477
+      }
+    },
+    {
+      "at": "2026-12-12T12:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.011630423129331602,
+      "median_cap_usd": 10587.142077485476,
+      "by_issuer": {
+        "Backpack Securities": 0.030428297474834887,
+        "MKS PAMP": 0.999865773459008,
+        "Matrixdock": 0.02761273465836378,
+        "Ondo Finance": 0.27644353224095186,
+        "Paxos Global": 0.011223508019117312,
+        "Tether": 0.009771575746653438,
+        "xStocks": 0.005796852425658194
+      }
+    },
+    {
+      "at": "2026-12-12T14:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.011132335485791733,
+      "median_cap_usd": 10880.11973749327,
+      "by_issuer": {
+        "Backpack Securities": 0.02582994443552189,
+        "MKS PAMP": 0.9998658212704008,
+        "Matrixdock": 0.027954534783677043,
+        "Ondo Finance": 0.2770029528499377,
+        "Paxos Global": 0.011136875783772315,
+        "Tether": 0.009610876259348755,
+        "xStocks": 0.006148375776558024
+      }
+    },
+    {
+      "at": "2026-12-12T16:25:02Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01166699751517053,
+      "median_cap_usd": 10678.732077117604,
+      "by_issuer": {
+        "Backpack Securities": 0.02455452646039913,
+        "MKS PAMP": 0.9998658732328926,
+        "Matrixdock": 0.028335908271385768,
+        "Ondo Finance": 0.2771708314212573,
+        "Paxos Global": 0.01061940174019449,
+        "Tether": 0.011698464062583347,
+        "xStocks": 0.006036910360870951
+      }
+    },
+    {
+      "at": "2026-12-12T18:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.011264801909957933,
+      "median_cap_usd": 11178.312693372236,
+      "by_issuer": {
+        "Backpack Securities": 0.02564152913519724,
+        "MKS PAMP": 0.9998658919122135,
+        "Matrixdock": 0.028458999095919202,
+        "Ondo Finance": 0.2752636304487541,
+        "Paxos Global": 0.011264801909957933,
+        "Tether": 0.010168520153663207,
+        "xStocks": 0.005685952293165597
+      }
+    },
+    {
+      "at": "2026-12-12T20:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 40,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.010535192624262502,
+      "median_cap_usd": 10660.160586669286,
+      "by_issuer": {
+        "Backpack Securities": 0.02557285226659456,
+        "MKS PAMP": 0.9998659061997569,
+        "Matrixdock": 0.028521795847978537,
+        "Ondo Finance": 0.2744753839312185,
+        "Paxos Global": 0.011831386137595379,
+        "Tether": 0.010535192624262502,
+        "xStocks": 0.005802770846364602
+      }
+    },
+    {
+      "at": "2026-12-12T22:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.01119129777893546,
+      "median_cap_usd": 12871.06005710841,
+      "by_issuer": {
+        "Backpack Securities": 0.025953721428292442,
+        "MKS PAMP": 0.9998659163321671,
+        "Matrixdock": 0.028593879785398735,
+        "Ondo Finance": 0.2740241870306782,
+        "Paxos Global": 0.01119129777893546,
+        "Tether": 0.012038191497414252,
+        "xStocks": 0.006024618093272371
+      }
+    },
+    {
+      "at": "2026-12-13T00:25:02Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.010778900066287012,
+      "median_cap_usd": 14804.758916900726,
+      "by_issuer": {
+        "Backpack Securities": 0.02487515781011873,
+        "MKS PAMP": 0.9998658385901873,
+        "Matrixdock": 0.02802122221244452,
+        "Ondo Finance": 0.2726329521689477,
+        "Paxos Global": 0.011611722179263428,
+        "Tether": 0.010277844112782653,
+        "xStocks": 0.005682454157053263
+      }
+    },
+    {
+      "at": "2026-12-13T02:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.011261583573576261,
+      "median_cap_usd": 14763.397773233013,
+      "by_issuer": {
+        "Backpack Securities": 0.025169068826065066,
+        "MKS PAMP": 0.9998658443514238,
+        "Matrixdock": 0.028063370638352514,
+        "Ondo Finance": 0.27283119112451626,
+        "Paxos Global": 0.010948334153519479,
+        "Tether": 0.009980802126963173,
+        "xStocks": 0.005413434701501241
+      }
+    },
+    {
+      "at": "2026-12-13T04:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 40,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.011696655392560873,
+      "median_cap_usd": 12573.056942894866,
+      "by_issuer": {
+        "Backpack Securities": 0.024940816726158554,
+        "MKS PAMP": 0.9998659064596125,
+        "Matrixdock": 0.028524053452794518,
+        "Ondo Finance": 0.27271792495490943,
+        "Paxos Global": 0.01115080304378624,
+        "Tether": 0.012242507741335507,
+        "xStocks": 0.005744439061900697
+      }
+    },
+    {
+      "at": "2026-12-13T08:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 44,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.013427256939760601,
+      "median_cap_usd": 12523.369407315768,
+      "by_issuer": {
+        "Backpack Securities": 0.024245327288394736,
+        "MKS PAMP": 0.9998659152837348,
+        "Matrixdock": 0.028578681757116753,
+        "Ondo Finance": 0.27317077805269585,
+        "Paxos Global": 0.010668786203897995,
+        "Tether": 0.00965585278797676,
+        "xStocks": 0.0075965452628645735
+      }
+    },
+    {
+      "at": "2026-12-13T10:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.012573212383816035,
+      "median_cap_usd": 12052.961609920603,
+      "by_issuer": {
+        "Backpack Securities": 0.02497267210719567,
+        "MKS PAMP": 0.9998658761275584,
+        "Matrixdock": 0.028302876108899144,
+        "Ondo Finance": 0.2742853277583924,
+        "Paxos Global": 0.010770755909837115,
+        "Tether": 0.009311773639108845,
+        "xStocks": 0.00780985601103501
+      }
+    },
+    {
+      "at": "2026-12-13T12:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 38,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.010378203314490797,
+      "median_cap_usd": 14675.703533789283,
+      "by_issuer": {
+        "Backpack Securities": 0.024313873561821797,
+        "MKS PAMP": 0.9998658965901547,
+        "Matrixdock": 0.02844925473837323,
+        "Ondo Finance": 0.2741160714405253,
+        "Paxos Global": 0.010865100157609886,
+        "Tether": 0.01209102361692116,
+        "xStocks": 0.006231304588239839
+      }
+    },
+    {
+      "at": "2026-12-13T14:25:02Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 37,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.009739629168401709,
+      "median_cap_usd": 13497.659062807565,
+      "by_issuer": {
+        "Backpack Securities": 0.026601624466607576,
+        "MKS PAMP": 0.9998658997326105,
+        "Matrixdock": 0.028466856382083128,
+        "Ondo Finance": 0.2752710852593998,
+        "Paxos Global": 0.011539652498346875,
+        "Tether": 0.009916952862904282,
+        "xStocks": 0.005764257142709117
+      }
+    },
+    {
+      "at": "2026-12-13T16:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 39,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.010455114403659649,
+      "median_cap_usd": 12628.157392789646,
+      "by_issuer": {
+        "Backpack Securities": 0.026533727638412663,
+        "MKS PAMP": 0.9998658866447077,
+        "Matrixdock": 0.028370541045975695,
+        "Ondo Finance": 0.27420466025854096,
+        "Paxos Global": 0.011371894728488208,
+        "Tether": 0.009893395816598205,
+        "xStocks": 0.0063800680884795735
+      }
+    },
+    {
+      "at": "2026-12-13T18:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 37,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.009717720291306575,
+      "median_cap_usd": 12538.75405844256,
+      "by_issuer": {
+        "Backpack Securities": 0.030279029472010444,
+        "MKS PAMP": 0.9998658923594826,
+        "Matrixdock": 0.028418681513210697,
+        "Ondo Finance": 0.2753313654857563,
+        "Paxos Global": 0.011311931571090117,
+        "Tether": 0.00983542757304634,
+        "xStocks": 0.005166083183533843
+      }
+    },
+    {
+      "at": "2026-12-13T20:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.01071635426311679,
+      "median_cap_usd": 12080.269552008176,
+      "by_issuer": {
+        "Backpack Securities": 0.03226366155322746,
+        "MKS PAMP": 0.9998659176505532,
+        "Matrixdock": 0.028604693076056176,
+        "Ondo Finance": 0.27383772631529457,
+        "Paxos Global": 0.011101512427606264,
+        "Tether": 0.010326221033618688,
+        "xStocks": 0.006343707732869741
+      }
+    },
+    {
+      "at": "2026-12-13T22:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 39,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.010347420723502032,
+      "median_cap_usd": 14013.514296393503,
+      "by_issuer": {
+        "Backpack Securities": 0.031233702319566348,
+        "MKS PAMP": 0.9998657918817061,
+        "Matrixdock": 0.027685649412172886,
+        "Ondo Finance": 0.27437388934331364,
+        "Paxos Global": 0.011267853276064499,
+        "Tether": 0.009861004821778097,
+        "xStocks": 0.00647268070207907
+      }
+    },
+    {
+      "at": "2026-12-14T00:25:01Z",
+      "session": "closed",
+      "scope_n": 80,
+      "sell_10k_over_1pct_n": 38,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.011921651143308232,
+      "median_cap_usd": 14312.181285281073,
+      "by_issuer": {
+        "Backpack Securities": 0.03428589634312984,
+        "MKS PAMP": 0.9998664157705135,
+        "Matrixdock": 0.024318592075586953,
+        "Ondo Finance": 0.2742610787232882,
+        "Paxos Global": 0.012132657264622426,
+        "Tether": 0.012759190802112963,
+        "xStocks": 0.006464357521770103
+      }
+    },
+    {
+      "at": "2026-12-14T02:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 38,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.009893059551743966,
+      "median_cap_usd": 12898.655793241689,
+      "by_issuer": {
+        "Backpack Securities": 0.030097291155262995,
+        "MKS PAMP": 0.999865412054994,
+        "Matrixdock": 0.017347612241793153,
+        "Ondo Finance": 0.2798788605556326,
+        "Paxos Global": 0.009699104029848749,
+        "Tether": 0.009096314017255303,
+        "xStocks": 0.005108474009131725
+      }
+    },
+    {
+      "at": "2026-12-14T04:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 3,
+      "median_sell_10k_pct": 0.011554373439020715,
+      "median_cap_usd": 12116.440905998523,
+      "by_issuer": {
+        "Backpack Securities": 0.03037873505129779,
+        "MKS PAMP": 0.999864795847468,
+        "Matrixdock": 0.013337230069488393,
+        "Ondo Finance": 0.29013656134565635,
+        "Paxos Global": 0.009709374322563247,
+        "Tether": 0.009740262439889569,
+        "xStocks": 0.007206698465444528
+      }
+    },
+    {
+      "at": "2026-12-14T08:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 46,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.015878836340288416,
+      "median_cap_usd": 10381.232016319987,
+      "by_issuer": {
+        "Backpack Securities": 0.03494655661083623,
+        "MKS PAMP": 0.9998644119315574,
+        "Matrixdock": 0.018015485213068172,
+        "Ondo Finance": 0.29061238368626574,
+        "Paxos Global": 0.009686083946330193,
+        "Tether": 0.01002781442162659,
+        "xStocks": 0.008208613259460873
+      }
+    },
+    {
+      "at": "2026-12-14T10:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 43,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.014233132161930506,
+      "median_cap_usd": 11175.599975891526,
+      "by_issuer": {
+        "Backpack Securities": 0.04749023609401637,
+        "MKS PAMP": 0.9998642112090678,
+        "Matrixdock": 0.01655988908284578,
+        "Ondo Finance": null,
+        "Paxos Global": 0.009249316240650174,
+        "Tether": 0.009916106649424883,
+        "xStocks": 0.007167068380787178
+      }
+    },
+    {
+      "at": "2026-12-14T12:25:01Z",
+      "session": "closed",
+      "scope_n": 82,
+      "sell_10k_over_1pct_n": 42,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.014977744076619393,
+      "median_cap_usd": 12468.517733614572,
+      "by_issuer": {
+        "Backpack Securities": 0.03252717376072756,
+        "MKS PAMP": 0.9998647356223241,
+        "Matrixdock": 0.02079977019376944,
+        "Ondo Finance": 0.2924698135201015,
+        "Paxos Global": 0.009837651045061069,
+        "Tether": 0.009135166280304752,
+        "xStocks": 0.006249399131864064
+      }
+    },
+    {
+      "at": "2026-12-14T14:25:01Z",
+      "session": "closed",
+      "scope_n": 81,
+      "sell_10k_over_1pct_n": 41,
+      "no_route_10k_n": 4,
+      "median_sell_10k_pct": 0.011286441293155702,
+      "median_cap_usd": 11289.106550621671,
+      "by_issuer": {
+        "Backpack Securities": 0.03473668875846814,
+        "MKS PAMP": 0.9998648033024204,
+        "Matrixdock": 0.02086745559915415,
+        "Ondo Finance": 0.2923973052769816,
+        "Paxos Global": 0.0103180265381706,
+        "Tether": 0.009098112690707705,
+        "xStocks": 0.006243132208104241
+      }
+    },
+    {
+      "at": "2026-12-14T16:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 53,
+      "no_route_10k_n": 5,
+      "median_sell_10k_pct": 0.015996890304248557,
+      "median_cap_usd": 7218.94739196299,
+      "by_issuer": {
+        "Backpack Securities": 0.03653109025792878,
+        "MKS PAMP": 0.9998638643378598,
+        "Matrixdock": 0.01508077731976376,
+        "Ondo Finance": 0.29316888770132843,
+        "Paxos Global": 0.011092930673248014,
+        "Tether": 0.011625738206262004,
+        "xStocks": 0.009629999442110737
+      }
+    },
+    {
+      "at": "2026-12-14T18:25:01Z",
+      "session": "open",
+      "scope_n": 83,
+      "sell_10k_over_1pct_n": 39,
+      "no_route_10k_n": 7,
+      "median_sell_10k_pct": 0.011462696314206267,
+      "median_cap_usd": 11063.357795737296,
+      "by_issuer": {
+        "Backpack Securities": 0.03606190087164074,
+        "MKS PAMP": null,
+        "Matrixdock": 0.019583488896513734,
+        "Ondo Finance": 0.29316477961630516,
+        "Paxos Global": 0.0074570154074203865,
+        "Tether": 0.00696902826997714,
+        "xStocks": 0.0035777807802498396
+      }
+    },
+    {
+      "at": "2026-12-14T20:25:01Z",
+      "session": "open",
+      "scope_n": 84,
+      "sell_10k_over_1pct_n": 45,
+      "no_route_10k_n": 6,
+      "median_sell_10k_pct": 0.013514805304571498,
+      "median_cap_usd": 10003.237604704116,
+      "by_issuer": {
+        "Backpack Securities": 0.04097112779934142,
+        "MKS PAMP": null,
+        "Matrixdock": 0.020387879845501722,
+        "Ondo Finance": 0.29224109610900084,
+        "Paxos Global": 0.007911192048856597,
+        "Tether": 0.007616905935612928,
+        "xStocks": 0.007153842482213735
+      }
+    }
+  ]
+}

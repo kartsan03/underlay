@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "runs": 127,
+    "first": "2026-12-03T12:01:14Z",
+    "last": "2026-12-14T20:25:01Z",
+    "open_runs": 24
+  },
+  "issuers": [
+    {
+      "issuer": "Backpack Securities",
+      "tokens": 54,
+      "observations": 6350,
+      "sell_10k_pct": {
+        "median": 0.03471362723528465,
+        "p25": 0.00673625202129266,
+        "p75": 0.07073368895280763,
+        "n": 5998
+      },
+      "share_over_1pct": 0.695731910636879
+    },
+    {
+      "issuer": "xStocks",
+      "tokens": 27,
+      "observations": 3380,
+      "sell_10k_pct": {
+        "median": 0.005834122879331272,
+        "p25": 0.00271936205432044,
+        "p75": 0.01332720084064401,
+        "n": 3376
+      },
+      "share_over_1pct": 0.3237559241706161
+    },
+    {
+      "issuer": "Ondo Finance",
+      "tokens": 2,
+      "observations": 197,
+      "sell_10k_pct": {
+        "median": 0.2771431987665964,
+        "p25": 0.2371933605069707,
+        "p75": 0.31877053904112973,
+        "n": 154
+      },
+      "share_over_1pct": 1.0
+    },
+    {
+      "issuer": "Paxos Global",
+      "tokens": 1,
+      "observations": 127,
+      "sell_10k_pct": {
+        "median": 0.010919819227481864,
+        "p25": 0.009715042655138895,
+        "p75": 0.013107580048169032,
+        "n": 123
+      },
+      "share_over_1pct": 0.7073170731707317
+    },
+    {
+      "issuer": "Tether",
+      "tokens": 1,
+      "observations": 127,
+      "sell_10k_pct": {
+        "median": 0.0104296691518444,
+        "p25": 0.009316170671127277,
+        "p75": 0.012166765679128333,
+        "n": 127
+      },
+      "share_over_1pct": 0.5590551181102362
+    },
+    {
+      "issuer": "Matrixdock",
+      "tokens": 1,
+      "observations": 126,
+      "sell_10k_pct": {
+        "median": 0.02367962037276078,
+        "p25": 0.019600175281976606,
+        "p75": 0.02708092800932324,
+        "n": 126
+      },
+      "share_over_1pct": 1.0
+    },
+    {
+      "issuer": "MKS PAMP",
+      "tokens": 1,
+      "observations": 127,
+      "sell_10k_pct": {
+        "median": 0.004886642576761413,
+        "p25": 0.00296188050350521,
+        "p75": 0.9998656753158517,
+        "n": 103
+      },
+      "share_over_1pct": 0.33980582524271846
+    }
+  ]
+}

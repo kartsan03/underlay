@@ -6,3 +6,7 @@ __pycache__/
 data/
 site/
 .DS_Store
+node_modules/
+web/dist/
+*.tsbuildinfo
+!web/public/data/

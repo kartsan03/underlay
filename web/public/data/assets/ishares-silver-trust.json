@@ -1,0 +1,811 @@
+{
+  "rwa_id": "ishares-silver-trust",
+  "slug": "ishares-silver-trust",
+  "name": "iShares Silver Trust",
+  "symbol": "SLV",
+  "type": "etf",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "reference": {
+    "price": 38.79,
+    "venues": 5,
+    "age_min": 10.0,
+    "quality": "ok",
+    "iqr": 0.00067,
+    "kept": [
+      {
+        "market": "BingX (Futures)",
+        "symbol": "SLV-USDT",
+        "index": 38.78,
+        "price": 38.74,
+        "basis": 0.0258,
+        "funding": 0.004,
+        "oi": 294396.0,
+        "age_s": 291.0
+      },
+      {
+        "market": "Arcus (Futures)",
+        "symbol": "SLV-USD",
+        "index": 38.79,
+        "price": 38.84,
+        "basis": -0.0515,
+        "funding": 0.003761,
+        "oi": 237490.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "WEEX (Futures)",
+        "symbol": "SLV-USDT",
+        "index": 38.81,
+        "price": 38.65,
+        "basis": 0.3361,
+        "funding": 0.0,
+        "oi": 2905045.0,
+        "age_s": 600.0
+      },
+      {
+        "market": "Robinhood Chain Lighter (Futures)",
+        "symbol": "SLV_USDG",
+        "index": 38.784,
+        "price": 38.75,
+        "basis": 0.0774,
+        "funding": 0.0004,
+        "oi": 284347.0,
+        "age_s": 1480.0
+      },
+      {
+        "market": "Gate (Futures)",
+        "symbol": "SLV_USDT",
+        "index": 38.8242,
+        "price": 38.65,
+        "basis": 0.3728,
+        "funding": 0.0,
+        "oi": 49973.0,
+        "age_s": 1484.0
+      }
+    ]
+  },
+  "onchain": null,
+  "hedge": {
+    "oi_usd": 3771252.0,
+    "median_basis": 0.0774
+  },
+  "mints": [
+    {
+      "mint": "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo",
+      "symbol": "SLVON",
+      "issuer": "Ondo",
+      "issuer_full": "Ondo Finance",
+      "asset": "iShares Silver Trust",
+      "rwa_id": "ishares-silver-trust",
+      "slug": "ishares-silver-trust",
+      "type": "etf",
+      "reference": 38.79,
+      "price": 38.3695,
+      "gap": -0.010841,
+      "sell_1k": null,
+      "buy_1k": 0.333802,
+      "sell_10k": null,
+      "buy_10k": null,
+      "round_trip_10k": null,
+      "cap_1pct": null,
+      "cap_status": "under $1k",
+      "depth_down": null,
+      "reserve": 36101.0,
+      "volume_24h": 9.0,
+      "multiplier": 1.0,
+      "multiplier_flag": null,
+      "ref_age_min": 10.0,
+      "ref_venues": 5,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": false,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD",
+          "freeze_authority": "51QVCuHfL1FeNjd8BDeffCKhCcAYoULnVB3yjNhShiuK",
+          "permanent_delegate": null
+        },
+        "hook_program": null,
+        "pause_authority": "9foMHsSDq7nMg4WPusSz9eY7tyxyukqborA8GyU5cUxD"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          },
+          {
+            "usd": 10000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          },
+          {
+            "usd": 50000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          },
+          {
+            "usd": 100000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.333802,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": null,
+            "ok": false,
+            "status": "no route at this size"
+          }
+        ]
+      },
+      "history": [
+        [
+          0,
+          0.77987,
+          null
+        ],
+        [
+          1,
+          0.77606,
+          null
+        ],
+        [
+          2,
+          0.774,
+          null
+        ],
+        [
+          3,
+          0.77728,
+          null
+        ],
+        [
+          4,
+          0.77535,
+          null
+        ],
+        [
+          5,
+          0.77582,
+          null
+        ],
+        [
+          6,
+          0.77405,
+          null
+        ],
+        [
+          15,
+          0.68738,
+          null
+        ],
+        [
+          16,
+          0.69777,
+          null
+        ],
+        [
+          17,
+          0.70016,
+          null
+        ],
+        [
+          19,
+          0.77436,
+          null
+        ],
+        [
+          20,
+          0.77409,
+          null
+        ],
+        [
+          21,
+          0.72449,
+          null
+        ],
+        [
+          22,
+          0.72426,
+          null
+        ],
+        [
+          23,
+          0.72359,
+          null
+        ],
+        [
+          24,
+          0.72283,
+          null
+        ],
+        [
+          28,
+          0.72566,
+          null
+        ],
+        [
+          29,
+          0.72538,
+          null
+        ],
+        [
+          30,
+          0.66896,
+          null
+        ],
+        [
+          31,
+          0.66941,
+          null
+        ],
+        [
+          35,
+          0.7232,
+          null
+        ],
+        [
+          36,
+          0.7235,
+          null
+        ],
+        [
+          37,
+          0.72397,
+          null
+        ],
+        [
+          38,
+          0.7241,
+          null
+        ],
+        [
+          39,
+          0.72346,
+          null
+        ],
+        [
+          41,
+          0.72233,
+          null
+        ],
+        [
+          42,
+          0.7203,
+          null
+        ],
+        [
+          43,
+          0.73484,
+          null
+        ],
+        [
+          44,
+          0.7332,
+          null
+        ],
+        [
+          45,
+          0.72974,
+          null
+        ],
+        [
+          46,
+          0.71042,
+          null
+        ],
+        [
+          47,
+          0.71012,
+          null
+        ],
+        [
+          54,
+          null,
+          null
+        ],
+        [
+          55,
+          null,
+          null
+        ],
+        [
+          56,
+          null,
+          null
+        ],
+        [
+          57,
+          null,
+          null
+        ],
+        [
+          58,
+          null,
+          null
+        ],
+        [
+          59,
+          null,
+          null
+        ],
+        [
+          60,
+          null,
+          null
+        ],
+        [
+          61,
+          null,
+          null
+        ],
+        [
+          62,
+          null,
+          null
+        ],
+        [
+          63,
+          null,
+          null
+        ],
+        [
+          64,
+          null,
+          null
+        ],
+        [
+          65,
+          null,
+          null
+        ],
+        [
+          66,
+          null,
+          null
+        ],
+        [
+          67,
+          null,
+          null
+        ],
+        [
+          68,
+          null,
+          null
+        ],
+        [
+          69,
+          null,
+          null
+        ],
+        [
+          70,
+          null,
+          null
+        ],
+        [
+          74,
+          null,
+          null
+        ],
+        [
+          75,
+          null,
+          null
+        ],
+        [
+          76,
+          null,
+          null
+        ],
+        [
+          77,
+          null,
+          null
+        ],
+        [
+          78,
+          null,
+          null
+        ],
+        [
+          79,
+          null,
+          null
+        ],
+        [
+          80,
+          null,
+          null
+        ],
+        [
+          81,
+          null,
+          null
+        ],
+        [
+          106,
+          null,
+          null
+        ],
+        [
+          107,
+          null,
+          null
+        ],
+        [
+          108,
+          null,
+          null
+        ],
+        [
+          109,
+          null,
+          null
+        ],
+        [
+          110,
+          null,
+          null
+        ],
+        [
+          111,
+          null,
+          null
+        ],
+        [
+          112,
+          null,
+          null
+        ],
+        [
+          113,
+          null,
+          null
+        ],
+        [
+          114,
+          null,
+          null
+        ],
+        [
+          115,
+          null,
+          null
+        ],
+        [
+          116,
+          null,
+          null
+        ],
+        [
+          120,
+          null,
+          null
+        ],
+        [
+          121,
+          null,
+          null
+        ],
+        [
+          122,
+          null,
+          null
+        ],
+        [
+          123,
+          null,
+          null
+        ],
+        [
+          124,
+          null,
+          null
+        ],
+        [
+          125,
+          null,
+          null
+        ],
+        [
+          126,
+          null,
+          null
+        ]
+      ],
+      "decimals": 9,
+      "capacity": {
+        "largest_sale_within_1pct_usd": null,
+        "method": "quoted bisection",
+        "status": "under $1k",
+        "lower_usd": null,
+        "upper_usd": 1000.0
+      },
+      "pools": []
+    }
+  ],
+  "times": [
+    "2026-12-03T12:01:14Z",
+    "2026-12-03T12:25:01Z",
+    "2026-12-03T14:25:01Z",
+    "2026-12-03T16:25:01Z",
+    "2026-12-03T18:25:01Z",
+    "2026-12-03T20:25:01Z",
+    "2026-12-03T22:25:01Z",
+    "2026-12-04T00:25:01Z",
+    "2026-12-04T02:25:01Z",
+    "2026-12-04T04:25:01Z",
+    "2026-12-04T08:25:01Z",
+    "2026-12-04T10:25:01Z",
+    "2026-12-04T12:25:01Z",
+    "2026-12-04T14:25:01Z",
+    "2026-12-04T16:25:01Z",
+    "2026-12-04T18:25:01Z",
+    "2026-12-04T20:25:01Z",
+    "2026-12-04T22:25:01Z",
+    "2026-12-05T00:25:02Z",
+    "2026-12-05T02:25:01Z",
+    "2026-12-05T04:25:01Z",
+    "2026-12-05T08:25:01Z",
+    "2026-12-05T10:25:01Z",
+    "2026-12-05T12:25:01Z",
+    "2026-12-05T14:25:01Z",
+    "2026-12-05T16:25:01Z",
+    "2026-12-05T18:25:01Z",
+    "2026-12-05T20:25:01Z",
+    "2026-12-05T22:25:01Z",
+    "2026-12-06T00:25:01Z",
+    "2026-12-06T02:25:01Z",
+    "2026-12-06T04:25:01Z",
+    "2026-12-06T08:25:01Z",
+    "2026-12-06T10:25:01Z",
+    "2026-12-06T12:25:01Z",
+    "2026-12-06T14:25:01Z",
+    "2026-12-06T16:25:01Z",
+    "2026-12-06T18:25:01Z",
+    "2026-12-06T20:25:01Z",
+    "2026-12-06T22:25:01Z",
+    "2026-12-07T00:25:01Z",
+    "2026-12-07T02:25:01Z",
+    "2026-12-07T04:25:01Z",
+    "2026-12-07T08:25:01Z",
+    "2026-12-07T10:25:01Z",
+    "2026-12-07T12:25:02Z",
+    "2026-12-07T14:25:01Z",
+    "2026-12-07T16:25:01Z",
+    "2026-12-07T18:25:01Z",
+    "2026-12-07T20:25:01Z",
+    "2026-12-07T22:25:01Z",
+    "2026-12-08T00:25:01Z",
+    "2026-12-08T02:25:01Z",
+    "2026-12-08T04:25:01Z",
+    "2026-12-08T08:25:01Z",
+    "2026-12-08T10:25:01Z",
+    "2026-12-08T12:25:01Z",
+    "2026-12-08T14:25:01Z",
+    "2026-12-08T16:25:01Z",
+    "2026-12-08T18:25:01Z",
+    "2026-12-08T20:25:01Z",
+    "2026-12-08T22:25:01Z",
+    "2026-12-09T00:25:01Z",
+    "2026-12-09T02:25:01Z",
+    "2026-12-09T04:25:01Z",
+    "2026-12-09T08:25:02Z",
+    "2026-12-09T10:25:01Z",
+    "2026-12-09T12:25:01Z",
+    "2026-12-09T14:25:01Z",
+    "2026-12-09T16:25:01Z",
+    "2026-12-09T18:25:01Z",
+    "2026-12-09T20:25:02Z",
+    "2026-12-09T22:25:01Z",
+    "2026-12-10T00:25:01Z",
+    "2026-12-10T02:25:01Z",
+    "2026-12-10T04:25:01Z",
+    "2026-12-10T08:25:01Z",
+    "2026-12-10T10:25:01Z",
+    "2026-12-10T12:25:01Z",
+    "2026-12-10T14:25:01Z",
+    "2026-12-10T16:25:01Z",
+    "2026-12-10T18:25:01Z",
+    "2026-12-10T20:25:01Z",
+    "2026-12-10T22:25:01Z",
+    "2026-12-11T00:25:02Z",
+    "2026-12-11T02:25:01Z",
+    "2026-12-11T04:25:01Z",
+    "2026-12-11T08:25:01Z",
+    "2026-12-11T10:25:01Z",
+    "2026-12-11T12:25:01Z",
+    "2026-12-11T14:25:01Z",
+    "2026-12-11T16:25:01Z",
+    "2026-12-11T18:25:01Z",
+    "2026-12-11T20:25:01Z",
+    "2026-12-11T22:25:01Z",
+    "2026-12-12T00:25:01Z",
+    "2026-12-12T02:25:02Z",
+    "2026-12-12T04:25:01Z",
+    "2026-12-12T08:25:01Z",
+    "2026-12-12T10:25:01Z",
+    "2026-12-12T12:25:01Z",
+    "2026-12-12T14:25:01Z",
+    "2026-12-12T16:25:02Z",
+    "2026-12-12T18:25:01Z",
+    "2026-12-12T20:25:01Z",
+    "2026-12-12T22:25:01Z",
+    "2026-12-13T00:25:02Z",
+    "2026-12-13T02:25:01Z",
+    "2026-12-13T04:25:01Z",
+    "2026-12-13T08:25:01Z",
+    "2026-12-13T10:25:01Z",
+    "2026-12-13T12:25:01Z",
+    "2026-12-13T14:25:02Z",
+    "2026-12-13T16:25:01Z",
+    "2026-12-13T18:25:01Z",
+    "2026-12-13T20:25:01Z",
+    "2026-12-13T22:25:01Z",
+    "2026-12-14T00:25:01Z",
+    "2026-12-14T02:25:01Z",
+    "2026-12-14T04:25:01Z",
+    "2026-12-14T08:25:01Z",
+    "2026-12-14T10:25:01Z",
+    "2026-12-14T12:25:01Z",
+    "2026-12-14T14:25:01Z",
+    "2026-12-14T16:25:01Z",
+    "2026-12-14T18:25:01Z",
+    "2026-12-14T20:25:01Z"
+  ],
+  "sessions": [
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open"
+  ],
+  "as_of": "2026-12-15T17:25:40Z"
+}

@@ -1,0 +1,848 @@
+[
+  {
+    "slug": "gold",
+    "name": "Gold",
+    "symbol": "XAU",
+    "type": "commodity",
+    "mints": [
+      "XAUT0",
+      "PAXG",
+      "DGLD"
+    ],
+    "issuers": [
+      "MKS PAMP",
+      "Paxos",
+      "Tether"
+    ]
+  },
+  {
+    "slug": "nvidia",
+    "name": "Nvidia",
+    "symbol": "NVDA",
+    "type": "stock",
+    "mints": [
+      "NVDAx",
+      "NVDA"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "spacex",
+    "name": "SpaceX",
+    "symbol": "SPCX",
+    "type": "stock",
+    "mints": [
+      "SPCX",
+      "SPCXx"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "circle-internet-group",
+    "name": "Circle Internet Group",
+    "symbol": "CRCL",
+    "type": "stock",
+    "mints": [
+      "CRCLx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "spdr-s-p-500-etf-trust",
+    "name": "SPDR S&P 500 ETF Trust",
+    "symbol": "SPY",
+    "type": "etf",
+    "mints": [
+      "SPY",
+      "SPYx"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "alphabet-class-a",
+    "name": "Alphabet Class A",
+    "symbol": "GOOGL",
+    "type": "stock",
+    "mints": [
+      "GOOGLx",
+      "GOOGL"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "invesco-qqq-etf",
+    "name": "Invesco QQQ ETF",
+    "symbol": "QQQ",
+    "type": "etf",
+    "mints": [
+      "QQQx",
+      "QQQ"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "strategy-pp-variable",
+    "name": "Strategy PP Variable",
+    "symbol": "STRC",
+    "type": "stock",
+    "mints": [
+      "STRCx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "microstrategy",
+    "name": "Strategy",
+    "symbol": "MSTR",
+    "type": "stock",
+    "mints": [
+      "MSTR",
+      "MSTRx"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "tesla",
+    "name": "Tesla",
+    "symbol": "TSLA",
+    "type": "stock",
+    "mints": [
+      "TSLAx",
+      "TSLA"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "micron-technology",
+    "name": "Micron Technology",
+    "symbol": "MU",
+    "type": "stock",
+    "mints": [
+      "MU"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "anthropic",
+    "name": "Anthropic",
+    "symbol": "ANT",
+    "type": "stock",
+    "mints": [
+      "ANTx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "intel",
+    "name": "Intel",
+    "symbol": "INTC",
+    "type": "stock",
+    "mints": [
+      "INTCx",
+      "INTC"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "nebius-group",
+    "name": "Nebius Group",
+    "symbol": "NBIS",
+    "type": "stock",
+    "mints": [
+      "NBIS"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "meta-platforms",
+    "name": "Meta Platforms",
+    "symbol": "META",
+    "type": "stock",
+    "mints": [
+      "META",
+      "METAx"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "apple",
+    "name": "Apple",
+    "symbol": "AAPL",
+    "type": "stock",
+    "mints": [
+      "AAPLx",
+      "AAPL"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon",
+    "symbol": "AMZN",
+    "type": "stock",
+    "mints": [
+      "AMZN",
+      "AMZNx"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "sandisk",
+    "name": "SanDisk",
+    "symbol": "SNDK",
+    "type": "stock",
+    "mints": [
+      "SNDK"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "sk-hynix",
+    "name": "SK Hynix - ADR",
+    "symbol": "SKHY",
+    "type": "stock",
+    "mints": [
+      "SKHY"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "proshares-ultrapro-qqq",
+    "name": "ProShares UltraPro QQQ",
+    "symbol": "TQQQ",
+    "type": "etf",
+    "mints": [
+      "TQQQx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "coinbase",
+    "name": "Coinbase",
+    "symbol": "COIN",
+    "type": "stock",
+    "mints": [
+      "COINx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "spdr-gold-shares",
+    "name": "SPDR Gold Shares",
+    "symbol": "GLD",
+    "type": "etf",
+    "mints": [
+      "GLDx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "ishares-silver-trust",
+    "name": "iShares Silver Trust",
+    "symbol": "SLV",
+    "type": "etf",
+    "mints": [
+      "SLVON"
+    ],
+    "issuers": [
+      "Ondo"
+    ]
+  },
+  {
+    "slug": "taiwan-semiconductor-manufacturing",
+    "name": "Taiwan Semiconductor Manufacturing - ADR",
+    "symbol": "TSM",
+    "type": "stock",
+    "mints": [
+      "TSMx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "symbol": "MSFT",
+    "type": "stock",
+    "mints": [
+      "MSFTx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "broadcom",
+    "name": "Broadcom",
+    "symbol": "AVGO",
+    "type": "stock",
+    "mints": [
+      "AVGOx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "marvell-technology",
+    "name": "Marvell Technology",
+    "symbol": "MRVL",
+    "type": "stock",
+    "mints": [
+      "MRVL"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "bitmine-immersion-technologies",
+    "name": "BitMine Immersion Technologies",
+    "symbol": "BMNR",
+    "type": "stock",
+    "mints": [
+      "BMNRx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "hims-hers-health",
+    "name": "Hims & Hers Health",
+    "symbol": "HIMS",
+    "type": "stock",
+    "mints": [
+      "HIMS"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "amd",
+    "name": "Advanced Micro Devices",
+    "symbol": "AMD",
+    "type": "stock",
+    "mints": [
+      "AMD"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "roundhill-memory-etf",
+    "name": "Roundhill Memory ETF",
+    "symbol": "DRAM",
+    "type": "etf",
+    "mints": [
+      "DRAM"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "robinhood-markets",
+    "name": "Robinhood Markets",
+    "symbol": "HOOD",
+    "type": "stock",
+    "mints": [
+      "HOODx",
+      "HOOD"
+    ],
+    "issuers": [
+      "Backpack",
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "cypherpunk-technologies",
+    "name": "Cypherpunk Technologies",
+    "symbol": "CYPH",
+    "type": "stock",
+    "mints": [
+      "CYPH"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "palantir-technologies",
+    "name": "Palantir Technologies",
+    "symbol": "PLTR",
+    "type": "stock",
+    "mints": [
+      "PLTRx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "alibaba",
+    "name": "Alibaba - ADR",
+    "symbol": "BABA",
+    "type": "stock",
+    "mints": [
+      "BABA"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "gamestop",
+    "name": "GameStop",
+    "symbol": "GME",
+    "type": "stock",
+    "mints": [
+      "GMEx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "united-states-oil-fund",
+    "name": "United States Oil Fund",
+    "symbol": "USO",
+    "type": "etf",
+    "mints": [
+      "USO",
+      "USOON"
+    ],
+    "issuers": [
+      "Backpack",
+      "Ondo"
+    ]
+  },
+  {
+    "slug": "take-two-interactive-software",
+    "name": "Take-Two Interactive Software",
+    "symbol": "TTWO",
+    "type": "stock",
+    "mints": [
+      "TTWO"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "mcdonald-s",
+    "name": "McDonald's",
+    "symbol": "MCD",
+    "type": "stock",
+    "mints": [
+      "MCDx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "ibm",
+    "name": "IBM",
+    "symbol": "IBM",
+    "type": "stock",
+    "mints": [
+      "IBM"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "rocket-lab",
+    "name": "Rocket Lab",
+    "symbol": "RKLB",
+    "type": "stock",
+    "mints": [
+      "RKLB"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "eli-lilly",
+    "name": "Eli Lilly",
+    "symbol": "LLY",
+    "type": "stock",
+    "mints": [
+      "LLY"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "berkshire-hathaway",
+    "name": "Berkshire Hathaway",
+    "symbol": "BRK.B",
+    "type": "stock",
+    "mints": [
+      "BRK.Bx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "moderna",
+    "name": "Moderna",
+    "symbol": "MRNA",
+    "type": "stock",
+    "mints": [
+      "MRNA"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "amc-entertainment",
+    "name": "AMC Entertainment",
+    "symbol": "AMC",
+    "type": "stock",
+    "mints": [
+      "AMC"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "reddit",
+    "name": "Reddit",
+    "symbol": "RDDT",
+    "type": "stock",
+    "mints": [
+      "RDDT"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "blackberry",
+    "name": "BlackBerry",
+    "symbol": "BB",
+    "type": "stock",
+    "mints": [
+      "BB"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "nike",
+    "name": "Nike",
+    "symbol": "NKE",
+    "type": "stock",
+    "mints": [
+      "NKE"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "dell",
+    "name": "Dell",
+    "symbol": "DELL",
+    "type": "stock",
+    "mints": [
+      "DELL"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "costco",
+    "name": "Costco",
+    "symbol": "COST",
+    "type": "stock",
+    "mints": [
+      "COST"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "trump-media-technology-group",
+    "name": "Trump Media & Technology Group",
+    "symbol": "DJT",
+    "type": "stock",
+    "mints": [
+      "DJT"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "coca-cola",
+    "name": "Coca-Cola",
+    "symbol": "KO",
+    "type": "stock",
+    "mints": [
+      "KOx"
+    ],
+    "issuers": [
+      "xStocks"
+    ]
+  },
+  {
+    "slug": "robostrategy",
+    "name": "RoboStrategy",
+    "symbol": "BOT",
+    "type": "stock",
+    "mints": [
+      "BOT"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "global-x-copper-miners-etf",
+    "name": "Global X Copper Miners ETF",
+    "symbol": "COPX",
+    "type": "etf",
+    "mints": [
+      "COPX"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "wendy-s",
+    "name": "Wendy's",
+    "symbol": "WEN",
+    "type": "stock",
+    "mints": [
+      "WEN"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "johnson-johnson",
+    "name": "Johnson & Johnson",
+    "symbol": "JNJ",
+    "type": "stock",
+    "mints": [
+      "JNJ"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "roblox",
+    "name": "Roblox",
+    "symbol": "RBLX",
+    "type": "stock",
+    "mints": [
+      "RBLX"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "shopify",
+    "name": "Shopify",
+    "symbol": "SHOP",
+    "type": "stock",
+    "mints": [
+      "SHOP"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "pfizer",
+    "name": "Pfizer",
+    "symbol": "PFE",
+    "type": "stock",
+    "mints": [
+      "PFE"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "rivian-automotive",
+    "name": "Rivian Automotive",
+    "symbol": "RIVN",
+    "type": "stock",
+    "mints": [
+      "RIVN"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "gopro",
+    "name": "GoPro",
+    "symbol": "GPRO",
+    "type": "stock",
+    "mints": [
+      "GPRO"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "lululemon",
+    "name": "Lululemon Athletica",
+    "symbol": "LULU",
+    "type": "stock",
+    "mints": [
+      "LULU"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "draftkings",
+    "name": "DraftKings",
+    "symbol": "DKNG",
+    "type": "stock",
+    "mints": [
+      "DKNG"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "quantum-computing",
+    "name": "Quantum Computing",
+    "symbol": "QUBT",
+    "type": "stock",
+    "mints": [
+      "QUBT"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "lockheed",
+    "name": "Lockheed",
+    "symbol": "LMT",
+    "type": "stock",
+    "mints": [
+      "LMT"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "ups",
+    "name": "UPS",
+    "symbol": "UPS",
+    "type": "stock",
+    "mints": [
+      "UPS"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "rumble",
+    "name": "Rumble",
+    "symbol": "RUM",
+    "type": "stock",
+    "mints": [
+      "RUM"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  },
+  {
+    "slug": "mgm-resorts-international",
+    "name": "MGM Resorts International",
+    "symbol": "MGM",
+    "type": "stock",
+    "mints": [
+      "MGM"
+    ],
+    "issuers": [
+      "Backpack"
+    ]
+  }
+]

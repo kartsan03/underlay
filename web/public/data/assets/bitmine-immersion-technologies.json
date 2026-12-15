@@ -1,0 +1,1242 @@
+{
+  "rwa_id": "bitmine-immersion-technologies",
+  "slug": "bitmine-immersion-technologies",
+  "name": "BitMine Immersion Technologies",
+  "symbol": "BMNR",
+  "type": "stock",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "reference": {
+    "price": 10.953,
+    "venues": 43,
+    "age_min": 5.1,
+    "quality": "ok",
+    "iqr": 0.001909,
+    "kept": [
+      {
+        "market": "BingX (Futures)",
+        "symbol": "BMNR-USDT",
+        "index": 10.97,
+        "price": 10.96,
+        "basis": 0.0,
+        "funding": 0.005,
+        "oi": 901260.0,
+        "age_s": 291.0
+      },
+      {
+        "market": "Bybit (Futures)",
+        "symbol": "BMNRUSDT",
+        "index": 10.956,
+        "price": 10.96,
+        "basis": -0.1367,
+        "funding": 0.0,
+        "oi": 2243156.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "BitKan (Futures)",
+        "symbol": "BMNR_USDT_PERP",
+        "index": 10.99,
+        "price": 10.98,
+        "basis": 0.0,
+        "funding": 0.00016,
+        "oi": 333109.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "Hotcoin (Futures)",
+        "symbol": "BMNR_USDT",
+        "index": 10.98,
+        "price": 10.96,
+        "basis": 0.0912,
+        "funding": 0.000311,
+        "oi": 0.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "CoinW (Futures)",
+        "symbol": "BMNR/USDT",
+        "index": 11.0,
+        "price": 10.96,
+        "basis": 0.2735,
+        "funding": 0.0,
+        "oi": 4215023.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Ourbit (Futures)",
+        "symbol": "BMNR_USDT",
+        "index": 10.95,
+        "price": 10.97,
+        "basis": -0.2732,
+        "funding": 0.0,
+        "oi": 3361030.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "XT.COM (Derivatives)",
+        "symbol": "BMNR_USDT",
+        "index": 10.9524,
+        "price": 10.96,
+        "basis": -0.1601,
+        "funding": 0.0,
+        "oi": 2151571.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "OrangeX Futures",
+        "symbol": "BMNR-USDT-PERPETUAL",
+        "index": 10.95,
+        "price": 10.96,
+        "basis": -0.1823,
+        "funding": 0.01,
+        "oi": 1802680.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Hyperliquid (Futures)",
+        "symbol": "XYZ:BMNR-USD",
+        "index": 10.945,
+        "price": 10.95,
+        "basis": -0.1095,
+        "funding": 0.000906,
+        "oi": 1135569.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BYDFi (Futures)",
+        "symbol": "BMNR-PERPUSDT",
+        "index": 10.97,
+        "price": 10.97,
+        "basis": -0.0911,
+        "funding": 0.0,
+        "oi": 510826.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Bitunix Futures",
+        "symbol": "BMNR_USDT",
+        "index": 10.98,
+        "price": 10.97,
+        "basis": 0.0,
+        "funding": 0.000311,
+        "oi": 211874.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BloFin (Futures)",
+        "symbol": "BMNR-USDT",
+        "index": 10.95,
+        "price": 10.97,
+        "basis": -0.2732,
+        "funding": 0.002321,
+        "oi": 207932.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "KCEX (Futures)",
+        "symbol": "BMNR_USDT",
+        "index": 10.97,
+        "price": 10.97,
+        "basis": -0.0911,
+        "funding": 0.0,
+        "oi": 155715.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "WEEX (Futures)",
+        "symbol": "BMNR-USDT",
+        "index": 10.97,
+        "price": 10.95,
+        "basis": 0.0912,
+        "funding": 0.0,
+        "oi": 33569.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Crypto.com Exchange (Futures)",
+        "symbol": "BMNRUSD-PERP",
+        "index": 10.95,
+        "price": 10.94,
+        "basis": 0.183,
+        "funding": -0.010107,
+        "oi": 10853.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "ApeX Omni",
+        "symbol": "BMNRUSDT",
+        "index": 10.95,
+        "price": 10.97,
+        "basis": -0.2732,
+        "funding": 0.00125,
+        "oi": 519.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Deepcoin (Derivatives)",
+        "symbol": "BMNRUSDT",
+        "index": 10.953,
+        "price": 10.97,
+        "basis": -0.2459,
+        "funding": -0.01,
+        "oi": 0.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Binance (Futures)",
+        "symbol": "BMNRUSDT",
+        "index": 10.9519,
+        "price": 10.97,
+        "basis": -0.2555,
+        "funding": 0.0,
+        "oi": 11296824.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Gate (Futures)",
+        "symbol": "BMNR_USDT",
+        "index": 10.965,
+        "price": 10.96,
+        "basis": -0.0456,
+        "funding": 0.0,
+        "oi": 1166056.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Bitrue (Futures)",
+        "symbol": "BMNR-USDT",
+        "index": 10.9521,
+        "price": 10.98,
+        "basis": -0.3445,
+        "funding": 0.0,
+        "oi": 2846.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "WhiteBIT Futures",
+        "symbol": "BMNR_PERP",
+        "index": 10.96,
+        "price": 10.95,
+        "basis": 0.0,
+        "funding": -0.01,
+        "oi": 1682630.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Toobit Futures",
+        "symbol": "BMNR-SWAP-USDT",
+        "index": 10.9526,
+        "price": 10.97,
+        "basis": -0.2498,
+        "funding": 0.0,
+        "oi": 518584.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "LBank (Futures)",
+        "symbol": "BMNRUSDT",
+        "index": 10.95,
+        "price": 10.96,
+        "basis": -0.1823,
+        "funding": 0.0,
+        "oi": 79188.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "HTX Futures",
+        "symbol": "BMNR-USDT",
+        "index": 10.9527,
+        "price": 10.97,
+        "basis": -0.2304,
+        "funding": 0.0,
+        "oi": 8278.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "GRVT",
+        "symbol": "BMNR_USDT_PERP",
+        "index": 10.9524,
+        "price": 10.99,
+        "basis": -0.4326,
+        "funding": 0.0,
+        "oi": 3116.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "OKX (Futures)",
+        "symbol": "BMNR-USDT-SWAP",
+        "index": 10.95,
+        "price": 10.96,
+        "basis": -0.1823,
+        "funding": 0.0,
+        "oi": 2701899.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Tapbit (Futures)",
+        "symbol": "BMNR-PERPUSDT",
+        "index": 10.97,
+        "price": 10.97,
+        "basis": -0.0911,
+        "funding": 0.0122,
+        "oi": 2658245.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "KuCoin Futures",
+        "symbol": "BMNRUSDTM",
+        "index": 10.95,
+        "price": 10.98,
+        "basis": -0.364,
+        "funding": 0.0,
+        "oi": 1126635.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Phemex (Futures)",
+        "symbol": "BMNR-PERPUSDT",
+        "index": 10.978,
+        "price": 10.97,
+        "basis": -0.0182,
+        "funding": 0.0,
+        "oi": 714123.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Bitget Futures",
+        "symbol": "BMNRUSDT_UMCBL",
+        "index": 10.9504,
+        "price": 10.95,
+        "basis": -0.1147,
+        "funding": 0.0,
+        "oi": 606375.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "BTSE (Futures)",
+        "symbol": "BMNR-PERP-USDT",
+        "index": 10.9701,
+        "price": 10.98,
+        "basis": -0.1811,
+        "funding": 0.0,
+        "oi": 230673.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Variational Omni",
+        "symbol": "BMNR-PERP",
+        "index": 10.9811,
+        "price": 10.99,
+        "basis": -0.1264,
+        "funding": 0.0,
+        "oi": 146667.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "XOX",
+        "symbol": "BMNR-USDT",
+        "index": 10.98,
+        "price": 10.96,
+        "basis": 0.0912,
+        "funding": 0.000782,
+        "oi": 16354.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "BBX",
+        "symbol": "BMNR-USDT",
+        "index": 10.98,
+        "price": 10.96,
+        "basis": 0.0912,
+        "funding": 0.000782,
+        "oi": 16354.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "AlphaX (Futures)",
+        "symbol": "BMNR_USDT",
+        "index": 10.9534,
+        "price": 10.95,
+        "basis": -0.0606,
+        "funding": 0.0,
+        "oi": 9882.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Ondo Perps",
+        "symbol": "BMNR-USD.P",
+        "index": 10.9717,
+        "price": 10.97,
+        "basis": 0.1069,
+        "funding": 0.00063,
+        "oi": 306379.0,
+        "age_s": 308.0
+      },
+      {
+        "market": "QFEX",
+        "symbol": "BMNR-USD",
+        "index": 10.9428,
+        "price": 10.95,
+        "basis": 0.0254,
+        "funding": -8e-06,
+        "oi": 303434.0,
+        "age_s": 308.0
+      },
+      {
+        "market": "MEXC (Futures)",
+        "symbol": "BMNRSTOCK_USDT",
+        "index": 11.0,
+        "price": 10.99,
+        "basis": 0.0,
+        "funding": 0.0,
+        "oi": 485115.0,
+        "age_s": 600.0
+      },
+      {
+        "market": "Robinhood Chain Lighter (Futures)",
+        "symbol": "BMNR_USDG",
+        "index": 10.945,
+        "price": 10.98,
+        "basis": -0.3188,
+        "funding": 0.0079,
+        "oi": 23490.0,
+        "age_s": 1480.0
+      },
+      {
+        "market": "Lighter",
+        "symbol": "BMNR_USDC",
+        "index": 10.945,
+        "price": 10.96,
+        "basis": -0.2188,
+        "funding": 0.0004,
+        "oi": 125560.0,
+        "age_s": 1483.0
+      }
+    ]
+  },
+  "onchain": null,
+  "hedge": {
+    "oi_usd": 41789748.0,
+    "median_basis": -0.1264
+  },
+  "mints": [
+    {
+      "mint": "XsrBCwaH8c46xiqXBChzobgufRKxQxAWUWbndgBNzFn",
+      "symbol": "BMNRx",
+      "issuer": "xStocks",
+      "issuer_full": "xStocks",
+      "asset": "BitMine Immersion Technologies",
+      "rwa_id": "bitmine-immersion-technologies",
+      "slug": "bitmine-immersion-technologies",
+      "type": "stock",
+      "reference": 10.953,
+      "price": 11.2255,
+      "gap": 0.024883,
+      "sell_1k": -0.006821,
+      "buy_1k": 0.199883,
+      "sell_10k": 0.512622,
+      "buy_10k": 0.687529,
+      "round_trip_10k": 1.200151,
+      "cap_1pct": 1155.0,
+      "cap_status": "bracket",
+      "depth_down": 214.0,
+      "reserve": 54608.0,
+      "volume_24h": 251.0,
+      "multiplier": 1.000591,
+      "multiplier_flag": null,
+      "ref_age_min": 5.1,
+      "ref_venues": 43,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": true,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "7pt9tkctJPK7PPNQJ77GKg8ZffSF6QxoMiCFYHxrtaCj",
+          "freeze_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs",
+          "permanent_delegate": "5aMNNLQJwAEeoemTEMkv5NVjqKwvvefRYCQ5Z67HFvEq"
+        },
+        "hook_program": null,
+        "pause_authority": "JDq14BWvqCRFNu1krb12bcRpbGtJZ1FLEakMw6FdxJNs"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": 0.006821,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 1155.0,
+            "cost": 0.009078,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 1241.0,
+            "cost": 0.015639,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 1333.0,
+            "cost": 0.033561,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 1778.0,
+            "cost": 0.101768,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 3162.0,
+            "cost": 0.192181,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.512622,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 50000.0,
+            "cost": 0.900095,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 100000.0,
+            "cost": 0.94998,
+            "ok": true,
+            "status": "ok"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.199883,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.687529,
+            "ok": true,
+            "status": "ok"
+          }
+        ]
+      },
+      "history": [
+        [
+          44,
+          0.06882,
+          null
+        ],
+        [
+          45,
+          0.05824,
+          1605.0518579725683
+        ],
+        [
+          46,
+          0.07341,
+          null
+        ],
+        [
+          47,
+          0.06815,
+          null
+        ],
+        [
+          48,
+          0.05507,
+          2277.334217105178
+        ],
+        [
+          49,
+          0.54555,
+          null
+        ],
+        [
+          50,
+          0.45008,
+          null
+        ],
+        [
+          51,
+          0.44671,
+          null
+        ],
+        [
+          52,
+          0.44596,
+          null
+        ],
+        [
+          53,
+          0.52083,
+          null
+        ],
+        [
+          54,
+          0.52155,
+          null
+        ],
+        [
+          55,
+          0.52208,
+          null
+        ],
+        [
+          56,
+          0.52709,
+          null
+        ],
+        [
+          57,
+          0.52195,
+          null
+        ],
+        [
+          58,
+          0.50443,
+          null
+        ],
+        [
+          59,
+          0.51724,
+          null
+        ],
+        [
+          60,
+          0.54495,
+          null
+        ],
+        [
+          61,
+          0.54966,
+          null
+        ],
+        [
+          62,
+          0.54122,
+          null
+        ],
+        [
+          63,
+          0.54134,
+          null
+        ],
+        [
+          64,
+          0.53738,
+          null
+        ],
+        [
+          65,
+          0.53094,
+          null
+        ],
+        [
+          66,
+          0.53494,
+          null
+        ],
+        [
+          67,
+          0.53535,
+          null
+        ],
+        [
+          68,
+          0.52082,
+          null
+        ],
+        [
+          69,
+          0.50461,
+          null
+        ],
+        [
+          70,
+          0.51197,
+          null
+        ],
+        [
+          71,
+          0.51628,
+          null
+        ],
+        [
+          72,
+          0.52025,
+          null
+        ],
+        [
+          73,
+          0.51565,
+          null
+        ],
+        [
+          74,
+          0.51117,
+          null
+        ],
+        [
+          75,
+          0.51277,
+          null
+        ],
+        [
+          76,
+          0.5087,
+          null
+        ],
+        [
+          77,
+          0.51365,
+          null
+        ],
+        [
+          78,
+          0.51926,
+          null
+        ],
+        [
+          79,
+          0.51688,
+          null
+        ],
+        [
+          80,
+          0.52232,
+          null
+        ],
+        [
+          81,
+          0.51865,
+          null
+        ],
+        [
+          82,
+          0.53051,
+          null
+        ],
+        [
+          83,
+          0.51377,
+          null
+        ],
+        [
+          84,
+          0.5289,
+          null
+        ],
+        [
+          85,
+          0.53155,
+          null
+        ],
+        [
+          86,
+          0.53257,
+          null
+        ],
+        [
+          87,
+          0.52518,
+          null
+        ],
+        [
+          88,
+          0.53538,
+          null
+        ],
+        [
+          89,
+          0.53272,
+          null
+        ],
+        [
+          90,
+          0.53072,
+          null
+        ],
+        [
+          91,
+          0.53768,
+          null
+        ],
+        [
+          92,
+          0.53308,
+          null
+        ],
+        [
+          93,
+          0.53949,
+          null
+        ],
+        [
+          94,
+          0.5417,
+          null
+        ],
+        [
+          95,
+          0.54666,
+          null
+        ],
+        [
+          96,
+          0.53653,
+          null
+        ],
+        [
+          97,
+          0.53876,
+          null
+        ],
+        [
+          98,
+          0.53988,
+          null
+        ],
+        [
+          99,
+          0.54055,
+          null
+        ],
+        [
+          100,
+          0.54075,
+          null
+        ],
+        [
+          101,
+          0.54275,
+          null
+        ],
+        [
+          102,
+          0.54461,
+          null
+        ],
+        [
+          103,
+          0.54121,
+          null
+        ],
+        [
+          104,
+          0.54181,
+          null
+        ],
+        [
+          105,
+          0.52018,
+          null
+        ],
+        [
+          106,
+          0.51758,
+          null
+        ],
+        [
+          107,
+          0.53352,
+          null
+        ],
+        [
+          108,
+          0.52685,
+          null
+        ],
+        [
+          109,
+          0.50048,
+          null
+        ],
+        [
+          110,
+          0.49752,
+          null
+        ],
+        [
+          111,
+          0.49528,
+          null
+        ],
+        [
+          112,
+          0.49699,
+          null
+        ],
+        [
+          113,
+          0.496,
+          null
+        ],
+        [
+          114,
+          0.49374,
+          null
+        ],
+        [
+          115,
+          0.49386,
+          null
+        ],
+        [
+          116,
+          0.49625,
+          null
+        ],
+        [
+          117,
+          0.49615,
+          null
+        ],
+        [
+          118,
+          0.51293,
+          null
+        ],
+        [
+          119,
+          0.51166,
+          null
+        ],
+        [
+          120,
+          0.51625,
+          null
+        ],
+        [
+          121,
+          0.5001,
+          null
+        ],
+        [
+          122,
+          0.51011,
+          null
+        ],
+        [
+          123,
+          0.51096,
+          null
+        ],
+        [
+          124,
+          0.51557,
+          null
+        ],
+        [
+          125,
+          0.5079,
+          null
+        ],
+        [
+          126,
+          0.51375,
+          null
+        ]
+      ],
+      "decimals": 8,
+      "capacity": {
+        "largest_sale_within_1pct_usd": 1155.0,
+        "method": "quoted bisection",
+        "status": "bracket",
+        "lower_usd": 1155.0,
+        "upper_usd": 1241.0
+      },
+      "pools": [
+        {
+          "market": "Raydium (CLMM)",
+          "down": 152.0,
+          "up": 152.0
+        },
+        {
+          "market": "Raydium (CLMM)",
+          "down": 62.0,
+          "up": 62.0
+        }
+      ]
+    }
+  ],
+  "times": [
+    "2026-12-03T12:01:14Z",
+    "2026-12-03T12:25:01Z",
+    "2026-12-03T14:25:01Z",
+    "2026-12-03T16:25:01Z",
+    "2026-12-03T18:25:01Z",
+    "2026-12-03T20:25:01Z",
+    "2026-12-03T22:25:01Z",
+    "2026-12-04T00:25:01Z",
+    "2026-12-04T02:25:01Z",
+    "2026-12-04T04:25:01Z",
+    "2026-12-04T08:25:01Z",
+    "2026-12-04T10:25:01Z",
+    "2026-12-04T12:25:01Z",
+    "2026-12-04T14:25:01Z",
+    "2026-12-04T16:25:01Z",
+    "2026-12-04T18:25:01Z",
+    "2026-12-04T20:25:01Z",
+    "2026-12-04T22:25:01Z",
+    "2026-12-05T00:25:02Z",
+    "2026-12-05T02:25:01Z",
+    "2026-12-05T04:25:01Z",
+    "2026-12-05T08:25:01Z",
+    "2026-12-05T10:25:01Z",
+    "2026-12-05T12:25:01Z",
+    "2026-12-05T14:25:01Z",
+    "2026-12-05T16:25:01Z",
+    "2026-12-05T18:25:01Z",
+    "2026-12-05T20:25:01Z",
+    "2026-12-05T22:25:01Z",
+    "2026-12-06T00:25:01Z",
+    "2026-12-06T02:25:01Z",
+    "2026-12-06T04:25:01Z",
+    "2026-12-06T08:25:01Z",
+    "2026-12-06T10:25:01Z",
+    "2026-12-06T12:25:01Z",
+    "2026-12-06T14:25:01Z",
+    "2026-12-06T16:25:01Z",
+    "2026-12-06T18:25:01Z",
+    "2026-12-06T20:25:01Z",
+    "2026-12-06T22:25:01Z",
+    "2026-12-07T00:25:01Z",
+    "2026-12-07T02:25:01Z",
+    "2026-12-07T04:25:01Z",
+    "2026-12-07T08:25:01Z",
+    "2026-12-07T10:25:01Z",
+    "2026-12-07T12:25:02Z",
+    "2026-12-07T14:25:01Z",
+    "2026-12-07T16:25:01Z",
+    "2026-12-07T18:25:01Z",
+    "2026-12-07T20:25:01Z",
+    "2026-12-07T22:25:01Z",
+    "2026-12-08T00:25:01Z",
+    "2026-12-08T02:25:01Z",
+    "2026-12-08T04:25:01Z",
+    "2026-12-08T08:25:01Z",
+    "2026-12-08T10:25:01Z",
+    "2026-12-08T12:25:01Z",
+    "2026-12-08T14:25:01Z",
+    "2026-12-08T16:25:01Z",
+    "2026-12-08T18:25:01Z",
+    "2026-12-08T20:25:01Z",
+    "2026-12-08T22:25:01Z",
+    "2026-12-09T00:25:01Z",
+    "2026-12-09T02:25:01Z",
+    "2026-12-09T04:25:01Z",
+    "2026-12-09T08:25:02Z",
+    "2026-12-09T10:25:01Z",
+    "2026-12-09T12:25:01Z",
+    "2026-12-09T14:25:01Z",
+    "2026-12-09T16:25:01Z",
+    "2026-12-09T18:25:01Z",
+    "2026-12-09T20:25:02Z",
+    "2026-12-09T22:25:01Z",
+    "2026-12-10T00:25:01Z",
+    "2026-12-10T02:25:01Z",
+    "2026-12-10T04:25:01Z",
+    "2026-12-10T08:25:01Z",
+    "2026-12-10T10:25:01Z",
+    "2026-12-10T12:25:01Z",
+    "2026-12-10T14:25:01Z",
+    "2026-12-10T16:25:01Z",
+    "2026-12-10T18:25:01Z",
+    "2026-12-10T20:25:01Z",
+    "2026-12-10T22:25:01Z",
+    "2026-12-11T00:25:02Z",
+    "2026-12-11T02:25:01Z",
+    "2026-12-11T04:25:01Z",
+    "2026-12-11T08:25:01Z",
+    "2026-12-11T10:25:01Z",
+    "2026-12-11T12:25:01Z",
+    "2026-12-11T14:25:01Z",
+    "2026-12-11T16:25:01Z",
+    "2026-12-11T18:25:01Z",
+    "2026-12-11T20:25:01Z",
+    "2026-12-11T22:25:01Z",
+    "2026-12-12T00:25:01Z",
+    "2026-12-12T02:25:02Z",
+    "2026-12-12T04:25:01Z",
+    "2026-12-12T08:25:01Z",
+    "2026-12-12T10:25:01Z",
+    "2026-12-12T12:25:01Z",
+    "2026-12-12T14:25:01Z",
+    "2026-12-12T16:25:02Z",
+    "2026-12-12T18:25:01Z",
+    "2026-12-12T20:25:01Z",
+    "2026-12-12T22:25:01Z",
+    "2026-12-13T00:25:02Z",
+    "2026-12-13T02:25:01Z",
+    "2026-12-13T04:25:01Z",
+    "2026-12-13T08:25:01Z",
+    "2026-12-13T10:25:01Z",
+    "2026-12-13T12:25:01Z",
+    "2026-12-13T14:25:02Z",
+    "2026-12-13T16:25:01Z",
+    "2026-12-13T18:25:01Z",
+    "2026-12-13T20:25:01Z",
+    "2026-12-13T22:25:01Z",
+    "2026-12-14T00:25:01Z",
+    "2026-12-14T02:25:01Z",
+    "2026-12-14T04:25:01Z",
+    "2026-12-14T08:25:01Z",
+    "2026-12-14T10:25:01Z",
+    "2026-12-14T12:25:01Z",
+    "2026-12-14T14:25:01Z",
+    "2026-12-14T16:25:01Z",
+    "2026-12-14T18:25:01Z",
+    "2026-12-14T20:25:01Z"
+  ],
+  "sessions": [
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open"
+  ],
+  "as_of": "2026-12-15T17:25:40Z"
+}

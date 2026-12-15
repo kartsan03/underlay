@@ -1,0 +1,1457 @@
+{
+  "rwa_id": "sandisk",
+  "slug": "sandisk",
+  "name": "SanDisk",
+  "symbol": "SNDK",
+  "type": "stock",
+  "session": {
+    "state": "open",
+    "reason": "",
+    "label": "US regular session open"
+  },
+  "reference": {
+    "price": 84.102,
+    "venues": 63,
+    "age_min": 5.1,
+    "quality": "ok",
+    "iqr": 0.001039,
+    "kept": [
+      {
+        "market": "BingX (Futures)",
+        "symbol": "SNDK-USDT",
+        "index": 84.13,
+        "price": 84.07,
+        "basis": 0.0,
+        "funding": 0.0082,
+        "oi": 948402.0,
+        "age_s": 291.0
+      },
+      {
+        "market": "Deribit",
+        "symbol": "SNDK_USDC-PERPETUAL",
+        "index": 84.03,
+        "price": 83.96,
+        "basis": 0.0119,
+        "funding": 0.009184,
+        "oi": 350777.0,
+        "age_s": 298.0
+      },
+      {
+        "market": "Bybit (Futures)",
+        "symbol": "SNDKUSDT",
+        "index": 84.12,
+        "price": 84.07,
+        "basis": -0.0119,
+        "funding": 0.0,
+        "oi": 9434273.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "BitKan (Futures)",
+        "symbol": "SNDK_USDT_PERP",
+        "index": 84.17,
+        "price": 84.11,
+        "basis": 0.0,
+        "funding": 0.000474,
+        "oi": 4893513.0,
+        "age_s": 302.0
+      },
+      {
+        "market": "Crypto.com Exchange (Futures)",
+        "symbol": "SNDKUSD-PERP",
+        "index": 84.02,
+        "price": 84.0,
+        "basis": 0.0953,
+        "funding": 0.003015,
+        "oi": 69125.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "HTX Futures",
+        "symbol": "SNDK-USDT",
+        "index": 84.116,
+        "price": 84.1,
+        "basis": -0.0523,
+        "funding": 0.004281,
+        "oi": 33924.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "Hotcoin (Futures)",
+        "symbol": "SNDK_USDT",
+        "index": 84.15,
+        "price": 84.08,
+        "basis": 0.0119,
+        "funding": 0.00064,
+        "oi": 6674.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "Aevo",
+        "symbol": "SNDK-PERP",
+        "index": 84.011,
+        "price": 84.09,
+        "basis": -0.0202,
+        "funding": 0.0011,
+        "oi": 5749.0,
+        "age_s": 303.0
+      },
+      {
+        "market": "OrangeX Futures",
+        "symbol": "SNDK-USDT-PERPETUAL",
+        "index": 84.09,
+        "price": 84.07,
+        "basis": -0.0475,
+        "funding": 0.01,
+        "oi": 63628456.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "CoinW (Futures)",
+        "symbol": "SNDK/USDT",
+        "index": 84.25,
+        "price": 84.06,
+        "basis": 0.1545,
+        "funding": 0.003482,
+        "oi": 38203122.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "KCEX (Futures)",
+        "symbol": "SNDK_USDT",
+        "index": 84.14,
+        "price": 84.11,
+        "basis": -0.0356,
+        "funding": 0.0034,
+        "oi": 36613336.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Hyperliquid (Futures)",
+        "symbol": "XYZ:SNDK-USD",
+        "index": 83.994,
+        "price": 83.92,
+        "basis": 0.0107,
+        "funding": 0.000625,
+        "oi": 19218747.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "WEEX (Futures)",
+        "symbol": "SNDK-USDT",
+        "index": 84.15,
+        "price": 84.06,
+        "basis": 0.0357,
+        "funding": 0.0,
+        "oi": 12306230.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BYDFi (Futures)",
+        "symbol": "SNDK-PERPUSDT",
+        "index": 84.08,
+        "price": 84.09,
+        "basis": -0.0832,
+        "funding": 0.0034,
+        "oi": 9099419.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Ourbit (Futures)",
+        "symbol": "SNDK_USDT",
+        "index": 84.11,
+        "price": 84.08,
+        "basis": -0.0357,
+        "funding": 0.0034,
+        "oi": 3439276.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "BloFin (Futures)",
+        "symbol": "SNDK-USDT",
+        "index": 84.09,
+        "price": 84.1,
+        "basis": -0.0832,
+        "funding": 0.00542,
+        "oi": 2392642.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Bitunix Futures",
+        "symbol": "SNDK_USDT",
+        "index": 84.16,
+        "price": 84.12,
+        "basis": -0.0238,
+        "funding": 0.00203,
+        "oi": 1688177.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "XT.COM (Derivatives)",
+        "symbol": "SNDK_USDT",
+        "index": 84.1044,
+        "price": 84.1,
+        "basis": -0.0661,
+        "funding": 0.003441,
+        "oi": 1080749.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Extended",
+        "symbol": "SNDK_24_5-USD",
+        "index": 84.004,
+        "price": 84.08,
+        "basis": -0.0155,
+        "funding": 0.0002,
+        "oi": 171770.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Deepcoin (Derivatives)",
+        "symbol": "SNDKUSDT",
+        "index": 84.096,
+        "price": 84.08,
+        "basis": -0.0523,
+        "funding": 0.0019,
+        "oi": 78801.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "ApeX Omni",
+        "symbol": "SANDISKUSDT",
+        "index": 84.11,
+        "price": 84.31,
+        "basis": -0.3082,
+        "funding": 0.00125,
+        "oi": 1748.0,
+        "age_s": 304.0
+      },
+      {
+        "market": "Binance (Futures)",
+        "symbol": "SNDKUSDT",
+        "index": 84.1051,
+        "price": 84.11,
+        "basis": -0.0771,
+        "funding": 0.003419,
+        "oi": 123154029.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Gate (Futures)",
+        "symbol": "SNDK_USDT",
+        "index": 84.137,
+        "price": 84.12,
+        "basis": -0.0511,
+        "funding": 0.0,
+        "oi": 43025699.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Bitrue (Futures)",
+        "symbol": "SNDK-USDT",
+        "index": 84.102,
+        "price": 84.13,
+        "basis": -0.1045,
+        "funding": 0.00347,
+        "oi": 9174.0,
+        "age_s": 305.0
+      },
+      {
+        "market": "Toobit Futures",
+        "symbol": "SNDK-SWAP-USDT",
+        "index": 84.0958,
+        "price": 84.08,
+        "basis": -0.0525,
+        "funding": 0.003454,
+        "oi": 23708752.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Aster (Futures)",
+        "symbol": "SNDK-USD1",
+        "index": 84.3979,
+        "price": 84.11,
+        "basis": 0.247,
+        "funding": 0.0,
+        "oi": 6003603.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "LBank (Futures)",
+        "symbol": "SNDKUSDT",
+        "index": 84.1,
+        "price": 84.12,
+        "basis": -0.095,
+        "funding": 0.0035,
+        "oi": 4326522.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "EVEDEX",
+        "symbol": "SNDK-USD",
+        "index": 84.1157,
+        "price": 84.22,
+        "basis": -0.0505,
+        "funding": 0.021032,
+        "oi": 709768.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "GRVT",
+        "symbol": "SNDK_USDT_PERP",
+        "index": 84.1164,
+        "price": 84.27,
+        "basis": -0.2533,
+        "funding": 0.0034,
+        "oi": 9791.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Decibel",
+        "symbol": "SNDK-PERP",
+        "index": 84.0373,
+        "price": 84.03,
+        "basis": -0.0627,
+        "funding": 0.0022,
+        "oi": 4758.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Gate DEX",
+        "symbol": "SNDK_USDT",
+        "index": 84.137,
+        "price": 84.12,
+        "basis": -0.0511,
+        "funding": 0.0,
+        "oi": 265.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "Dipcoin (Futures)",
+        "symbol": "SNDK-PERP",
+        "index": 84.0801,
+        "price": 84.07,
+        "basis": -0.0653,
+        "funding": 0.003145,
+        "oi": 0.0,
+        "age_s": 306.0
+      },
+      {
+        "market": "OKX (Futures)",
+        "symbol": "SNDK-USDT-SWAP",
+        "index": 84.12,
+        "price": 84.1,
+        "basis": -0.0475,
+        "funding": 0.002127,
+        "oi": 47485725.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Tapbit (Futures)",
+        "symbol": "SNDK-PERPUSDT",
+        "index": 84.17,
+        "price": 84.09,
+        "basis": 0.0238,
+        "funding": 0.0035,
+        "oi": 47276815.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Bitget Futures",
+        "symbol": "SNDKUSDT_UMCBL",
+        "index": 84.0808,
+        "price": 84.1,
+        "basis": -0.0941,
+        "funding": 0.0079,
+        "oi": 13559690.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "AlphaX (Futures)",
+        "symbol": "SNDK_USDT",
+        "index": 84.1214,
+        "price": 84.09,
+        "basis": -0.034,
+        "funding": 0.0,
+        "oi": 2214893.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Lighter",
+        "symbol": "SNDK_USDC",
+        "index": 84.0,
+        "price": 84.0,
+        "basis": -0.0714,
+        "funding": 0.0012,
+        "oi": 1134994.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Phemex (Futures)",
+        "symbol": "SNDK-PERPUSDT",
+        "index": 84.131,
+        "price": 84.08,
+        "basis": -0.0107,
+        "funding": 0.0,
+        "oi": 925037.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "BTSE (Futures)",
+        "symbol": "SNDK-PERP-USDT",
+        "index": 84.1048,
+        "price": 84.11,
+        "basis": -0.0774,
+        "funding": 0.003768,
+        "oi": 858878.0,
+        "age_s": 307.0
+      },
+      {
+        "market": "Variational Omni",
+        "symbol": "SNDK-PERP",
+        "index": 84.1223,
+        "price": 84.1,
+        "basis": -0.0434,
+        "funding": 0.0,
+        "oi": 669986.0,
+        "age_s": 307.0
+      }
+    ]
+  },
+  "onchain": null,
+  "hedge": {
+    "oi_usd": 528651827.0,
+    "median_basis": -0.0475
+  },
+  "mints": [
+    {
+      "mint": "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH",
+      "symbol": "SNDK",
+      "issuer": "Backpack",
+      "issuer_full": "Backpack Securities",
+      "asset": "SanDisk",
+      "rwa_id": "sandisk",
+      "slug": "sandisk",
+      "type": "stock",
+      "reference": 84.102,
+      "price": 84.1386,
+      "gap": 0.000435,
+      "sell_1k": -0.001528,
+      "buy_1k": 0.010494,
+      "sell_10k": 0.760697,
+      "buy_10k": 0.030237,
+      "round_trip_10k": 0.790935,
+      "cap_1pct": 3924.0,
+      "cap_status": "bracket",
+      "depth_down": 3119.0,
+      "reserve": 220112.0,
+      "volume_24h": 227782.0,
+      "multiplier": 8.000001,
+      "multiplier_flag": null,
+      "ref_age_min": 5.1,
+      "ref_venues": 63,
+      "powers": {
+        "known": true,
+        "program": "spl-token-2022",
+        "freeze": true,
+        "pause": true,
+        "move": true,
+        "mint": true,
+        "hook": false,
+        "frozen_default": false,
+        "fee_bps": 0,
+        "scaled_ui": true,
+        "authorities": {
+          "mint_authority": "umtnrdLnVDfqXgm9iTnU1jFphfEgYMTJRSgryahGWky",
+          "freeze_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a",
+          "permanent_delegate": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+        },
+        "hook_program": null,
+        "pause_authority": "2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a"
+      },
+      "ladder": {
+        "sell": [
+          {
+            "usd": 1000.0,
+            "cost": 0.001528,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 3162.0,
+            "cost": 0.007132,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 3652.0,
+            "cost": 0.00802,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 3924.0,
+            "cost": 0.009241,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 4217.0,
+            "cost": 0.010384,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 5623.0,
+            "cost": 0.019617,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.760697,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 50000.0,
+            "cost": 0.937804,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 100000.0,
+            "cost": 0.967698,
+            "ok": true,
+            "status": "ok"
+          }
+        ],
+        "buy": [
+          {
+            "usd": 1000.0,
+            "cost": 0.010494,
+            "ok": true,
+            "status": "ok"
+          },
+          {
+            "usd": 10000.0,
+            "cost": 0.030237,
+            "ok": true,
+            "status": "ok"
+          }
+        ]
+      },
+      "history": [
+        [
+          0,
+          0.26125,
+          null
+        ],
+        [
+          1,
+          0.2779,
+          1016.4429429240162
+        ],
+        [
+          2,
+          -5e-05,
+          14079.652988164271
+        ],
+        [
+          3,
+          0.20631,
+          null
+        ],
+        [
+          4,
+          0.21504,
+          null
+        ],
+        [
+          5,
+          0.22392,
+          null
+        ],
+        [
+          6,
+          0.2469,
+          null
+        ],
+        [
+          7,
+          0.25538,
+          null
+        ],
+        [
+          8,
+          0.51464,
+          null
+        ],
+        [
+          9,
+          0.95265,
+          1016.6567640892622
+        ],
+        [
+          10,
+          0.01883,
+          5785.14055235833
+        ],
+        [
+          11,
+          0.95432,
+          1052.1606555733604
+        ],
+        [
+          12,
+          0.74354,
+          null
+        ],
+        [
+          13,
+          0.01896,
+          4745.957238288506
+        ],
+        [
+          14,
+          0.52169,
+          null
+        ],
+        [
+          15,
+          0.00634,
+          10549.287957382512
+        ],
+        [
+          16,
+          0.03568,
+          null
+        ],
+        [
+          17,
+          0.0253,
+          2330.984138330557
+        ],
+        [
+          18,
+          0.95779,
+          null
+        ],
+        [
+          20,
+          0.02502,
+          null
+        ],
+        [
+          21,
+          0.01799,
+          5214.667173904538
+        ],
+        [
+          22,
+          0.02837,
+          null
+        ],
+        [
+          23,
+          0.01865,
+          4607.605491166607
+        ],
+        [
+          24,
+          0.59458,
+          1168.2140018070143
+        ],
+        [
+          25,
+          0.02458,
+          1827.1669338019913
+        ],
+        [
+          26,
+          0.02213,
+          2128.136962648774
+        ],
+        [
+          27,
+          0.01736,
+          5061.024893980859
+        ],
+        [
+          28,
+          0.01844,
+          5138.602675575176
+        ],
+        [
+          29,
+          0.01905,
+          5244.583666311978
+        ],
+        [
+          30,
+          0.56049,
+          null
+        ],
+        [
+          31,
+          0.55094,
+          null
+        ],
+        [
+          32,
+          0.55084,
+          null
+        ],
+        [
+          33,
+          0.54944,
+          null
+        ],
+        [
+          34,
+          0.53961,
+          null
+        ],
+        [
+          35,
+          0.00962,
+          10080.165043516625
+        ],
+        [
+          36,
+          0.0199,
+          3915.928066204261
+        ],
+        [
+          37,
+          0.51721,
+          null
+        ],
+        [
+          39,
+          0.02345,
+          3450.4279342958525
+        ],
+        [
+          40,
+          0.58464,
+          null
+        ],
+        [
+          41,
+          0.61672,
+          null
+        ],
+        [
+          42,
+          0.02277,
+          3060.1556377852803
+        ],
+        [
+          43,
+          0.01686,
+          6497.804447768732
+        ],
+        [
+          44,
+          0.68001,
+          null
+        ],
+        [
+          45,
+          0.66422,
+          null
+        ],
+        [
+          46,
+          0.80773,
+          null
+        ],
+        [
+          47,
+          0.95765,
+          null
+        ],
+        [
+          48,
+          0.77823,
+          null
+        ],
+        [
+          49,
+          0.95848,
+          null
+        ],
+        [
+          50,
+          0.00878,
+          10080.559020186036
+        ],
+        [
+          51,
+          0.01928,
+          5206.665830134996
+        ],
+        [
+          52,
+          0.01504,
+          7394.967518704417
+        ],
+        [
+          53,
+          0.02862,
+          3275.6556038244935
+        ],
+        [
+          54,
+          0.0301,
+          2297.594236837769
+        ],
+        [
+          55,
+          0.02801,
+          3070.774953529705
+        ],
+        [
+          56,
+          0.02691,
+          3607.2751417855484
+        ],
+        [
+          57,
+          0.02132,
+          6070.756850235769
+        ],
+        [
+          58,
+          null,
+          1000.0
+        ],
+        [
+          59,
+          0.03344,
+          1780.1506669078947
+        ],
+        [
+          60,
+          0.03383,
+          1250.8769811062689
+        ],
+        [
+          61,
+          0.02885,
+          2745.087855961168
+        ],
+        [
+          62,
+          0.0297,
+          3055.7740692717402
+        ],
+        [
+          63,
+          0.03291,
+          2593.8327654134764
+        ],
+        [
+          64,
+          0.04412,
+          2453.0248288865514
+        ],
+        [
+          65,
+          null,
+          1000.0
+        ],
+        [
+          66,
+          0.75643,
+          1143.053008978186
+        ],
+        [
+          67,
+          null,
+          1000.0
+        ],
+        [
+          68,
+          0.00409,
+          10000.0
+        ],
+        [
+          69,
+          0.02983,
+          2197.4943347752824
+        ],
+        [
+          70,
+          0.024,
+          4231.459872262272
+        ],
+        [
+          71,
+          0.03686,
+          null
+        ],
+        [
+          72,
+          0.02395,
+          4314.416732585878
+        ],
+        [
+          73,
+          0.03557,
+          null
+        ],
+        [
+          74,
+          0.02252,
+          5494.332531464793
+        ],
+        [
+          75,
+          0.02915,
+          3008.321284955723
+        ],
+        [
+          76,
+          0.02981,
+          2566.6904871447728
+        ],
+        [
+          77,
+          0.02675,
+          3945.344108448779
+        ],
+        [
+          78,
+          0.02955,
+          2866.7266474821017
+        ],
+        [
+          79,
+          -0.01002,
+          10000.0
+        ],
+        [
+          80,
+          0.01758,
+          5958.317809787859
+        ],
+        [
+          81,
+          0.04807,
+          null
+        ],
+        [
+          82,
+          0.03049,
+          2580.688610443466
+        ],
+        [
+          83,
+          0.05783,
+          2040.9681937515247
+        ],
+        [
+          84,
+          0.76013,
+          1047.3481201753812
+        ],
+        [
+          85,
+          0.95936,
+          null
+        ],
+        [
+          86,
+          0.95922,
+          null
+        ],
+        [
+          87,
+          0.95906,
+          null
+        ],
+        [
+          88,
+          null,
+          null
+        ],
+        [
+          89,
+          null,
+          null
+        ],
+        [
+          90,
+          null,
+          null
+        ],
+        [
+          91,
+          null,
+          null
+        ],
+        [
+          92,
+          null,
+          null
+        ],
+        [
+          93,
+          null,
+          null
+        ],
+        [
+          94,
+          null,
+          null
+        ],
+        [
+          95,
+          null,
+          null
+        ],
+        [
+          96,
+          null,
+          null
+        ],
+        [
+          97,
+          null,
+          null
+        ],
+        [
+          98,
+          null,
+          null
+        ],
+        [
+          99,
+          null,
+          null
+        ],
+        [
+          100,
+          0.03608,
+          2893.999485428675
+        ],
+        [
+          101,
+          null,
+          null
+        ],
+        [
+          102,
+          null,
+          null
+        ],
+        [
+          103,
+          null,
+          null
+        ],
+        [
+          104,
+          null,
+          null
+        ],
+        [
+          105,
+          null,
+          null
+        ],
+        [
+          106,
+          null,
+          null
+        ],
+        [
+          107,
+          null,
+          null
+        ],
+        [
+          108,
+          null,
+          null
+        ],
+        [
+          109,
+          null,
+          null
+        ],
+        [
+          110,
+          null,
+          null
+        ],
+        [
+          111,
+          null,
+          null
+        ],
+        [
+          112,
+          null,
+          null
+        ],
+        [
+          113,
+          null,
+          null
+        ],
+        [
+          114,
+          0.95941,
+          null
+        ],
+        [
+          115,
+          null,
+          null
+        ],
+        [
+          116,
+          null,
+          null
+        ],
+        [
+          117,
+          null,
+          null
+        ],
+        [
+          118,
+          null,
+          null
+        ],
+        [
+          119,
+          0.9601,
+          null
+        ],
+        [
+          120,
+          0.04062,
+          1774.9865220671377
+        ],
+        [
+          121,
+          0.07155,
+          1562.5471729035683
+        ],
+        [
+          122,
+          0.02321,
+          4986.724674287796
+        ],
+        [
+          123,
+          -0.00735,
+          10000.0
+        ],
+        [
+          124,
+          0.03653,
+          null
+        ],
+        [
+          125,
+          0.02216,
+          5364.751793033326
+        ],
+        [
+          126,
+          0.0296,
+          3528.64451672843
+        ]
+      ],
+      "decimals": 6,
+      "capacity": {
+        "largest_sale_within_1pct_usd": 3924.0,
+        "method": "quoted bisection",
+        "status": "bracket",
+        "lower_usd": 3924.0,
+        "upper_usd": 4217.0
+      },
+      "pools": [
+        {
+          "market": "Raydium (CLMM)",
+          "down": 713.0,
+          "up": 715.0
+        },
+        {
+          "market": "ZeroFi",
+          "down": 1316.0,
+          "up": 1320.0
+        },
+        {
+          "market": "Byreal",
+          "down": 1090.0,
+          "up": 1093.0
+        }
+      ]
+    }
+  ],
+  "times": [
+    "2026-12-03T12:01:14Z",
+    "2026-12-03T12:25:01Z",
+    "2026-12-03T14:25:01Z",
+    "2026-12-03T16:25:01Z",
+    "2026-12-03T18:25:01Z",
+    "2026-12-03T20:25:01Z",
+    "2026-12-03T22:25:01Z",
+    "2026-12-04T00:25:01Z",
+    "2026-12-04T02:25:01Z",
+    "2026-12-04T04:25:01Z",
+    "2026-12-04T08:25:01Z",
+    "2026-12-04T10:25:01Z",
+    "2026-12-04T12:25:01Z",
+    "2026-12-04T14:25:01Z",
+    "2026-12-04T16:25:01Z",
+    "2026-12-04T18:25:01Z",
+    "2026-12-04T20:25:01Z",
+    "2026-12-04T22:25:01Z",
+    "2026-12-05T00:25:02Z",
+    "2026-12-05T02:25:01Z",
+    "2026-12-05T04:25:01Z",
+    "2026-12-05T08:25:01Z",
+    "2026-12-05T10:25:01Z",
+    "2026-12-05T12:25:01Z",
+    "2026-12-05T14:25:01Z",
+    "2026-12-05T16:25:01Z",
+    "2026-12-05T18:25:01Z",
+    "2026-12-05T20:25:01Z",
+    "2026-12-05T22:25:01Z",
+    "2026-12-06T00:25:01Z",
+    "2026-12-06T02:25:01Z",
+    "2026-12-06T04:25:01Z",
+    "2026-12-06T08:25:01Z",
+    "2026-12-06T10:25:01Z",
+    "2026-12-06T12:25:01Z",
+    "2026-12-06T14:25:01Z",
+    "2026-12-06T16:25:01Z",
+    "2026-12-06T18:25:01Z",
+    "2026-12-06T20:25:01Z",
+    "2026-12-06T22:25:01Z",
+    "2026-12-07T00:25:01Z",
+    "2026-12-07T02:25:01Z",
+    "2026-12-07T04:25:01Z",
+    "2026-12-07T08:25:01Z",
+    "2026-12-07T10:25:01Z",
+    "2026-12-07T12:25:02Z",
+    "2026-12-07T14:25:01Z",
+    "2026-12-07T16:25:01Z",
+    "2026-12-07T18:25:01Z",
+    "2026-12-07T20:25:01Z",
+    "2026-12-07T22:25:01Z",
+    "2026-12-08T00:25:01Z",
+    "2026-12-08T02:25:01Z",
+    "2026-12-08T04:25:01Z",
+    "2026-12-08T08:25:01Z",
+    "2026-12-08T10:25:01Z",
+    "2026-12-08T12:25:01Z",
+    "2026-12-08T14:25:01Z",
+    "2026-12-08T16:25:01Z",
+    "2026-12-08T18:25:01Z",
+    "2026-12-08T20:25:01Z",
+    "2026-12-08T22:25:01Z",
+    "2026-12-09T00:25:01Z",
+    "2026-12-09T02:25:01Z",
+    "2026-12-09T04:25:01Z",
+    "2026-12-09T08:25:02Z",
+    "2026-12-09T10:25:01Z",
+    "2026-12-09T12:25:01Z",
+    "2026-12-09T14:25:01Z",
+    "2026-12-09T16:25:01Z",
+    "2026-12-09T18:25:01Z",
+    "2026-12-09T20:25:02Z",
+    "2026-12-09T22:25:01Z",
+    "2026-12-10T00:25:01Z",
+    "2026-12-10T02:25:01Z",
+    "2026-12-10T04:25:01Z",
+    "2026-12-10T08:25:01Z",
+    "2026-12-10T10:25:01Z",
+    "2026-12-10T12:25:01Z",
+    "2026-12-10T14:25:01Z",
+    "2026-12-10T16:25:01Z",
+    "2026-12-10T18:25:01Z",
+    "2026-12-10T20:25:01Z",
+    "2026-12-10T22:25:01Z",
+    "2026-12-11T00:25:02Z",
+    "2026-12-11T02:25:01Z",
+    "2026-12-11T04:25:01Z",
+    "2026-12-11T08:25:01Z",
+    "2026-12-11T10:25:01Z",
+    "2026-12-11T12:25:01Z",
+    "2026-12-11T14:25:01Z",
+    "2026-12-11T16:25:01Z",
+    "2026-12-11T18:25:01Z",
+    "2026-12-11T20:25:01Z",
+    "2026-12-11T22:25:01Z",
+    "2026-12-12T00:25:01Z",
+    "2026-12-12T02:25:02Z",
+    "2026-12-12T04:25:01Z",
+    "2026-12-12T08:25:01Z",
+    "2026-12-12T10:25:01Z",
+    "2026-12-12T12:25:01Z",
+    "2026-12-12T14:25:01Z",
+    "2026-12-12T16:25:02Z",
+    "2026-12-12T18:25:01Z",
+    "2026-12-12T20:25:01Z",
+    "2026-12-12T22:25:01Z",
+    "2026-12-13T00:25:02Z",
+    "2026-12-13T02:25:01Z",
+    "2026-12-13T04:25:01Z",
+    "2026-12-13T08:25:01Z",
+    "2026-12-13T10:25:01Z",
+    "2026-12-13T12:25:01Z",
+    "2026-12-13T14:25:02Z",
+    "2026-12-13T16:25:01Z",
+    "2026-12-13T18:25:01Z",
+    "2026-12-13T20:25:01Z",
+    "2026-12-13T22:25:01Z",
+    "2026-12-14T00:25:01Z",
+    "2026-12-14T02:25:01Z",
+    "2026-12-14T04:25:01Z",
+    "2026-12-14T08:25:01Z",
+    "2026-12-14T10:25:01Z",
+    "2026-12-14T12:25:01Z",
+    "2026-12-14T14:25:01Z",
+    "2026-12-14T16:25:01Z",
+    "2026-12-14T18:25:01Z",
+    "2026-12-14T20:25:01Z"
+  ],
+  "sessions": [
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "closed",
+    "open",
+    "open",
+    "open"
+  ],
+  "as_of": "2026-12-15T17:25:40Z"
+}
