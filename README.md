@@ -1,172 +1,98 @@
-# RWA desk
+# Underlay
 
-What does it cost to get in or out of a tokenized stock, ETF or gold token on Solana right now, compared with the
-underlying asset's perp index? And what can the token's issuer do to your balance? RWA desk answers both for every such token with at
-least $25k of DEX liquidity, several times a day. It is built on CoinGecko's RWA data: the RWA endpoints map 782
-real-world assets to 1,099 Solana mints, and CoinGecko's derivatives data lists perpetual contracts for 496 of those
-assets, whose median index becomes the reference price. Executable Jupiter quotes are measured against that price,
-each token's mint account is read on Solana, Kamino's onchain stock price (Pyth's for gold) is a second price for 11 assets, and
-you can look up your own holdings and preview or sign a swap from your wallet. The first screen asks what you are
-selling and how much, and answers with the cheapest issuer's cost at that size.
+Which token of the same stock can you actually sell, how much, and what can its issuer do to your balance: measured for every tokenized stock on Solana, with a one-click switch to the cheaper mint.
 
-Live site: *(link added when published)* · Demo video: *(link added when published)*
+[Live app](https://underlay.cryptobebra.xyz) · Demo video (1:12): link added at launch · [Real swaps](https://underlay.cryptobebra.xyz/app/swaps) · [Method](https://underlay.cryptobebra.xyz/app/method)
 
-![Index page: what are you selling and how much, the cheapest issuer's cost, the market state, then every token](docs/screenshots/index-1440.png)
+![Underlay home page](docs/screenshots/home-1440.png)
 
-## What I found (2026-12-04 11:20 UTC, US market closed)
+## What it found (15 December, from 12 days of data)
 
-- **Selling $10k costs more than 1% against CoinGecko's perp-index price for 49 of 82 tokenized stocks, ETFs and
-  gold tokens.** That counts 2 with no $10k route at all. Over the previous 24 hours the count ranged from 40 to 49
-  (6 runs). The median token costs 1.44% to sell $10k and 1.27% to buy $10k; a $10k round trip costs 2.48%. By
-  issuer: 36 of 51 Backpack Securities tokens and 9 of 26 xStocks tokens cost more than 1% to sell $10k (median
-  4.03% and 0.39%). CoinGecko's pool depth shows at least
-  $10k within 2% below the price for 26 of 80 tokens, and Jupiter sells $10k within 2% for all 26. CoinGecko's depth
-  is the conservative figure: Jupiter routes 20 of the other 54 within 2% as well, by using more pools.
-- **A last trade is not a price you can get.** 8 tokens had a last trade more than 1% away from the reference. At
-  $1k executable prices, none of them was still more than 1% away in the same direction. A last trade can be a buy or
-  a sell; the price you get depends on which side you are on and how much you trade.
-- **Token units hide corporate actions.** Most of these tokens use the Token-2022 scaled-amount extension: dividends
-  and splits raise a multiplier, so one raw token unit can be worth more than one share. Price feeds quote the raw
-  unit. xStocks' TQQQx (ProShares UltraPro QQQ) reads about 102% above its reference until its price is divided by
-  the token's multiplier of about 2. After dividing, the gap is under 2%. The site reads the multiplier, including scheduled changes, from the
-  mint account at every run.
-- **The issuer keeps strong powers over every token in scope.** Every Backpack Securities and xStocks token in
-  scope lets its issuer freeze accounts, pause transfers and move balances. These powers are read from each token's
-  mint account on Solana. The site shows these next to the costs, so a buyer can compare issuers of the same stock on both.
-- **Early data: closing time did not raise the cost.** This rests on little data so far: 12 quoted snapshots on 3-4
-  December, only 3 of them with the US market open. In those, the median token's $10k sale cost 1.04% open and 1.10%
-  closed, and 30 of 67 tokens cost more while closed. A full weekend is being recorded to test it properly. The reference kept moving overnight (median 2.45%), and no venue's index moved toward the Solana token
-  prices when the market closed, so the gap is not measured against the tokens themselves.
-- **On a weekend the tokens follow the perp index, not Friday's close.** For the 10 xStocks tokens Kamino lends
-  against, Kamino's onchain price is Chainlink's price for the underlying stock, read from Solana. On Saturday 5
-  December it matched Friday's closing prices within 0.1% (NVIDIA $138.74 per share against a $138.81 close, SPY
-  $728.22 against $728.08, Circle $44.66 against $44.70) and barely moved all day. The perp index kept trading: at
-  23:21 UTC Kamino's price was 0.3% above it for SPY and 0.6% for Tesla, but 3.6% for NVIDIA, 6.2% for Circle and
-  13% for Strategy (MSTR). The tokens traded next to the index (NVIDIA's $10k sale cost 0.25% against it), so selling on
-  the weekend got about 3.8% less than Friday's close for NVIDIA. Gold's onchain Pyth price matched the gold perp
-  index within 0.01%. The per-share rule (divide by the token's multiplier) matched Friday's close for SPY, whose
-  multiplier is 1.0075; an open-market check follows on Monday 7 December.
+- **The issuer decides the exit cost more than the stock does.** Over 127 runs from 3 to 14 December, selling $10k of a Backpack Securities token cost a median 3.47% against the stock's perp index; selling $10k of an xStocks token cost 0.58%. 70% of Backpack observations and 32% of xStocks observations were above 1%. Source: [`issuers.json`](web/public/data/issuers.json).
+- **Same share, 5.8× apart.** S&P 500 ETF at $100k: SPYx (xStocks) costs a median 0.71% to sell, SPY (Backpack) 4.08%. The largest SPY sale that stays within 1% was about $40k; SPYx covered the whole $100k. Source: [`pairs.json`](web/public/data/pairs.json).
+- **Most stock tokens cost more than 1% to sell $10k.** Latest run (15 December 17:25 UTC): 49 of 83 tokens, 6 of them with no $10k route at all. Source: [`meta.json`](web/public/data/meta.json).
+- **Weekends: CoinGecko's perp index was a slightly better guess for Monday's open than the token's own price.** The test was written down on 4 December before any weekend data existed ([plan](docs/weekend/prereg-2026-12-05.md), commit `813eefb`) and run on the next two weekends. Across 135 token-weekends the token's price missed Monday's opening price by a median 1.14% and the perp index by 1.04%; the token was closer in 55 of 135. The answer uses the same index, which favours it; the plan's offset-adjusted check is in the results. Source: [`weekend-summary.json`](web/public/data/weekend-summary.json).
 
+## Try it in 60 seconds
 
-## Who it is for
+1. On the [home page](https://underlay.cryptobebra.xyz), pick a size from $1k to $100k and compare what each token of the same stock costs to sell.
+2. Open [SPY's page](https://underlay.cryptobebra.xyz/app/asset/spdr-s-p-500-etf-trust). The exit ladder shows the size at which each token's cost breaks away. "Tokens & Issuer Powers" shows who can freeze your account, pause transfers or move your tokens, read from each mint account on Solana.
+3. Open [Real Swaps](https://underlay.cryptobebra.xyz/app/swaps) and pick a receipt. It replays the quote, the simulation and the signature, prices the fill against the stock, and checks the price again 1, 5 and 30 minutes later.
+4. Connect a wallet and switch to the cheaper token, or sell. The page never holds keys or funds; your wallet signs.
 
-Someone on Solana who holds, or is about to buy, a tokenized stock or gold token. The decisions this helps with:
-buy or sell now or wait, which issuer's token to hold, how much to trade at once, and whether a hedge is cheap.
+## Real swaps on Solana mainnet
 
-- **Index page:** first the question "What are you selling, and how much?": pick a stock, sell or buy, and $1k to
-  $100k (sizes between quoted rungs are interpolated and labelled). The big number is the cheapest issuer's cost at
-  that size; under it, whether the stock's market is open and, when it is closed, how far the token is from Kamino's
-  onchain stock price, held at the last close. Each cost names its side, size and reference with the quote time and
-  the index time; sizes between quoted rungs are marked as estimates, not quotes. One row per issuer follows. On a
-  phone the token table keeps token, sell and buy $10k and the sale within 1%. Then the headline and every token grouped by stock with its issuers side by side (largest DEX
-  reserve first; filter and sort in the browser). Each token row shows sell $1k and $10k, buy $10k, the round trip,
-  the largest sale that stays within 1%, CoinGecko depth, last trade vs reference, the issuer's powers and the
-  multiplier; each stock's row shows the reference and its venue count. Below: the $10k sale cost by issuer for
-  stocks with two or more issuers, and the tokens whose raw price is far off until divided by their multiplier. One
-  "Method & sources" panel names the endpoint behind every column.
-- **Asset pages:** every issuer's token for one stock side by side, the perp venues behind the reference, funding,
-  basis and open interest for a hedge, the multiplier in force and any scheduled change, and Kamino's onchain stock price (Pyth's gold price
-  for gold) with its time and, in words, how far it is above or below the perp index; a perp index measured while the market is closed is labelled as such. A "Now" view adds the perp
-  index right now and live $1k and $10k sell quotes for each issuer's token.
-- **Your holdings:** paste an address or connect a wallet. Each tokenized holding shows its value at the reference,
-  what selling it would cost at the nearest measured size, whether an account is frozen, the issuer's powers, and a
-  cheaper issuer of the same stock when there is one.
-- **Swap:** preview a Jupiter quote for selling to USDC or switching to the cheaper issuer, with the cost against the
-  reference; a second click asks your wallet to sign. Default size $50. Before signing, the page shows the cost against
-  the reference, whether the market is closed and the quote's age; it will not sign a quote older than 30 seconds, a
-  failed simulation, or from a wallet with under 0.01 SOL for fees. Each recorded swap gets a replay page (balances
-  before and after, quoted vs actual, price moves 1, 5 and 30 minutes later) that opens without a wallet.
-- **Run audit:** one row per headline token for each run (reference, venues, index time, quote window, multiplier,
-  last trade, costs, onchain price and gap, session, and whether it counts in the headline), as a page, JSON and CSV.
-  Derived values only.
+Three $5 swaps made through the site's own swap card on 15 December, graded by `rwadesk.fills` from the confirmed transactions.
 
-| Asset page (two issuers of one stock) | Phone, 375 px |
-|---|---|
-| ![Asset page](docs/screenshots/asset-nvidia-1440.png) | ![Index on a phone](docs/screenshots/index-375.png) |
+| What | Signed by | Quoted → received | Cost vs stock price | Transaction |
+|---|---|---|---|---|
+| Buy SPY (Backpack) with 5.00 USDC | Scripted test wallet, through the site | 0.007207 → 0.007207 SPY | 0.09% | [Solscan](https://solscan.io/tx/4UahJPUtP3VLKBuTrRfpcsiwRcwBPvLLiz3cBmyP8Kk3EQDn5t9TeRvbY8Vrq7JpAwtMJtuWMSxAfcx42chfuQqp) |
+| Switch SPY → SPYx (xStocks) | Scripted test wallet, through the site | 0.0072164 → 0.0072164 SPYx | −0.13% | [Solscan](https://solscan.io/tx/41M9ZsbpuqtzGYK1h1DP8LDut5ZExzG2ag4qVizxUR47A7SbScpPcC66jfxdmR1vLMCThdyEjCfBNjStjyLJLrn7) |
+| Sell SPYx for USDC | Scripted test wallet, through the site | 4.999331 → 4.999656 USDC | 0.08% | [Solscan](https://solscan.io/tx/3bBbgdDEY6VamMM7NR9H7NuR5CQSQbpGsfwNn1HLcpPbMPfgnfupYBae2YKw5FLnCnmdNHpo4CkK9CGa5P93ZrxE) |
+
+The cost is measured against CoinGecko's perp index for the S&P 500 ETF (53 venues), per share, with each token's Token-2022 multiplier applied. A negative cost means the fill beat the index. Each receipt lives at `/app/swaps/<signature>` and opens without a wallet.
+
+![Receipt of the switch swap](docs/screenshots/receipt-switch-1440.png)
 
 ## How CoinGecko API is used
 
 | Endpoint | What it gives the product |
 |---|---|
-| `/rwas/markets`, `/rwas/{id}?tokens=true` | Which tokens exist: every RWA and its Solana mint per issuer (782 RWAs, 1,099 mints) |
-| `/onchain/networks/solana/tokens/multi` | Last-trade price, DEX reserve and 24 h volume per mint: scope and last trade vs reference |
-| `/derivatives?rwa_ids=` | Perp index per venue: the reference (median of fresh venues); funding, basis and open interest for the hedge view |
-| `/coins/{id}/tickers?depth=true` | Cost to move each pool 2% down: depth per token |
-| `/derivatives?rwa_ids=<id>`, live | The asset page's "Now" view, through the site's one server route `/api/live?rwa=<id>`: the reference right now, built by the same code as each run. The key stays on the server; answers are cached for 60 s, and each server instance makes at most 30 CoinGecko calls a minute |
+| `/rwas/markets`, `/rwas/{id}?tokens=true` | Which tokens exist: every real-world asset and its Solana mint per issuer |
+| `/onchain/networks/solana/tokens/multi` | Last-trade price, DEX reserve and 24 h volume per mint: scope, and last trade vs the reference |
+| `/derivatives?rwa_ids=` | Perp index per venue: the reference price (median of fresh venues), plus funding, basis and open interest |
+| `/coins/{id}/tickers?depth=true` | Cost to move each pool 2% down: the depth check against Jupiter |
+| `/derivatives?rwa_ids=<id>`, live | The asset page's live reference, through the site's one server route `/api/live?rwa=<id>`. The key stays on the server; answers are cached for 60 s |
 
-No RWA endpoint carries the exchange price of the underlying, so the reference is the median index of fresh
-perpetual contracts: one contract per venue, traded in the last two hours, outliers beyond 5% dropped. Perps on the
-tokenized version itself are excluded. Quality is "ok" when at least two venues agree within 1% across their middle
-half. A token whose quotes are more than 30 minutes from the index time, or whose index is more than an hour old,
-stays out of the headline. Units are checked before any comparison: per-gram gold against a per-ounce index, pre-IPO tokens and possible
-splits are flagged instead of shown. SpaceX is in scope because it trades as a listed US stock (SPCX), not as a
-pre-IPO share. Each page names the endpoint behind each column.
+No RWA endpoint carries the exchange price of the underlying, so the reference is the median index of fresh perpetual contracts: one contract per venue, traded in the last two hours, outliers beyond 5% dropped, and perps on the tokenized version itself excluded. A token whose quotes are more than 30 minutes from the index time, or whose index is more than an hour old, stays out of the headline.
 
 ## How Solana is used
 
-- **Mint accounts (RPC `getMultipleAccounts`).** Token-2022 extensions decoded at every run: the scaled-amount
-  multiplier and any scheduled new one, permanent delegate, pausable, freeze and mint authorities, transfer hook,
-  default account state, transfer fee.
-- **Kamino's onchain stock price (RPC `getMultipleAccounts`, two reads per run).** Kamino lending reserves name each
-  xStocks mint's Scope price chain. For all 10 tokens the chain takes Chainlink's stock price (report schema v10)
-  times the token's multiplier and clamps to it; Pyth Lazer's price for the token is a second source that cannot
-  move it outside the clamp. The Scope account and Pyth's XAU/USD account are decoded at every run (program owner,
-  mint and feed id checked; prices over 26 hours old count as stale). No CoinGecko call is involved.
-- **Jupiter quotes.** A sell and buy ladder per token ($1k to $1M by liquidity), plus up to five extra quotes to find
-  the largest sale within 1% of the reference. Costs are measured per share, using the multiplier in force.
-- **In your browser.** Holdings come from Jupiter's keyless holdings endpoint; a wallet connects through
-  Wallet Standard; the swap is built by Jupiter, simulated, and signed and sent by your wallet
-  (`solana:signAndSendTransaction`). The page never holds funds or keys, never calls Solana RPC, and stores nothing. The "Now" view's sell quotes also come from Jupiter in your browser.
+- **Mint accounts.** Token-2022 extensions are decoded at every run: the scaled-amount multiplier and any scheduled change, permanent delegate, pausable, freeze and mint authorities, transfer hook, default account state and transfer fee. These are the "issuer powers" on each asset page.
+- **Kamino's onchain stock price.** For the xStocks tokens Kamino lends against, the Scope price account (Chainlink's stock price times the token's multiplier) is read at every run, along with Pyth's gold price, as a second price next to the perp index.
+- **Jupiter quotes.** A sell and buy ladder per token from $1k up, plus extra quotes to find the largest sale within 1% of the reference. Costs are per share, using the multiplier in force.
+- **Swaps in your browser.** The wallet connects through Wallet Standard. Jupiter builds the transaction, the page refuses it if Jupiter's simulation fails or the quote is older than 30 seconds, and your wallet signs and sends it (`solana:signAndSendTransaction`).
 
 ## Checks
 
-- 294 offline tests.
-- On every run, `rwadesk.recheck` recomputes the reference, unit conversion, every cost, the onchain stock price gaps, the freshness limits, the scope and the headline
-  from the raw snapshot with separately written code; a mismatch stops the run before anything is rendered. This
-  checks that the published numbers follow from the data as described (latest run, 5 December 23:21 UTC: 153,548 values, all matched); it does not
-  check the market data itself. The external checks are the cross-checks above: CoinGecko depth against Jupiter, and
-  the closed-market test of the reference.
-- The closed-market measurement above is in the method page with its numbers; the scripts that produced it read the
-  same private snapshots.
+- 297 offline tests: `python3 -m unittest discover -s tests`. The web app type-checks and builds in CI.
+- Every run, `rwadesk.recheck` recomputes the reference, unit conversions, every cost, the onchain price gaps, the freshness limits, the scope and the headline from the raw snapshot with separately written code. A mismatch stops the run. Latest: 160,871 values, 0 mismatches. This checks that the published numbers follow from the data; it does not check the market data itself.
+- The weekend test was committed before its data existed: `docs/weekend/prereg-2026-12-05.md` in `813eefb` (4 December 14:59 UTC).
 
-## Try it without a key
+## Run it yourself
+
+The site builds from the committed data, no key needed:
 
 ```sh
-python3 -m rwadesk.render --derived docs/sample/derived.json --out site/
+cd web && npm ci && npm run build && npx vite preview
 ```
 
-Python 3.11, standard library only. Open `site/index.html`. The sample is a derived snapshot (no raw API responses);
-holdings and swap previews still need the browser to reach Jupiter, and the "Now" view stays hidden without the
-hosted route.
-
-## Run it live
-
-Needs a CoinGecko API key with the onchain and RWA endpoints. Export `COINGECKO_API_KEY` (and optionally
-`SOLANA_RPC_URL`; both are listed in `.env.example`), then:
+To collect fresh data you need a CoinGecko API key with the onchain and RWA endpoints. Set `COINGECKO_API_KEY` (and optionally `SOLANA_RPC_URL`, see `.env.example`), then:
 
 ```sh
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests
 python3 -m rwadesk.run --out data/
 ```
 
-One run takes about 21 minutes (about 210 CoinGecko calls and 1,080 Jupiter quotes, paced, plus two Solana reads for the onchain check) and writes a private
-snapshot, the derived file, the recheck and `data/site/`. Raw snapshots stay in `data/` (ignored by git).
+Python 3.11, standard library only. One run takes about 20 minutes and writes a private raw snapshot, the derived file and the recheck to `data/` (ignored by git). The site's data in `web/public/data` comes from `python3 -m rwadesk.export` (see `-h`): it combines a run's derived file, the study in `docs/study`, a 12-day panel that `python3 -m rwadesk.study panel` builds from the raw snapshots, and the swap fills in `docs/fills`. Only derived values are exported.
 
-## Real and simplified
+## Built during the hackathon
 
-Real: live CoinGecko data, live Jupiter routes and on-chain mint reads. The swap path is real too: Jupiter builds a
-mainnet transaction, the page refuses it if Jupiter's simulation reports an error, and your wallet signs and sends it.
-I checked that path with an unsigned mainnet simulation and with test wallets in code; I have not sent a signed swap
-through the page myself. Simplified:
+- 3 December: first commit (`fd64621`), the perp-index reference, exit costs, issuer powers and the recheck.
+- 4 December: the weekend test written down (`813eefb`) before the first weekend.
+- 3 to 14 December: 127 runs recorded for the 12-day study in `docs/study`.
+- 15 December: the Underlay web app, the study export, three mainnet swaps through the site and their graded receipts with 30-minute price checks.
 
-- The reference is a perp index, not the exchange quote. CoinGecko's derivatives rows are about 10 minutes old when
-  fetched; the run fetches them right after the quote ladder so the reference falls inside the quote window.
-- Quotes are routes at one moment, not executed trades. USDC counts as $1. Fees outside a quote are not counted.
-- The holdings view uses the latest snapshot's costs, not fresh quotes; the swap preview is fresh.
-- The US session calendar covers November 2026 to January 2027.
-- Kamino's onchain stock price covers the 10 xStocks stocks and ETFs Kamino lends against, plus Pyth's gold price.
-  While the market is shut it is the last close, so on weekends it shows how far the market has moved since, not a
-  live stock price. The per-share rule matched Friday's closes; the open-market check is on Monday 7 December.
+## Limitations
 
-Data provided by [CoinGecko](https://www.coingecko.com/en/api); on-chain data provided by
-[GeckoTerminal](https://www.geckoterminal.com).
+- The reference is a perp index, not the exchange quote. CoinGecko's derivatives rows were a median 5.1 minutes old when fetched.
+- Sizes between quoted rungs are interpolated and labelled as estimates. Quotes are routes at one moment, not trades; USDC counts as $1.
+- The three swaps are $5 each, signed by a scripted test wallet through the site, not by hand.
+- The US market calendar covers November 2026 to January 2027.
+- Not investment advice. Tokenized stocks carry issuer terms and may be restricted where you live.
+
+| Asset page | Phone, 390 px |
+|---|---|
+| ![SPY asset page](docs/screenshots/asset-spy-1440.png) | ![Home on a phone](docs/screenshots/home-390.png) |
+
+Data provided by [CoinGecko](https://www.coingecko.com/en/api); onchain data provided by [GeckoTerminal](https://www.geckoterminal.com).
