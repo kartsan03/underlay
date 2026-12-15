@@ -21,6 +21,8 @@ export default function Weekends() {
   const { data: w, error } = useData<Weekend>('weekend.json')
   const { data: chart } = useData<Chart>('weekend-chart.json')
   const { data: assetIdx } = useData<{ slug: string }[]>('assets.json')
+  // same rule as rwadesk.export.slug: lower case, every run of other characters becomes one dash
+  const slug = (id: string) => id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
   const hasPage = useMemo(() => new Set((assetIdx || []).map((x) => x.slug)), [assetIdx])
   const [asset, setAsset] = useState('spdr-s-p-500-etf-trust')
   const [wi, setWi] = useState<'0' | '1'>('1')
@@ -103,7 +105,7 @@ export default function Weekends() {
               <div className="overflow-x-auto"><table className="tbl w-full min-w-[520px]">
                 <thead><tr><th>#</th><th>Token</th><th>Issuer</th><th className="num">Token miss</th><th className="num">Index miss</th></tr></thead>
                 <tbody>{k.rows.slice(0, all ? 999 : 8).map((r, j) => (
-                  <tr key={r.mint}><td>{j + 1}</td><td>{hasPage.has(r.rwa_id) ? <Link className="text-brand hover:underline" to={`/app/asset/${r.rwa_id}`}>{r.asset}</Link> : r.asset}</td><td className="text-app-muted">{r.issuer.replace(' Securities', '').replace(' Finance', '')}</td>
+                  <tr key={r.mint}><td>{j + 1}</td><td>{hasPage.has(slug(r.rwa_id)) ? <Link className="text-brand hover:underline" to={`/app/asset/${slug(r.rwa_id)}`}>{r.asset}</Link> : r.asset}</td><td className="text-app-muted">{r.issuer.replace(' Securities', '').replace(' Finance', '')}</td>
                     <td className={`num tabular ${r.e_tok > 0.01 ? 'text-down' : ''}`}>{pct(r.e_tok)}</td><td className="num tabular">{pct(r.e_idx)}</td></tr>
                 ))}</tbody>
               </table></div>

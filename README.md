@@ -96,3 +96,7 @@ Python 3.11, standard library only. One run takes about 20 minutes and writes a 
 | ![SPY asset page](docs/screenshots/asset-spy-1440.png) | ![Home on a phone](docs/screenshots/home-390.png) |
 
 Data provided by [CoinGecko](https://www.coingecko.com/en/api); onchain data provided by [GeckoTerminal](https://www.geckoterminal.com).
+
+## License
+
+Code: [MIT](LICENSE). Market data belongs to its providers (CoinGecko, GeckoTerminal, Jupiter) and stays under their terms; issuer names and logos belong to their owners.

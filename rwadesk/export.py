@@ -1,7 +1,10 @@
 """Export derived numbers for the web app (web/public/data). Derived values only, never raw API payloads.
 
-python3 -m rwadesk.export --derived out/derived/latest.json --study docs/study --panel <panel.json> \
-    --fills docs/fills/fills.json --recheck out/recheck.json --out web/public/data
+python3 -m rwadesk.export --derived data/derived/latest.json --study docs/study --panel <panel.json> \
+    --fills docs/fills/fills.json --recheck data/recheck.json --out web/public/data
+
+rwadesk.run writes data/recheck.json next to the derived file (or: python3 -m rwadesk.recheck ... --out data/recheck.json).
+Export refuses to run without a passing recheck.
 """
 import argparse
 import json
@@ -74,8 +77,12 @@ def token_row(t, history):
     }
 
 
-def published_fills(rows):
-    """Only graded swaps are published; failed, missing or unclassified transactions stay out."""
+def published_fills(doc):
+    """Only graded swaps are published; failed, missing or unclassified transactions stay out.
+    Accepts the bare list fills_to_json writes or the {"fills": [...]} file run.load_fills reads."""
+    rows = doc.get("fills") if isinstance(doc, dict) else doc
+    if not isinstance(rows, list):
+        raise SystemExit("fills file must be a list of fills or {\"fills\": [...]}; refusing to export")
     return [f for f in rows if isinstance(f, dict) and f.get("status") == "graded"]
 
 
@@ -85,15 +92,17 @@ def main(argv=None):
     ap.add_argument("--study", required=True)
     ap.add_argument("--panel", required=True, help="private 12-day panel from rwadesk.study panel")
     ap.add_argument("--fills", default=None)
-    ap.add_argument("--recheck", default=None, help="recheck summary json (checks, mismatches)")
+    ap.add_argument("--recheck", required=True, help="recheck summary json (checks, mismatches) from rwadesk.run or rwadesk.recheck --out")
     ap.add_argument("--commit", default=None)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
-    if a.recheck and not os.path.exists(a.recheck):
+    if not os.path.exists(a.recheck):
         raise SystemExit(f"recheck file {a.recheck} not found; refusing to export")
-    recheck = read_json(a.recheck) if a.recheck else None
-    if recheck is not None and (recheck.get("mismatches") or not recheck.get("checks")):
+    if a.fills and not os.path.exists(a.fills):
+        raise SystemExit(f"fills file {a.fills} not found; refusing to export")
+    recheck = read_json(a.recheck)
+    if not isinstance(recheck, dict) or recheck.get("mismatches") or not recheck.get("checks"):
         raise SystemExit("recheck reported mismatches or no checks; refusing to export")
     d = read_json(a.derived)
     panel = read_json(a.panel)
@@ -196,7 +205,7 @@ def main(argv=None):
     write_json(os.path.join(a.out, "weekend-summary.json"),
                {"pooled": wk["pooled"], "weekends": [{"friday": w["friday"], "monday": w["monday"], "headline": w["headline"]}
                                                      for w in wk["weekends"]]})
-    fills = read_json(a.fills) if a.fills and os.path.exists(a.fills) else []
+    fills = read_json(a.fills) if a.fills else []
     write_json(os.path.join(a.out, "swaps.json"), published_fills(fills))
     print(f"exported {len(tokens)} tokens, {len(asset_index)} assets, {len(times)} runs -> {a.out}")
 

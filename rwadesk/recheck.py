@@ -8,7 +8,7 @@ import re
 from statistics import median
 
 from .calendar import session_at
-from .common import read_json
+from .common import read_json, write_json
 
 
 def numeric(value, default=None):
@@ -353,15 +353,23 @@ def recheck(snapshot, universe, derived):
     return mismatches, checks
 
 
+def summary(mismatches, checks):
+    """The file rwadesk.export reads before it publishes anything."""
+    return {"checks": checks, "mismatches": len(mismatches), "status": "FAIL" if mismatches else "PASS"}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("snapshot", "universe", "derived"):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--out", default=None, help="write the summary json (checks, mismatches, status) here")
     args = parser.parse_args(argv)
     mismatches, checks = recheck(read_json(args.snapshot), read_json(args.universe), read_json(args.derived))
     for message in mismatches:
         print(f"Mismatch: {message}")
     print(f"{'FAIL' if mismatches else 'PASS'} recheck: {checks} checks, {len(mismatches)} mismatches")
+    if args.out:
+        write_json(args.out, summary(mismatches, checks))
     return 1 if mismatches else 0
 
 

@@ -68,6 +68,12 @@ export async function build(p: Preview, owner: string, f: Fetcher = fetch): Prom
   return swap
 }
 
+/** The quote (and so the transaction built from it) swaps exactly the pair the form shows now. */
+export function quoteMatches(p: Preview | null, inMint?: string, outMint?: string): boolean {
+  return !!p && !!inMint && !!outMint && p.input.mint === inMint && p.output.mint === outMint &&
+    p.quote.inputMint === inMint && p.quote.outputMint === outMint
+}
+
 export type Check = { label: string; ok: boolean; detail: string }
 export function checks(p: Preview | null, built: Built | null, solBalance: number | null, now = Date.now(), market?: string): Check[] {
   const age = p ? now - p.createdAt : Infinity

@@ -31,5 +31,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - name: Swap-path unit tests
+        run: npm test
       - name: Type-check and build
         run: npm run build

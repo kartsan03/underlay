@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { AssetMint } from '../lib/data'
 import { capLabel, pct, usd } from '../lib/format'
-import { build, Built, checks, Leg, preview, Preview, SOL_MINT, toRaw, USDC_MINT, usdPrices } from '../lib/jupiter'
+import { build, Built, checks, Leg, preview, Preview, quoteMatches, SOL_MINT, toRaw, USDC_MINT, usdPrices } from '../lib/jupiter'
 import { useWallet } from '../lib/wallet'
 import { IssuerChip, Segmented } from './ui'
 
@@ -24,15 +24,20 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
   const [busy, setBusy] = useState('')
   const [err, setErr] = useState('')
   const [sig, setSig] = useState('')
+  const [signing, setSigning] = useState(false)
   const [, tick] = useState(0)
   useEffect(() => { const t = setInterval(() => tick((x) => x + 1), 1000); return () => clearInterval(t) }, [])
-  // every input change starts a new generation; a review still running for older inputs is dropped
-  const gen = useRef(0)
-  useEffect(() => { gen.current += 1; setP(null); setBuilt(null); setErr(''); setBusy('') }, [mode, pay, amt, target, from, share, w.account?.address])
-
   const held = ranked.filter((m) => w.holdings?.tokens[m.mint])
   const fromMint = mints.find((m) => m.mint === (from || held[0]?.mint))
   const switchTo = fromMint ? ranked.find((m) => m.mint !== fromMint.mint) : undefined
+  // every input change starts a new generation; a review still running for older inputs is dropped.
+  // The resolved source and target count as inputs too: a holdings refresh can change them while `from` stays ''.
+  const gen = useRef(0)
+  useEffect(() => { gen.current += 1; setP(null); setBuilt(null); setErr(''); setBusy('') },
+    [mode, pay, amt, target, from, share, w.account?.address, fromMint?.mint, switchTo?.mint])
+  // the mints the form shows right now; a quote for any other pair is never signed
+  const wantIn = mode === 'buy' ? (pay === 'SOL' ? SOL_MINT : USDC_MINT) : fromMint?.mint
+  const wantOut = mode === 'buy' ? target : mode === 'switch' ? switchTo?.mint : USDC_MINT
   if (!cheapest) return null
 
   async function review() {
@@ -79,24 +84,32 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
   async function sign() {
     if (!p || !built) return
     setErr('')
+    if (!quoteMatches(p, wantIn, wantOut)) {
+      setP(null); setBuilt(null); setErr('The form changed after this quote. Review again.'); return
+    }
     const cs = checks(p, built, w.holdings?.sol ?? null, Date.now(), market)
     const bad = cs.slice(0, 3).find((c) => !c.ok)
     if (bad) { setErr(`${bad.label}: ${bad.detail}. Review again.`); return }
+    const my = gen.current
+    const live = () => gen.current === my
     try {
+      setSigning(true)
       setBusy('Waiting for your wallet…')
       const tx = Uint8Array.from(atob(built.swapTransaction), (c) => c.charCodeAt(0))
       setBuilt(null)
       const s = await w.signAndSend(tx)
-      setSig(s); setP(null)
+      setSig(s)  // a sent transaction is always shown, whatever changed meanwhile
+      if (live()) setP(null)
       setTimeout(() => w.refresh().catch(() => null), 6000)
-    } catch (e: any) { setErr(e?.message || String(e)) } finally { setBusy('') }
+    } catch (e: any) { if (live()) setErr(e?.message || String(e)) } finally { setSigning(false); if (live()) setBusy('') }
   }
 
   const cs = checks(p, built, w.holdings?.sol ?? null, Date.now(), market)
-  const ready = !!p && !!built && cs.slice(0, 3).every((c) => c.ok)
+  const ready = !!p && !!built && quoteMatches(p, wantIn, wantOut) && cs.slice(0, 3).every((c) => c.ok)
   return (
     <div className="rounded-2xl border border-app-line bg-white p-5" id="swap">
       <div className="flex items-center justify-between"><div className="text-[18px] text-app-text">Swap</div><span className="text-[12px] text-app-muted">via Jupiter · your wallet signs</span></div>
+      <fieldset disabled={signing} className="min-w-0">
       <div className="mt-4"><Segmented value={mode} onChange={setMode} options={[{ value: 'buy', label: 'Buy' }, { value: 'switch', label: 'Switch token' }, { value: 'sell', label: 'Sell' }]} /></div>
 
       {mode === 'buy' && (
@@ -137,6 +150,7 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
           )}
         </div>
       )}
+      </fieldset>
 
       {p && (
         <div className="mt-4 space-y-1.5 rounded-xl bg-app-bg p-3 text-[14px]">
@@ -146,7 +160,7 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
           <div className="flex justify-between"><span className="text-app-muted">Route</span><span className="truncate pl-4">{p.route || '—'}</span></div>
         </div>
       )}
-      {(p || built) && (
+      {(p || built) && !signing && (
         <ul className="mt-3 space-y-1 text-[13px]">
           {cs.map((c) => <li key={c.label} className="flex items-start gap-2"><span className={c.ok ? 'text-up' : 'text-down'}>{c.ok ? '✓' : '✕'}</span><span><span className="text-app-text">{c.label}</span> <span className="text-app-muted">· {c.detail}</span></span></li>)}
         </ul>
@@ -159,7 +173,7 @@ export default function SwapCard({ mints, market, defaultMode = 'buy' }: { mints
         </div>
       )}
       <div className="mt-4 flex gap-2">
-        <button onClick={review} disabled={!!busy} className="flex-1 rounded-lg border border-[#131e2e] py-2.5 text-[14px] text-app-text hover:bg-app-bg disabled:opacity-50">{!w.account ? 'Connect wallet' : busy && !ready ? busy : p ? 'Refresh quote' : 'Review'}</button>
+        <button onClick={review} disabled={!!busy || signing} className="flex-1 rounded-lg border border-[#131e2e] py-2.5 text-[14px] text-app-text hover:bg-app-bg disabled:opacity-50">{!w.account ? 'Connect wallet' : busy && !ready ? busy : p ? 'Refresh quote' : 'Review'}</button>
         <button onClick={sign} disabled={!ready || !!busy} className="flex-1 rounded-lg bg-[#131e2e] py-2.5 text-[14px] text-white disabled:opacity-40">{busy && ready ? busy : 'Sign in wallet'}</button>
       </div>
       <p className="mt-3 text-[12px] leading-snug text-app-muted">Quotes expire after 30 seconds. Underlay never holds keys or funds. Tokenized stocks carry issuer terms and may be restricted where you live.</p>

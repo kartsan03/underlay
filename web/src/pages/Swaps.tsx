@@ -9,8 +9,11 @@ import { FooterLine } from './Overview'
 const SIDE: Record<string, string> = { buy: 'Buy', sell: 'Sell', switch: 'Switch token', setup: 'Setup buy' }
 const sol = (s: string) => `https://solscan.io/tx/${s}`
 const USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
-// token amount as a wallet shows it: raw base units / 10^decimals
-const tokenAmt = (raw: unknown, d: unknown) => raw == null ? '—' : typeof d !== 'number' ? String(raw) : (Number(raw) / 10 ** d).toLocaleString('en-US', { maximumFractionDigits: Math.min(d, 20) })
+// token amount as a wallet shows it: the grader's share count (scaled-UI multiplier applied),
+// else raw base units / 10^decimals
+const num = (x: number, d: number) => x.toLocaleString('en-US', { maximumFractionDigits: Math.min(d, 8) })
+const tokenAmt = (shares: unknown, raw: unknown, d: unknown) => typeof shares === 'number' ? num(shares, typeof d === 'number' ? d : 8)
+  : raw == null ? '—' : typeof d !== 'number' ? String(raw) : num(Number(raw) / 10 ** d, d)
 
 function what(f: Fill) {
   const d = (x?: string, iss?: string) => (x ? (iss === 'xStocks' && /x$/i.test(x) ? x.slice(0, -1).toUpperCase() + 'x' : x.toUpperCase()) : '—')
@@ -53,7 +56,7 @@ function Receipt({ f }: { f: Fill }) {
         <Card title="After the Swap">
           {marks.length ? marks.map((m) => <Row key={m.minutes} k={`+${m.minutes} min`} v={<span className="tabular">{m.cost_vs_reference_pct != null ? `${pct(m.cost_vs_reference_pct)} vs stock price then` : `stock price ${price(m.reference_price)}`}<span className="ml-2 text-app-muted">checked {utc(m.observed_at)}</span></span>} />) : <p className="text-app-muted">Price checks at +1, +5 and +30 minutes appear here once taken.</p>}
           <div className="mt-4 text-[15px]">Balances</div>
-          {Object.entries(f.balances || {}).map(([m, b]: [string, any]) => <Row key={m} k={m === USDC ? 'USDC' : shortAddr(m)} v={<span className="tabular">{tokenAmt(b.before_raw, b.decimals)} → {tokenAmt(b.after_raw, b.decimals)}</span>} />)}
+          {Object.entries(f.balances || {}).map(([m, b]: [string, any]) => <Row key={m} k={m === USDC ? 'USDC' : shortAddr(m)} v={<span className="tabular">{tokenAmt(b.before_shares, b.before_raw, b.decimals)} → {tokenAmt(b.after_shares, b.after_raw, b.decimals)}</span>} />)}
         </Card>
       </div>
     </div>

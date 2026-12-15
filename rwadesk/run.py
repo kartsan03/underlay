@@ -10,7 +10,7 @@ from .fetch import fatal_errors, fetch_snapshot
 from .history import build_history, summarize
 from .http import RateLimitedHttpClient
 from .model import build
-from .recheck import recheck
+from .recheck import recheck, summary as recheck_summary
 from .render import render
 from .universe import build_universe
 
@@ -64,6 +64,7 @@ def run(out, client=None, alt_scope=False):
     write_json(out / "derived" / "latest.json", derived)
     print("4/5 Recheck")
     mismatches, checks = recheck(snapshot, universe, derived)
+    write_json(out / "recheck.json", recheck_summary(mismatches, checks))
     for mismatch in mismatches:
         print("Mismatch: " + mismatch)
     print(f"{'FAIL' if mismatches else 'PASS'} recheck: {checks} checks, {len(mismatches)} mismatches")
