@@ -46,13 +46,19 @@ function Receipt({ f }: { f: Fill }) {
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card title="Replay">
-          {(f.replay || []).map((s: any) => (
-            <div key={s.stage} className="flex gap-4 border-b border-app-line py-3 last:border-0">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[12px] text-brand">✓</span>
-              <div className="min-w-0"><div className="text-[15px]">{s.stage}</div>
-                <div className="mt-1 break-all font-mono text-[12px] text-app-muted">{typeof s.details === 'string' ? s.details : Object.entries(s.details || {}).map(([k, v]) => `${k}: ${v ?? '—'}`).join(' · ')}</div></div>
-            </div>
-          ))}
+          {(f.replay || []).map((s: any) => {
+            // a stage with nothing recorded (e.g. a swap signed by hand in the wallet) gets no tick
+            const recorded = typeof s.details === 'string' ? s.details !== 'not recorded'
+              : Object.entries(s.details || {}).some(([k, v]) => k !== 'unit' && v != null)
+            return (
+              <div key={s.stage} className="flex gap-4 border-b border-app-line py-3 last:border-0">
+                <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] ${recorded ? 'bg-brand-50 text-brand' : 'bg-app-bg text-app-muted'}`}>{recorded ? '✓' : '–'}</span>
+                <div className="min-w-0"><div className="text-[15px]">{s.stage}</div>
+                  <div className="mt-1 break-all font-mono text-[12px] text-app-muted">{!recorded ? 'not recorded: this step ran in the signer’s browser and was not logged'
+                    : typeof s.details === 'string' ? s.details : Object.entries(s.details || {}).map(([k, v]) => `${k}: ${v ?? '—'}`).join(' · ')}</div></div>
+              </div>
+            )
+          })}
           {!f.replay?.length && <p className="text-app-muted">No recorded quote for this swap.</p>}
         </Card>
         <Card title="After the Swap">
